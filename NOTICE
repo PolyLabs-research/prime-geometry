@@ -1,0 +1,17 @@
+prime-geometry
+Copyright 2026 PolyLabs Research
+
+Based on “When does a sum of primes come back?” by PolyLabs Research,
+Geometry atlas and Primes, 16 December 2026.
+https://polylabs-research.net/prime-geometry
+
+The README and proof notes adapt the article for GitHub. The SVG figures
+illustrate the published examples. The verifier check.py is reproduced
+unchanged from the PolyLabs Research lattice-lab website at revision
+d5decf763585ec23702089cd51b182662e970d83.
+https://github.com/PolyLabs-research/lattice-lab/tree/d5decf763585ec23702089cd51b182662e970d83/site
+
+The code is licensed under the Apache License, Version 2.0 (LICENSE).
+The text and figures are licensed under Creative Commons Attribution
+4.0 International (LICENSE-CC-BY-4.0).
+https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the PolyLabs Research note when using these results."
+title: "The geometry of prime sums"
+type: software
+authors:
+  - name: PolyLabs Research
+repository-code: "https://github.com/PolyLabs-research/prime-geometry"
+url: "https://polylabs-research.net/prime-geometry"
+date-released: "2026-12-16"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+preferred-citation:
+  type: report
+  authors:
+    - name: PolyLabs Research
+  title: "When does a sum of primes come back?"
+  year: 2026
+  month: 12
+  date-published: "2026-12-16"
+  url: "https://polylabs-research.net/prime-geometry"
+  notes: "Research note from Geometry atlas and Primes."
