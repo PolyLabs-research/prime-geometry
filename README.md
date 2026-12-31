@@ -62,6 +62,16 @@ The survey now reaches **190 twos**. All 136 nontriangular budgets where neighbo
 
 [The conjecture and a new partial proof](RANGE.md) · [New witnesses](losses-range.csv) · [Replay the checks](range_checks.py) · [Comparison lemmas in Lean](lean/TwoPositions.lean)
 
+## What can a shifted square stretch tell us?
+
+At **19 twos**, only one of twenty candidates needs the full factor of 121. Its ordinary square run lasts just two positions. Move the square index along by one and five positions line up. The highlighted numbers show that the winner changes when we try to shorten the period by a factor of 11.
+
+[![At 19 twos the five shifted squares recover the only candidate carrying 121. Its divisor rises from 1,980 to 21,780 and another candidate wins with 2,640.](figures/displaced-19.svg)](DISPLACED.md)
+
+Across all 190 budgets, the candidates with a square stretch covering at least half the positions, rounded down, retain the full combined period. This tests which candidates supply the prime powers. Whether those powers remain visible when the candidates compete is a separate question.
+
+[The argument near the end of a row](DISPLACED.md) · [Survey](displaced.csv) · [Shift identities in Lean](lean/Displaced.lean) · [Two minima in Lean](lean/DisplacedExample.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

@@ -25,6 +25,10 @@ list of individual comparisons handles close rivals, and long
 stretches of consecutive squares let us handle many other rivals
 at once.
 
+The [next argument](DISPLACED.md) uses the displaced stretches
+directly. It protects a family of candidate periods near the other
+end of a row, even when the shared middle has disappeared.
+
 ## What the finite survey says
 
 ![Rows arranged by overlap. Through budget 190 all 136 nontriangular budgets with at least two shared positions keep the full period.](figures/range.svg)

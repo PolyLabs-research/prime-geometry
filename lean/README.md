@@ -300,6 +300,28 @@ Replay with `lake env leanchecker --fresh OverlapBounds` after building.
 The estimates and the simultaneous choice of widths are in the
 written argument. The two-position conjecture remains open.
 
+## Displaced square stretches
+
+[Displaced.lean](Displaced.lean) assigns a boundary vertex to the
+new stretch. In `PrimeGeometry.Squares`, `centre_formula` and
+`centre_band` locate its centre between two consecutive squares.
+Theorems `centre_shift` and `same_index` recover first the shift and
+then the index when the corresponding data agree. Theorems
+`first_shift_iff`, `shifted_suffix`, `prefix_distance` and
+`shifted_middle` describe the case with one active repeat.
+
+[DisplacedExample.lean](DisplacedExample.lean) uses kernel evaluation
+of the gcd products. Theorems `Nineteen.shifted_five` and
+`Nineteen.changing_minimum` check the five square positions and two
+strict minima over the twenty listed choices. Replay both modules
+with `lake env leanchecker --fresh DisplacedExample` after building.
+
+The [written proof](../DISPLACED.md) covers reconstruction from
+centre counts, simultaneous width choices and the resulting period
+bound. The [finite survey](../displaced_survey.py) verifies the
+local periods and the prime powers supplied by the different runs.
+These parts have no Lean proof here.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
