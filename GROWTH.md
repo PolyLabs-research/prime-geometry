@@ -147,6 +147,10 @@ respectively, for $j\ge0$. Lean checks the integer formulas, the
 periodicity and the extreme progressions. The limit statement follows
 by dividing the cubic numerator by $n^3$.
 
+Is this repeating choice of curve special to six twos?
+[The general proof and seven-twos example](QUASI.md) show what persists
+when we change the budget.
+
 ## Proof of the general growth theorem
 
 ### Count the blocks

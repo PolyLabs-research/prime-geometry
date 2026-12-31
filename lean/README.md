@@ -147,6 +147,55 @@ LEAN
 lake env leanchecker --fresh GrowthCheck
 ```
 
+## A repeating choice of polynomial
+
+[Quasi.lean](Quasi.lean) proves `longest_quasipolynomial` for every
+budget. A fixed shift of the width keeps the polynomial coefficients
+natural. After one common threshold each remainder class uses a fixed
+polynomial divided by a positive constant. The stronger theorem
+`stable_winners` also fixes which other partitions tie the winner.
+Read the [illustrated argument](../QUASI.md).
+
+- [QuasiFactor.lean](QuasiFactor.lean) expresses the exact divisor
+  relating the raw recurrence to a partition's full spacing period.
+  [QuasiCongruence.lean](QuasiCongruence.lean) and
+  [QuasiPeriod.lean](QuasiPeriod.lean) give a periodic divisor at
+  every width above twice the budget.
+- [QuasiPolynomial.lean](QuasiPolynomial.lean) defines `NatPoly` and
+  proves eventual comparison by writing polynomials in Horner form.
+  [QuasiCurves.lean](QuasiCurves.lean) gives the polynomial for a fixed
+  partition and [QuasiWinner.lean](QuasiWinner.lean) handles all ties.
+- [Seven.lean](Seven.lean) proves the winning partition is unique
+  from 21 pairs at budget seven. [SevenForms.lean](SevenForms.lean)
+  gives both cubics and [SevenCompare.lean](SevenCompare.lean) proves
+  the smaller divisor selects the winner. [SevenOthers.lean](SevenOthers.lean)
+  bounds all other partitions and verifies the last exception at 20.
+- [SevenDivisors.lean](SevenDivisors.lean) proves the 1,100-width
+  period for the winning choice and the 2,200-width period for the
+  choice and divisor together. Each divides every eventual period
+  for the corresponding data. There are 14 distinct pairs.
+
+After `lake build`, run the following from this directory.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import QuasiCheck
+open PrimeGeometry.Layers
+#check longest_quasipolynomial
+#check stable_winners
+#check seven_longest
+#check seven_frequencies
+#print axioms longest_quasipolynomial
+#print axioms seven_longest
+#print axioms seven_branch_least
+LEAN
+lake env leanchecker --fresh QuasiCheck
+```
+
+The sharper period bounds, triangular divisor formula, limit and
+computations at eight, ten and fifteen twos in the note are separate
+written and computational results.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

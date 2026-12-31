@@ -10,6 +10,16 @@ A turn visits **(11, 13), (17, 19), (29, 31), (41, 43), (59, 61)** in order. Cho
 
 At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 corners. At **163**, a third 2 opens another ten corners. Exactly two starts now return, alternating between heights two and three. [Try both walks →](https://polylabs-research.net/prime-geometry#walk)
 
+## Does the longest wait follow a repeating rule?
+
+With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.
+
+[![At seven twos, advancing by 1,100 pairs repeats the winner. Its divisor takes 2,200 pairs to repeat.](figures/quasi.svg)](QUASI.md)
+
+**Every fixed budget eventually follows a finite set of polynomial formulas.** The remainder of the number of pairs determines which one to use. Even ties settle into a repeating pattern. With seven twos, fourteen cubic formulas cover all widths from 21 onwards.
+
+[Why the formulas repeat](QUASI.md) · [General theorem in Lean](lean/Quasi.lean) · [Exact seven-twos result](lean/Seven.lean) · [Calculator](quasi.py)
+
 ## How does the longest wait grow?
 
 With six twos and 72 pairs, the longest first return takes 5,321 turns. At 73 pairs it takes **84,114**. What changes when we add just one pair?

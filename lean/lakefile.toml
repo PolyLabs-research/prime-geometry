@@ -20,5 +20,13 @@ roots = [
   "GrowthBase", "GrowthUpper", "GrowthWitness", "GrowthScale", "GrowthBlocks", "Growth",
   "GrowthDegree", "GrowthRaw", "GrowthFull", "GrowthSharp",
   "GrowthStair", "GrowthSix", "SixOthers", "SixMaximum", "SixSmall",
-  "GrowthPartitions", "GrowthSearch", "GrowthMultiplicity", "Billion", "BillionWord", "GrowthCheck"
+  "GrowthPartitions", "GrowthSearch", "GrowthMultiplicity", "Billion", "BillionWord", "GrowthCheck",
+
+  # Eventual polynomial curves and winning partitions
+  "QuasiPolynomial", "QuasiWinner", "QuasiCongruence", "QuasiFactor",
+  "QuasiPeriod", "QuasiCurves", "Quasi",
+
+  # Two cubics at budget seven
+  "SevenDefs", "SevenForms", "SevenDivisors", "SevenCompare",
+  "SevenOthers", "Seven", "QuasiCheck"
 ]
