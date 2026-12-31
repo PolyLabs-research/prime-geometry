@@ -288,6 +288,18 @@ The [finite checks](../overlap_checks.py) rebuild the local periods and
 verify the tables against the partitions in the [overlap note](../OVERLAP.md).
 Replay with `lake env leanchecker --fresh OverlapBounds` after building.
 
+## Two shared positions
+
+[TwoPositions.lean](TwoPositions.lean) gives the exact overlap condition
+`two_positions` and the comparison lemmas `short_block`,
+`half_gain_products` and `positional_cost` used in the
+[written argument](../RANGE.md). It imports the earlier
+`minimum_full_period` theorem. Replay with
+`lake env leanchecker --fresh TwoPositions` after building.
+
+The estimates and the simultaneous choice of widths are in the
+written argument. The two-position conjecture remains open.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

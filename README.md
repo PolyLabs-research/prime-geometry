@@ -54,6 +54,14 @@ At **26 twos** every neighbouring pair shares a square position. All pairs and t
 
 [Why the chain fails](OVERLAP.md) · [Check the comparisons](overlap_checks.py) · [Lean proofs of the bounds](lean/OverlapBounds.lean)
 
+## Do two shared positions protect the period?
+
+The survey now reaches **190 twos**. All 136 nontriangular budgets where neighbouring groups share at least two positions keep the full period. The only shorter periods found are still at 9, 26 and 27.
+
+[![The last budgets in each row line up by overlap. All three exceptions appear in the first two columns.](figures/range.svg)](RANGE.md)
+
+[The conjecture and a new partial proof](RANGE.md) · [New witnesses](losses-range.csv) · [Replay the checks](range_checks.py) · [Comparison lemmas in Lean](lean/TwoPositions.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

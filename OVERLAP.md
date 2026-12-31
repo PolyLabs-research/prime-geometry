@@ -157,6 +157,10 @@ here gives no proof of that implication. In particular, sharing
 positions in a selected subcollection is a different condition from
 overlap between every pair of neighbouring complete groups.
 
+The [follow-up through 190](RANGE.md) checks 136 nontriangular budgets
+with at least two positions of overlap and gives a written proof for
+a wider interval at the start of sufficiently large rows.
+
 ## Reproduce the checks
 
 The [optimiser](overlap.py) fixes the cheaper 3-part and forms one

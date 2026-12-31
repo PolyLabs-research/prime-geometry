@@ -9,6 +9,11 @@ Can this keep happening arbitrarily far out? The following argument
 rules it out in a growing interval at the start of each sufficiently
 large triangular row. **The question for the whole row remains open.**
 
+**Follow-up.** The [new argument](RANGE.md) reuses the supply
+of primes from section 4. It treats long stretches of different
+offsets together and widens the interval to $r\le k^{0.51}$ for
+sufficiently large $k$.
+
 ## A growing interval with no exceptions
 
 Write the budget uniquely as
