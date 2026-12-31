@@ -30,6 +30,14 @@ The blue column starts 2, 4, 7, 11, 16, … Each budget is one above a triangula
 
 [Why a factor disappears](LOSSES.md) · [Survey and witnesses](losses.csv) · [Comparison theorem in Lean](lean/Visibility.lean)
 
+## Are 9, 26 and 27 the only exceptions?
+
+The [extended survey](losses-extension.csv) finds no more through **120 twos**. A [written argument](BAND.md) rules out exceptions in a growing interval above each sufficiently large triangular budget. In particular, any fixed number of extra twos can give only finitely many exceptions. The rest of each row is still open.
+
+[![At 107 twos two offsets match the width modulo 19 in one list and only one does in the other.](figures/band.svg)](BAND.md)
+
+[Read the argument](BAND.md) · [Replay the checks](extension_checks.py) · [Final implication in Lean](lean/Exposure.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

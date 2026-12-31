@@ -22,6 +22,10 @@ and 26 and 27 each by a factor of three. The
 [table](losses.csv) includes examples that rule out shorter periods.
 Whether any more gold squares occur beyond 105 remains open here.
 
+**Follow-up.** The [extension through 120](BAND.md) finds no new
+examples and gives a written proof for a growing interval above each
+sufficiently large triangular number.
+
 ## The test for a disappearing factor
 
 Let $n$ be the number of pairs and $b$ the supply of twos when all

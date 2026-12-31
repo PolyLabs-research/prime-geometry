@@ -31,5 +31,5 @@ roots = [
   "SevenOthers", "Seven", "QuasiCheck",
 
   # Least periods and the quartic threshold
-  "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck", "Visibility"
+  "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck", "Visibility", "Exposure"
 ]

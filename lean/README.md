@@ -245,6 +245,20 @@ formal comparison proofs with the following command.
 lake env leanchecker --fresh Visibility
 ~~~
 
+## When the smallest divisor needs the entire period
+
+[Exposure.lean](Exposure.lean) proves **minimum_full_period**.
+If each prime shift changes some candidate's divisor while that
+candidate wins on both sides, then the minimum alone retains the
+full period. Repeated numerator polynomials are allowed. This is
+the final step of [the growing interval argument](../BAND.md).
+The asymptotic construction of those witnesses is a written proof.
+
+~~~sh
+lake build
+lake env leanchecker --fresh Exposure
+~~~
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
