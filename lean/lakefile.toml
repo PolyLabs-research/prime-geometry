@@ -14,5 +14,11 @@ roots = [
   "OrbitCount", "Catalog", "Patterns", "Spacing", "Totals", "Lift",
   "Families", "Counting", "Coverage", "Unique", "Widths", "Admissible",
   "TurnCount", "Unblocked", "PeriodWords", "Labels", "UnionCount",
-  "Spectrum", "SpectrumExamples"
+  "Spectrum", "SpectrumExamples",
+
+  # Growth at a fixed budget
+  "GrowthBase", "GrowthUpper", "GrowthWitness", "GrowthScale", "GrowthBlocks", "Growth",
+  "GrowthDegree", "GrowthRaw", "GrowthFull", "GrowthSharp",
+  "GrowthStair", "GrowthSix", "SixOthers", "SixMaximum", "SixSmall",
+  "GrowthPartitions", "GrowthSearch", "GrowthMultiplicity", "Billion", "BillionWord", "GrowthCheck"
 ]

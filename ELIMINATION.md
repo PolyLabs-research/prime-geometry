@@ -277,8 +277,11 @@ The [independent simulation](long_return.cpp) checks this start
 at **every turn** up to its first return. It precomputes how ten
 consecutive bits change for each incoming supply, then uses ten
 such lookups per turn. It uses no partition information. This
-verifies the example directly. Maximality and the multiplicity four
-come from the general counting argument.
+verifies the example directly. The [growth proof](GROWTH.md) shows
+that one choice of spacing per partition suffices to find the maximum.
+[Lean checks all 385 candidates](lean/Billion.lean), proves that
+exactly four cycles attain the maximum and verifies this
+[particular starting word](lean/BillionWord.lean).
 
 ## Reproduce the results
 
@@ -329,9 +332,10 @@ lake build
   statement `general_counting` gives one representative per cycle of the
   requested least period under the original turn function.
 - [SpectrumExamples.lean](lean/SpectrumExamples.lean) checks the formula
-  at twelve and thirteen pairs. The Python implementation, the finer
-  unblocked visit-period calculation and the maximum at 100 pairs remain
-  outside the formal proof.
+  at twelve and thirteen pairs. [Billion.lean](lean/Billion.lean)
+  proves the maximum and multiplicity at 100 pairs. The Python code
+  and the finer unblocked visit-period calculation remain outside
+  the formal proof.
 
 ## Context and scope
 

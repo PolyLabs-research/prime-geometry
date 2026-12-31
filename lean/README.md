@@ -90,10 +90,62 @@ the proof and all its imports in a fresh environment, run
 The formal result covers the binary disjoint-pair model. Lean uses
 finite queues to establish the counting argument in [STREAMS.md](../STREAMS.md).
 The [Python calculator](../elimination.py) uses a separate, faster
-implementation. The theorem does not certify that program, its finer
-unblocked **visit** counts or the specific maximum reported for 100
-pairs. The interpretation of the largest part as the maximum free
+implementation. Its code and its finer unblocked **visit** counts
+remain outside the formal proof. The interpretation of the largest
+part as the maximum free
 supply is a separate written argument.
+
+## The longest first return
+
+Read [the growth note](../GROWTH.md) for the argument. The Lean
+entry point is [GrowthCheck.lean](GrowthCheck.lean). The proofs
+use the same legal words and turn function as `general_counting`.
+
+- [Growth.lean](Growth.lean) proves `longest_growth`. For a fixed
+  budget $b$, choose the integer $k$ with $k(k+1) \le 2b < (k+1)(k+2)$.
+  At every $n>0$ with $n\ge4b$, an attained maximum $T$ satisfies
+  $n^k\le C(b,k)T$ and $nT\le(n+b)n^k$. The quantity `loss b k` gives
+  the explicit constant $C(b,k)$. The theorem `family_growth` bounds
+  every realized label by its own degree.
+- [GrowthDegree.lean](GrowthDegree.lean) identifies the degree with
+  the number of distinct part sizes. [GrowthUpper.lean](GrowthUpper.lean)
+  gives the triangular bound. [GrowthWitness.lean](GrowthWitness.lean)
+  constructs a partition attaining it.
+- [GrowthBlocks.lean](GrowthBlocks.lean) interprets `scale` as the
+  number of blocked visits. [GrowthScale.lean](GrowthScale.lean) proves
+  its conservation identity and divisibility laws.
+  [GrowthSharp.lean](GrowthSharp.lean) gives the uniform upper bound.
+- [GrowthFull.lean](GrowthFull.lean) proves `full_max`. One pattern
+  per partition realizes a turn period divisible by every other period
+  for that partition. The function `fullQueue` constructs a starting word.
+- [SixSmall.lean](SixSmall.lean) handles widths 6 to 9.
+  [SixMaximum.lean](SixMaximum.lean) proves the exact maximum for
+  **every** $n\ge10$. It uses two [closed forms](GrowthSix.lean),
+  [forced spacings](GrowthStair.lean) and a [bound on the other nine
+  partitions](SixOthers.lean). The theorem `cubic_from_73` establishes
+  the final change of winner. The integer results on residues give
+  the limit statements in the note by elementary real arithmetic.
+- [Billion.lean](Billion.lean) compares all 385 partitions at 100 pairs
+  and 18 twos. Theorems `billion_longest` and `billion_multiplicity`
+  certify the maximum of **1,190,030,047 turns** and the **four cycles**
+  that reach it. [BillionWord.lean](BillionWord.lean) proves membership
+  and exact first return for the published word.
+
+Check the statements after building, then replay the imported declarations.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import GrowthCheck
+open PrimeGeometry.Layers
+#check longest_growth
+#check six_longest
+#check billion_word
+#print axioms longest_growth
+#print axioms billion_longest
+#print axioms billion_multiplicity
+LEAN
+lake env leanchecker --fresh GrowthCheck
+```
 
 ## Worked examples and local identities
 

@@ -10,6 +10,16 @@ A turn visits **(11, 13), (17, 19), (29, 31), (41, 43), (59, 61)** in order. Cho
 
 At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 corners. At **163**, a third 2 opens another ten corners. Exactly two starts now return, alternating between heights two and three. [Try both walks →](https://polylabs-research.net/prime-geometry#walk)
 
+## How does the longest wait grow?
+
+With six twos and 72 pairs, the longest first return takes 5,321 turns. At 73 pairs it takes **84,114**. What changes when we add just one pair?
+
+[![Longest return for each width at six twos. 5+1 wins at seven widths. From 73 pairs onward, 3+2+1 always wins.](figures/growth.svg)](GROWTH.md)
+
+The budget sets the growth exponent. Fitting three distinct part sizes costs at least $1+2+3=6$ twos, so six is the first budget with cubic growth. The next jump is at $1+2+3+4=10$. [Lean proves the rule for every fixed budget](lean/Growth.lean). Common divisors explain the jumps between neighbouring widths.
+
+[Read the growth proof](GROWTH.md) · [Find a longest walk](growth.py) · [The last exception at 72](lean/SixMaximum.lean)
+
 ## What makes a first return take exactly half as long?
 
 Write **1,301** as the sum of thirteen primes.
@@ -24,7 +34,7 @@ Change just **19 + 29** to **17 + 31**. We still have 1,301. Keep the pairs and 
 
 The [general period rule](ELIMINATION.md) explains why. At a blocked start, append a zero and remove all adjacent `10` pairs in one pass. Record where the pairs need to go back. Both starts reduce to the same shorter word. The second spacing pattern repeats after only three steps. [Lean verifies the two sums and first returns](lean/Halving.lean).
 
-How many cycles have each first return? [Lean proves the general counting theorem](lean/Spectrum.lean) for every positive number of disjoint pairs and every budget. The proof shows that the formula counts each turn cycle exactly once. At twelve pairs and six twos, it gives [94 cycles on all 2,510 starts](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos). At 100 pairs and 18 twos it predicts a longest wait of **1,190,030,047 turns**. A [separate simulator](long_return.cpp) checked one such start at every turn through its first return.
+How many cycles have each first return? [Lean proves the general counting theorem](lean/Spectrum.lean) for every positive number of disjoint pairs and every budget. The proof shows that the formula counts each turn cycle exactly once. At twelve pairs and six twos, it gives [94 cycles on all 2,510 starts](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos). At 100 pairs and 18 twos [Lean proves the maximum](lean/Billion.lean) is **1,190,030,047 turns** and exactly four cycles reach it. A [separate simulator](long_return.cpp) checked one such start at every turn through its first return.
 
 [How to calculate a period](ELIMINATION.md) · [Why the reduction works](STREAMS.md) · [Python calculator](elimination.py) · [Lean proofs](lean/README.md)
 
@@ -125,6 +135,8 @@ The [cycle checks](cycle_spectrum.py) compare the counts and periods with direct
 The [partition checks](partitions.py) cover 1,748,286 starts over 100 grids through 19 pairs. The [visit diagram script](visit_figure.py) draws the two visit rings, the five multiset steps and the partition example.
 
 The [general checks](elimination_checks.py) compare the periods and cycle counts against the original turn for all 171 positive-budget grids through 18 pairs, covering 4,980,717 starts. [spacing_figure.py](spacing_figure.py) draws the two cases at 1,301. The optional [billion-turn check](ELIMINATION.md#reproduce-the-results) uses a C++17 compiler.
+
+Run `python3 growth.py 73 6 --witness` to see the winning partition and one starting word. The [growth checks](growth_checks.py) compare the maximum with simulation, the full cycle census and the six-twos formulas.
 
 With Lean installed through Elan, run the [formal checks](lean/README.md) from the repository root.
 
