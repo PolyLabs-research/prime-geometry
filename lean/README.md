@@ -193,8 +193,39 @@ lake env leanchecker --fresh QuasiCheck
 ```
 
 The sharper period bounds, triangular divisor formula, limit and
-computations at eight, ten and fifteen twos in the note are separate
+computations at eight and fifteen twos in the note are separate
 written and computational results.
+
+## Shortest formula periods
+
+[LeastPeriod.lean](LeastPeriod.lean) proves that a known period is
+minimal if removing any single prime factor gives a failed shift.
+The result applies to every periodic sequence, including eventual
+shifts that only start repeating later.
+
+[PeriodCheck.lean](PeriodCheck.lean) defines the lcm of nonadjacent
+square differences. Its theorem `predicted_periods` proves that
+the predictions at six and ten twos, 72 and 720, are the shortest
+eventual divisor periods. The [general staircase proof](../PERIODS.md)
+and the search for arbitrary budgets are separate written and Python
+results.
+
+- [TenDefs.lean](TenDefs.lean) and [TenForms.lean](TenForms.lean)
+  give the quartic numerator and the gcd of four products for the
+  staircase. [TenPeriod.lean](TenPeriod.lean) proves periodicity
+  and minimality for the six- and ten-twos divisors.
+- [TenWinner.lean](TenWinner.lean) proves the last exception at 1,440
+  and strict dominance from 1,441 onwards. The theorem `ten_quartic`
+  in [PeriodCheck.lean](PeriodCheck.lean) gives the exact maximum
+  for the original walk. The theorem `ten_curves` counts the 36
+  distinct divisors in a complete period.
+
+From this directory, run
+
+~~~sh
+lake build
+lake env leanchecker --fresh PeriodCheck
+~~~
 
 ## Worked examples and local identities
 

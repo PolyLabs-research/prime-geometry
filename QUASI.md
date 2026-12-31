@@ -318,6 +318,10 @@ and $n\ge4b$. Below these cutoffs the program compares all partitions
 whenever the bounds leave room for an upset. An exception means the
 eventual formula gives a different value from the actual maximum.
 
+[Can the budget predict the shortest repeat?](PERIODS.md) gives
+the exact rule for triangular budgets, explains the drop at nine
+twos and links to the Lean proof of the last exception at ten.
+
 ## Reproduce
 
 Run from the repository root with Python 3.10+ and Lean 4.35.0.

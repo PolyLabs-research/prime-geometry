@@ -10,6 +10,16 @@ A turn visits **(11, 13), (17, 19), (29, 31), (41, 43), (59, 61)** in order. Cho
 
 At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 corners. At **163**, a third 2 opens another ten corners. Exactly two starts now return, alternating between heights two and three. [Try both walks →](https://polylabs-research.net/prime-geometry#walk)
 
+## Can the budget predict the shortest repeat?
+
+Eight and nine spare twos give the same answer. The rule for the longest wait repeats every **360,360 pairs**. Give the walk a tenth two and the repeat drops to **720**. Why does a larger budget make the rule so much shorter?
+
+[![At nine twos only losing candidates need the extra factor of seven. At ten, six differences of squares predict a 720-pair repeat.](figures/periods.svg)](PERIODS.md)
+
+Ten is a triangular number, 1 + 2 + 3 + 4. List the squares from 0² to 4², skip neighbouring entries, and take the least common multiple of all remaining differences. [The same shortcut works at every triangular budget](PERIODS.md#a-direct-rule-for-triangular-budgets). For other budgets the calculator checks which divisors affect the winning formula.
+
+[Read the argument](PERIODS.md) · [Predict a period](periods.py) · [Lean proofs at six and ten twos](lean/PeriodCheck.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

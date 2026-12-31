@@ -28,5 +28,8 @@ roots = [
 
   # Two cubics at budget seven
   "SevenDefs", "SevenForms", "SevenDivisors", "SevenCompare",
-  "SevenOthers", "Seven", "QuasiCheck"
+  "SevenOthers", "Seven", "QuasiCheck",
+
+  # Least periods and the quartic threshold
+  "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck"
 ]
