@@ -72,6 +72,16 @@ Across all 190 budgets, the candidates with a square stretch covering at least h
 
 [The argument near the end of a row](DISPLACED.md) · [Survey](displaced.csv) · [Shift identities in Lean](lean/Displaced.lean) · [Two minima in Lean](lean/DisplacedExample.lean)
 
+## How much of the square pattern can we discard?
+
+At **64 twos**, the list spans only 117, yet three entries together force a factor of 2,187 in its period. The two candidates that supply this power both have a longest square stretch of five positions out of eleven. Requiring six loses a factor of three.
+
+[![The adjacent offsets 27 and 0 save seven factors of three together. The offset 108 saves seven at one width and six at another.](figures/half.svg)](HALF.md)
+
+Keeping stretches of at least half the list, rounded down, preserves the combined period through **702 twos**. The general argument covers 2 and all primes above the staircase height. The remaining question concerns extra powers of smaller odd primes. The separate survey of the winning formula still ends at 190.
+
+[Read the argument](HALF.md) · [702 budgets](half.csv) · [Replay the checks](half_checks.py) · [Lean proofs](lean/HalfLength.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

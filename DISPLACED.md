@@ -464,6 +464,10 @@ one is $5^5$. A natural next question is whether the rounded-down
 half-length test for $U$ holds in every row and what protects the
 corresponding changes in the minimum.
 
+**Follow-up.** The [half-length investigation](HALF.md) verifies
+the cutoff through 702 budgets and reduces the general question
+to extra powers at odd primes at most the staircase height.
+
 ## Reproducing the results
 
 The [geometry checks](displaced_checks.py) reconstruct all 113,209

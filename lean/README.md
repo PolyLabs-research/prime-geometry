@@ -322,6 +322,26 @@ bound. The [finite survey](../displaced_survey.py) verifies the
 local periods and the prime powers supplied by the different runs.
 These parts have no Lean proof here.
 
+## The half-length rule
+
+[HalfLength.lean](HalfLength.lean) works in `PrimeGeometry.Squares`.
+For heights at least 128, `half_triple` builds a long arc and
+three offsets congruent modulo a chosen odd number strictly above
+the height and at most twice the height plus one. The theorem
+`prescribed_distance` gives the arithmetic parameters for a raise
+producing a chosen distance near a square. The lemmas
+`excess_identity` and `triple_needs_step` check the arithmetic
+behind the local comparison. The theorem `SixtyFour.two_widths`
+evaluates the offset list and both full gcd products from the
+[diagram](../figures/half.svg) in the kernel.
+
+Replay with `lake env leanchecker --fresh HalfLength`. The
+[written argument](../HALF.md) covers the period deductions, the
+balance of costs and the remaining prime ranges. The 702-budget
+survey and the finite cases through height 127 use the
+[separate verifier](../half_checks.py). The general half-length
+rule remains open.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
