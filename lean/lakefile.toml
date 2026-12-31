@@ -6,5 +6,13 @@ name = "PrimeGeometry"
 roots = [
   "Arithmetic", "Examples", "Transfer", "Switch",
   "Stride", "Counts", "Probe", "Columns", "Elimination",
-  "Three", "ThreeExamples", "FourExamples", "FiveExamples", "TenExample", "SixExample", "Halving"
+  "Three", "ThreeExamples", "FourExamples", "FiveExamples", "TenExample",
+  "SixExample", "Halving",
+
+  # General cycle counts
+  "Encoding", "Decode", "QueueWalk", "Expansion", "Reduction",
+  "OrbitCount", "Catalog", "Patterns", "Spacing", "Totals", "Lift",
+  "Families", "Counting", "Coverage", "Unique", "Widths", "Admissible",
+  "TurnCount", "Unblocked", "PeriodWords", "Labels", "UnionCount",
+  "Spectrum", "SpectrumExamples"
 ]

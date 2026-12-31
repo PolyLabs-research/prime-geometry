@@ -5,6 +5,11 @@ The key is to write down the bit removed at each **visit**. A whole
 cycle becomes a periodic stream. We can then tell which pairs were
 removed, where they belonged and how much time each one contributed.
 
+The [formal proof](lean/README.md#the-general-counting-theorem) uses
+finite queues. A surviving bit gives a place to cut the stream, and a
+blocked visit gives a cut where the inverse is unique. This avoids
+having to choose an origin for a doubly infinite stream.
+
 ## A cycle as a stream
 
 Fix $n\ge1$ disjoint pairs and a budget $0\le b\le n$. Write $x_t$
@@ -215,6 +220,12 @@ choices of origin on $y$. If $N_d$ distinct indexed patterns have least
 period $d$, the $L N_d$ choices split into classes of size $P$ under
 common translation. Thus this step produces exactly $L N_d/P$ lifted
 cycles. No extra division by the lifted length is needed.
+
+In Lean, [`same_cycle`](lean/Lift.lean) proves the correspondence under
+common translation, and [`restore_count`](lean/Counting.lean) proves
+the count for one layer. [`visit_multiplicity`](lean/Spectrum.lean)
+gives the representatives, their exact visit periods and their descent
+counts after any number of layers.
 
 ## Why these are the earlier partitions
 

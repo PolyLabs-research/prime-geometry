@@ -13,8 +13,94 @@ lake build
 The [toolchain file](lean-toolchain) selects the version inside this
 directory. The build has no external packages.
 
-## The general period calculation
+## The general counting theorem
 
+Fix a number of pairs $n>0$, a budget $b$ and a first-return time $T>0$.
+How many different cycles take exactly $T$ turns? The function
+[`spectrum n b T`](Spectrum.lean) computes this number using integer
+arithmetic on partitions and spacing periods. The theorem
+**`PrimeGeometry.Layers.general_counting`** proves that its answer counts
+the cycles of the [original turn rule](Examples.lean) exactly once.
+
+More precisely, there exists a list of distinct representatives of length
+`spectrum n b T`. Each is legal and returns exactly at multiples of $T$.
+Every legal word of that least period occurs on a cycle in the list.
+Two representatives on the same cycle must be equal. The companion
+`spectrum_size` counts the individual words by multiplying by $T$.
+
+To inspect the statement, its axioms and two calculations, run the
+following from the `lean` directory after `lake build`.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import Spectrum
+open PrimeGeometry.Layers
+#check general_counting
+#print axioms general_counting
+#eval spectrum 13 6 47
+#eval spectrum 13 6 94
+LEAN
+```
+
+The two results are **2** and **8**. The kernel reports only Lean's
+standard `propext`, `Classical.choice` and `Quot.sound`. For a replay of
+the proof and all its imports in a fresh environment, run
+`lake env leanchecker --fresh Spectrum`.
+
+### How to follow the proof
+
+1. **Where can we cut a cycle?** [QueueWalk.lean](QueueWalk.lean) stores
+   the word and the free supply. At a blocked zero, append a zero and
+   remove every 10 at once. [Decode.lean](Decode.lean) and
+   [Reduction.lean](Reduction.lean) prove unique reconstruction from a
+   shorter queue and one extra count per gap. The zero-budget case has
+   a single state.
+2. **How long does a shorter visit take?** [Expansion.lean](Expansion.lean)
+   cuts at a surviving bit. If the short visit emits 0, remove a final
+   zero from the woven word. If it emits 1, add a final one. Theorem
+   `splice` checks the resulting queue update at every cut.
+   [Lift.lean](Lift.lean) proves that the inserted pairs contain no
+   block. Moving to a block therefore identifies both the shorter phase
+   and the gap pattern on any alleged early return.
+3. **How many choices are different cycles?** [Patterns.lean](Patterns.lean)
+   proves the binomial and divisor recurrence for $N_d$, the number of
+   indexed patterns of least period $d$. If the shorter visit period is
+   $L$, there are $L N_d$ choices. [OrbitCount.lean](OrbitCount.lean)
+   groups them by simultaneous rotation into classes of size
+   $P=\operatorname{lcm}(L,d)$. Theorem `same_cycle` in
+   [Lift.lean](Lift.lean) proves these classes are exactly the expanded
+   cycles. [Totals.lean](Totals.lean) counts their inserted pairs $I$.
+   [Counting.lean](Counting.lean) proves the update to $P+2I$ visits
+   and $L N_d/P$ cycles per shorter cycle.
+4. **Which families occur?** A [label](Families.lean) lists
+   $(H_i,d_i)$ from the outermost column inwards. Theorems
+   `visit_multiplicity` and `realized_partition` in
+   [Spectrum.lean](Spectrum.lean) give the exact blocked visit cycles
+   per label and the condition $n+a>2b$ on the largest part $a$.
+   [Coverage.lean](Coverage.lean) and [Unique.lean](Unique.lean) show that
+   every blocked start has one label. [Labels.lean](Labels.lean)
+   enumerates the valid labels, including ones that contribute zero.
+5. **How do we count turns?** [TurnCount.lean](TurnCount.lean) splits
+   a visit cycle of length $L$ into $\gcd(n,L)$ turn cycles.
+   [Unblocked.lean](Unblocked.lean) proves that the remaining starts
+   come in complementary pairs. [Spectrum.lean](Spectrum.lean) adds
+   all contributions with the requested first-return time, including
+   contributions from different partitions.
+
+The formal result covers the binary disjoint-pair model. Lean uses
+finite queues to establish the counting argument in [STREAMS.md](../STREAMS.md).
+The [Python calculator](../elimination.py) uses a separate, faster
+implementation. The theorem does not certify that program, its finer
+unblocked **visit** counts or the specific maximum reported for 100
+pairs. The interpretation of the largest part as the maximum free
+supply is a separate written argument.
+
+## Worked examples and local identities
+
+- [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
+  on zero and full budgets, a mixed grid, all ten nonzero period counts
+  at twelve pairs and six twos, and the two spacings at 1,301. The
+  kernel computes the results from the formula without listing the words.
 - [Halving.lean](Halving.lean) checks the [two starts at 1,301](../ELIMINATION.md).
   Theorem `same_sum_1301` verifies the selected summands and the two least
   periods of 94 and 47 turns. `same_totals` computes the same pickup totals
@@ -29,11 +115,6 @@ directory. The build has no external packages.
 - [SixExample.lean](SixExample.lean) checks every turn on all 2,510
   starts at twelve pairs with six twos. This is the largest finite
   example and the most resource-intensive part of the build.
-
-The [global reconstruction](../STREAMS.md) and the
-[general multiplicity formula](../ELIMINATION.md#counting-all-the-cycles)
-are written proofs. The selected formal results above and the complete
-finite examples can be checked independently of those arguments.
 
 ## Exact return times and cycle counts
 

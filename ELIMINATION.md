@@ -26,8 +26,10 @@ takes two turns.
 
 The [complete proof of the reduction](STREAMS.md) gives the inverse
 construction and proves that it counts every cycle exactly once.
-This note explains the calculation, the exceptional case and the
-checks. [Python implementation](elimination.py) · [Lean coverage](lean/README.md)
+The [Lean theorem](lean/Spectrum.lean) proves the turn counts directly
+from the exchange rule. This note explains the calculation, the
+exceptional case and the checks. [Python implementation](elimination.py)
+· [Guide to the formal proof](lean/README.md#the-general-counting-theorem)
 
 ## The walk at 1,301
 
@@ -200,7 +202,11 @@ At the outer layer three patterns are opposite pairs and the remaining
 - $2\cdot7\cdot3/21=2$ cycles of length **47**,
 - $2\cdot7\cdot18/42=6$ cycles of length **94**.
 
-Together they contain 658 starts.
+Together they contain 658 starts. How many 94-turn cycles are there
+across *all* partitions? Two more come from $5+1$. That brings the
+total to eight. [Lean checks both contributions](lean/SpectrumExamples.lean).
+This is why counts for equal periods must be added even when their
+partitions and descent counts differ.
 
 ### Counting unblocked cycles
 
@@ -315,8 +321,17 @@ lake build
   at twelve pairs, including disjointness and exact coverage.
 - [Elimination.lean](lean/Elimination.lean) proves the local exchange
   and insertion rules, the probe recurrence and the joint-period
-  lemma. The [global bijection](STREAMS.md) and resulting general
-  cycle census are written proofs.
+  lemma. [Lift.lean](lean/Lift.lean) proves that the first joint return
+  lifts to the first return of the expanded walk.
+- [Counting.lean](lean/Counting.lean) proves the multiplicity formula by
+  induction on the layers. [Spectrum.lean](lean/Spectrum.lean) proves
+  the general turn census, including the unblocked contribution. The
+  statement `general_counting` gives one representative per cycle of the
+  requested least period under the original turn function.
+- [SpectrumExamples.lean](lean/SpectrumExamples.lean) checks the formula
+  at twelve and thirteen pairs. The Python implementation, the finer
+  unblocked visit-period calculation and the maximum at 100 pairs remain
+  outside the formal proof.
 
 ## Context and scope
 

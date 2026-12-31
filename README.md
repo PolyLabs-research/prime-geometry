@@ -24,7 +24,7 @@ Change just **19 + 29** to **17 + 31**. We still have 1,301. Keep the pairs and 
 
 The [general period rule](ELIMINATION.md) explains why. At a blocked start, append a zero and remove all adjacent `10` pairs in one pass. Record where the pairs need to go back. Both starts reduce to the same shorter word. The second spacing pattern repeats after only three steps. [Lean verifies the two sums and first returns](lean/Halving.lean).
 
-The rule gives **every cycle length and its multiplicity** for any number of disjoint pairs and any budget. At twelve pairs and six twos, it gives [94 cycles on all 2,510 starts](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos). At 100 pairs and 18 twos it predicts a longest wait of **1,190,030,047 turns**. A [separate simulator](long_return.cpp) checked one such start at every turn through its first return.
+How many cycles have each first return? [Lean proves the general counting theorem](lean/Spectrum.lean) for every positive number of disjoint pairs and every budget. The proof shows that the formula counts each turn cycle exactly once. At twelve pairs and six twos, it gives [94 cycles on all 2,510 starts](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos). At 100 pairs and 18 twos it predicts a longest wait of **1,190,030,047 turns**. A [separate simulator](long_return.cpp) checked one such start at every turn through its first return.
 
 [How to calculate a period](ELIMINATION.md) · [Why the reduction works](STREAMS.md) · [Python calculator](elimination.py) · [Lean proofs](lean/README.md)
 
@@ -133,7 +133,7 @@ cd lean
 lake build
 ```
 
-Lean proves the general formula for the second pair at budget three, the full-budget complement rule, the algebra of the family totals, local deletion identities, both returns at 1,301 and seven complete finite cycle lists. The full classifications for arbitrary pair counts are written proofs awaiting peer review.
+The [guide to the proof](lean/README.md#the-general-counting-theorem) connects the recurrence to the original turn rule. Lean also checks both returns at 1,301 and seven complete finite cycle lists. The research notes await independent peer review.
 
 ## Source and licence
 
