@@ -1,0 +1,6 @@
+name = "prime-geometry"
+defaultTargets = ["PrimeGeometry"]
+
+[[lean_lib]]
+name = "PrimeGeometry"
+roots = ["Arithmetic", "Examples", "Transfer", "Switch"]

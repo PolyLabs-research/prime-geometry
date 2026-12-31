@@ -11,6 +11,9 @@ unchanged from the PolyLabs Research lattice-lab website at revision
 d5decf763585ec23702089cd51b182662e970d83.
 https://github.com/PolyLabs-research/lattice-lab/tree/d5decf763585ec23702089cd51b182662e970d83/site
 
+The working note on short returns, its two diagrams, the additional
+Python scripts and the Lean files extend that work on 31 December 2026.
+
 The code is licensed under the Apache License, Version 2.0 (LICENSE).
 The text and figures are licensed under Creative Commons Attribution
 4.0 International (LICENSE-CC-BY-4.0).

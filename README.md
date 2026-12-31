@@ -14,7 +14,27 @@ At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 cor
 
 Take **n** disjoint pairs two apart and **b** spare twos when all choices are low, with 1 ≤ b ≤ n. Visit each pair once per turn, repeating the same order.
 
-**A returning start exists exactly when 2b > n.** A return requires every visit to succeed. If the first turn reaches height *h*, the second reaches *n − h* at the same step. Both must fit at or below the limit, so the path has to stay between *n − b* and *b*. [Read the proof](THEORY.md#the-two-turn-criterion).
+**A two-turn return is possible exactly when 2b > n.** Returning in two turns requires every visit to succeed. If the first turn reaches height *h*, the second reaches *n − h* at the same step. Both must fit at or below the limit, so the path has to stay between *n − b* and *b*. [Read the proof](THEORY.md#the-two-turn-criterion).
+
+## Can the same five primes have two different return times?
+
+Keep **5 + 11 + 31 + 41 + 73 = 161**. This example uses a different set of pairs from the walk above. Pair 5 with 3 or with 7. Keep the other four pairs and the visit order fixed.
+
+[![Choosing 5 from (3,5) gives an alternating ring with a two-turn return. Choosing the same 5 from (5,7) gives a six-turn return.](figures/partner-of-five.svg)](SHORT-RETURNS.md#same-primes-different-return-time)
+
+The [partner-switch proof](SHORT-RETURNS.md#same-primes-different-return-time) covers any odd number of pairs $n\ge 3$ with an alternating start beginning high, no free twos and the same legal switch at an upper position. The first return changes from **2 to n + 1**. [See the Lean theorem](lean/Switch.lean).
+
+## What happens on the third turn?
+
+Back with the original five pairs at 161, start with **31** as the only upper prime. Following the exchanges gives
+`00100 → 10010 → 01001 → 00100`. So there is a way back in three turns.
+What happens to the other thirteen starts?
+
+[![All 16 starts at 161, grouped by first return. Rotating two opposite marks takes three turns, two separated marks take six, and an adjacent pair takes seven.](figures/three-cycles.svg)](SHORT-RETURNS.md)
+
+Read the five solid places clockwise from the top. A 1 in a dashed place is a spare two. Try rotating the first ring one place clockwise. The hidden 1 moves to the top, so the first pair switches from 11 to 13.
+
+The [working note on short returns](SHORT-RETURNS.md) explains why **two spare twos always give ⌊n/2⌋ + 1 cycles** for $n\ge2$ pairs. It also gives a test for short returns with other budgets. For instance, seven pairs and three twos need at least eight turns, but eight pairs and three twos can return in just three.
 
 ## The 15 extra edges
 
@@ -36,14 +56,18 @@ At nine links, one cycle covers the whole triangle. Add a third piece with the s
 
 ## Reproduce the results
 
-Run from the repository root with Python 3.10 or later. Both scripts use only the standard library.
+Run from the repository root with Python 3.10 or later. The scripts use only the standard library.
 
 ```sh
 python3 check.py
 python3 figures.py
+python3 short_returns.py
+python3 return_figure.py
 ```
 
-The [verifier](check.py) compares direct exchanges with an independent path count on 77 grids covering 53,233 starts. It also checks chain lengths 1 through 64 and the three-piece example. The [figure script](figures.py) regenerates all three SVGs from the rules.
+The [verifier](check.py) compares direct exchanges with an independent path count on 77 grids covering 53,233 starts. It also checks chain lengths 1 through 64 and the three-piece example. The [original figure script](figures.py) regenerates the two-turn, Petersen and chain figures.
+
+The [short-return checks](short_returns.py) compare the predictions with the published turn rule on 136 grids covering 1,114,095 starts. The [ring figure script](return_figure.py) draws the two new diagrams. The [Lean proofs](lean/README.md) check the ring updates, the transfer between rows, the period change, the arithmetic and selected examples.
 
 ## Source and licence
 
