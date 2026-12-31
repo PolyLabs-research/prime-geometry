@@ -3,4 +3,8 @@ defaultTargets = ["PrimeGeometry"]
 
 [[lean_lib]]
 name = "PrimeGeometry"
-roots = ["Arithmetic", "Examples", "Transfer", "Switch"]
+roots = [
+  "Arithmetic", "Examples", "Transfer", "Switch",
+  "Stride", "Counts", "Probe", "Columns",
+  "Three", "ThreeExamples", "FourExamples", "FiveExamples", "TenExample"
+]

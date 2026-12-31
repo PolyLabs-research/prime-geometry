@@ -36,6 +36,34 @@ Read the five solid places clockwise from the top. A 1 in a dashed place is a sp
 
 The [working note on short returns](SHORT-RETURNS.md) explains why **two spare twos always give ⌊n/2⌋ + 1 cycles** for $n\ge2$ pairs. It also gives a test for short returns with other budgets. For instance, seven pairs and three twos need at least eight turns, but eight pairs and three twos can return in just three.
 
+## Why can one more pair cut the wait from 38 turns to 13?
+
+Start with seven pairs and three twos in the all-low sum. Spend one two to raise just the second pair. It takes **38 turns** to return. Add an eighth pair, start it low and follow the same rule. Now it takes **13 turns**.
+
+[![With seven pairs a turn jumps seven places around a ring of 38, reaching every position. With eight pairs a turn jumps eight places around 52, reaching every fourth position.](figures/visit-rings.svg)](THREE-TWOS.md)
+
+The ring of individual visits gets longer. A turn now lands on only a quarter of its positions. This drop repeats from $4m-1$ to $4m$ pairs for every $m\ge2$. [See the sums and the proof](THREE-TWOS.md) or [open the general theorem in Lean](lean/Three.lean).
+
+To organise the cycles, look at the minimum number of high choices during the walk and whether they sit together. The written proofs give all cycle lengths and counts at three budgets.
+
+| Twos when all choices are low | Families | Example |
+| --- | ---: | --- |
+| [Three](THREE-TWOS.md) | 3 | At seven pairs, 64 starts split into cycles of 8, 8, 10 and 38 turns. |
+| [Four](FOUR-TWOS.md) | 5 | At eight pairs, the second pair alone returns in 59 turns. |
+| [Five](FIVE-TWOS.md) | 7 | At ten pairs, 638 starts fit into 24 cycles. Their periods range from 3 to 73. |
+
+Two [rotation rules](ROTATIONS.md) also work at larger budgets. The [multiset proof](MULTISETS.md) combines them by letting several marks share a position. For example, at twelve pairs and six twos it explains why 609 starts return in 29 turns. Finding **all** cycles at larger budgets is still open here.
+
+## Why do the counts go 3, 5, 7, 11, 15?
+
+These are the numbers of ways to split three, four, five, six and seven into positive integers when order is ignored. For example, the three partitions of three are $3$, $2+1$ and $1+1+1$. They match the three kinds of walk with three twos once there are at least five pairs.
+
+[![In eight visits two runs of two become a triple and a single. Both words have the same partition, 3 + 3 + 1.](figures/partition.svg)](PARTITIONS.md)
+
+The [partition theorem](PARTITIONS.md) works at **any budget** $b$ with at least $2b-1$ pairs. Each cycle keeps the same partition. Every partition occurs. We can read it from a single word without following the cycle. The [Lean proof](lean/Probe.lean) verifies that each count used to read the partition survives every visit.
+
+A partition can contain several cycles of different lengths. The open question is how their spacing determines those lengths.
+
 ## The 15 extra edges
 
 At `11000`, raising the third pair is blocked. In the Geometry atlas, the same label describes a product of two signs. Multiplying by the third sign gives `00011` because all five signs multiply to +1. The 15 extra edges from sign multiplication form the **Petersen graph**.
@@ -63,11 +91,27 @@ python3 check.py
 python3 figures.py
 python3 short_returns.py
 python3 return_figure.py
+python3 cycle_spectrum.py
+python3 partitions.py
+python3 visit_figure.py
 ```
 
 The [verifier](check.py) compares direct exchanges with an independent path count on 77 grids covering 53,233 starts. It also checks chain lengths 1 through 64 and the three-piece example. The [original figure script](figures.py) regenerates the two-turn, Petersen and chain figures.
 
-The [short-return checks](short_returns.py) compare the predictions with the published turn rule on 136 grids covering 1,114,095 starts. The [ring figure script](return_figure.py) draws the two new diagrams. The [Lean proofs](lean/README.md) check the ring updates, the transfer between rows, the period change, the arithmetic and selected examples.
+The [short-return checks](short_returns.py) compare the predictions with the published turn rule on 136 grids covering 1,114,095 starts. The [ring figure script](return_figure.py) draws the two-twos and partner-switch diagrams.
+
+The [cycle checks](cycle_spectrum.py) compare the counts and periods with direct simulation for all **2,901,856 starts** at budgets three, four and five, up to 35 pairs. That covers 96 combinations of pair count and budget. The script also checks 19,474 returns for the two rotations and 93,655 for the multiset rule through 20 pairs. Some of these tests cover the same starts.
+
+The [partition checks](partitions.py) cover 1,748,286 starts over 100 grids through 19 pairs. The [visit diagram script](visit_figure.py) draws the two visit rings, the five multiset steps and the partition example.
+
+With Lean installed through Elan, run the [formal checks](lean/README.md) from the repository root.
+
+```sh
+cd lean
+lake build
+```
+
+Lean proves the general formula for the second pair at budget three, the full-budget complement rule, the algebra of the family totals and six complete finite cycle lists. The full classifications for arbitrary pair counts are written proofs awaiting peer review.
 
 ## Source and licence
 

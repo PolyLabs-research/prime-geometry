@@ -1,8 +1,7 @@
-# Lean checks for short returns
+# Lean proofs for prime-sum walks
 
-The [working note](../SHORT-RETURNS.md) proves a period bound and counts
-cycles for the disjoint pairs. The files here check parts of that proof
-and the examples. They use the standard library in Lean 4.35.0.
+These proofs use the disjoint-pair turn from [Examples.lean](Examples.lean)
+and the standard library in Lean 4.35.0.
 
 With Lean available through Elan, run from the repository root.
 
@@ -14,7 +13,59 @@ lake build
 The [toolchain file](lean-toolchain) selects the version inside this
 directory. The build has no external packages.
 
-## What is checked?
+## Exact return times and cycle counts
+
+- [Stride.lean](Stride.lean) proves `exact_stride` for any function.
+  If a point has least period $P$, taking $n$ steps at a time gives it
+  least period $P/\gcd(n,P)$ for every positive $n$.
+- [Three.lean](Three.lean) proves `singleton_period` from the original
+  turn function. For $n=q+3$ pairs and three twos, the word with only
+  position two high first returns in $(n(n-1)-4)/\gcd(n,4)$ turns.
+  The proof relates turns to queue visits, checks both paths between
+  single high choices, and excludes every earlier return.
+- [FiveExamples.lean](FiveExamples.lean) proves `turn_full` and
+  `full_period`. For any positive length $n$ with budget $n$ a turn
+  complements the word, so its first return takes two turns.
+- [Counts.lean](Counts.lean) proves the three polynomial identities
+  used to sum the family sizes. These are the identities after clearing
+  the denominators by 6, 24 and 120. The derivation of the families,
+  their individual counts and their disjointness for arbitrary $n$
+  remain in the [three](../THREE-TWOS.md), [four](../FOUR-TWOS.md) and
+  [five](../FIVE-TWOS.md) twos notes. The [rotation](../ROTATIONS.md)
+  and [multiset](../MULTISETS.md) arguments are also written proofs.
+
+## What stays fixed during a visit?
+
+The [partition note](../PARTITIONS.md) reads a partition from the total
+number of pickups made by a counter at each capacity.
+
+- [Probe.lean](Probe.lean) proves the local exchange identity and
+  `closed_iff` for the possible closed pickup totals. At $n\ge2b-1$,
+  `closed_energy` and `unique_closed` give existence and uniqueness,
+  and `energy_visit` proves that the two-scan calculation is invariant
+  at every capacity and every legal word.
+- [Columns.lean](Columns.lean) proves `monotone`, `concave` and
+  `increments` for pickups in any binary word from an empty counter.
+  This is the inequality that orders the columns at a minimum.
+
+The arguments connecting the two scans at a minimum, reading the
+largest part and realising every partition are written proofs.
+
+## Complete finite cycle lists
+
+Each file below checks that a turn advances every list by one place,
+including the last step back to the start. The concatenated lists are
+a permutation of all legal starts. Since the enumeration has no repeats,
+each listed cycle has least period equal to its length.
+
+| Twos | Pairs | Legal starts | File |
+| ---: | ---: | ---: | --- |
+| 3 | 7 and 8 | 64 and 93 | [ThreeExamples.lean](ThreeExamples.lean) also checks the two ring membership tests. |
+| 4 | 8 | 163 | [FourExamples.lean](FourExamples.lean) checks all 13 cycles. |
+| 5 | 6 and 8 | 63 and 219 | [FiveExamples.lean](FiveExamples.lean) includes the six-pair exception. |
+| 5 | 10 | 638 | [TenExample.lean](TenExample.lean) proves the 24 listed periods and uses a permutation-preserving sort to check coverage. |
+
+## The [short-return note](../SHORT-RETURNS.md)
 
 - [Switch.lean](Switch.lean) proves `switch_any_upper` for arbitrary
   $m\ge1$. In $2m+1$ positions, the alternating word beginning with 1
@@ -42,7 +93,7 @@ directory. The build has no external packages.
   equivalent to divisibility, determines the candidate period and checks
   the converse arithmetic.
 
-## Finite examples
+### Earlier examples
 
 `cycle_lengths_161` checks that each of the [three displayed
 cycles](../figures/three-cycles.svg) follows the actual turn rule,

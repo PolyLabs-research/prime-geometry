@@ -6,13 +6,14 @@ Geometry atlas and Primes, 16 December 2026.
 https://polylabs-research.net/prime-geometry
 
 The README and proof notes adapt the article for GitHub. The SVG figures
-illustrate the published examples. The verifier check.py is reproduced
+illustrate the examples. The verifier check.py is reproduced
 unchanged from the PolyLabs Research lattice-lab website at revision
 d5decf763585ec23702089cd51b182662e970d83.
 https://github.com/PolyLabs-research/lattice-lab/tree/d5decf763585ec23702089cd51b182662e970d83/site
 
-The working note on short returns, its two diagrams, the additional
-Python scripts and the Lean files extend that work on 31 December 2026.
+The notes on short returns, cycle lengths with three to five twos,
+rotations, multisets and partitions, together with their diagrams, Python checks
+and Lean files, extend that work on 31 December 2026.
 
 The code is licensed under the Apache License, Version 2.0 (LICENSE).
 The text and figures are licensed under Creative Commons Attribution

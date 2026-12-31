@@ -293,8 +293,10 @@ therefore gives exactly one cycle, proving the formula.
 These arguments concern the [disjoint pairs](THEORY.md#disjoint-pairs)
 and the fixed visit order repeated every turn. They depend on the common
 gap of two. They say nothing about how frequently twin primes occur.
-The overlapping chains use a different update rule. The general spectrum
-above the boundary for $b>2$ remains open in this note.
+The overlapping chains use a different update rule. The follow-up notes
+give the complete cycle lengths for [three](THREE-TWOS.md), [four](FOUR-TWOS.md) and
+[five spare twos](FIVE-TWOS.md). The [multiset rule](MULTISETS.md)
+accounts for some families at higher budgets.
 
 - [Python](short_returns.py) compares predicted starts and periods with
   the original [turn](check.py) for every $1\le b\le n\le16$. It also
