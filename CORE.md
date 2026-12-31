@@ -201,6 +201,11 @@ to compare within a group and between neighbours. A comparison
 between neighbours alone cannot establish a win against every group
 at the same width.
 
+The [follow-up on overlapping groups](OVERLAP.md) finds a counterexample
+at 26. The candidate carrying the extra factor has an aligned position
+in common with each rival individually. The winning formula still
+loses a factor of three.
+
 ## Verification
 
 [SquareCore.lean](lean/SquareCore.lean) proves the exact intervals and

@@ -275,6 +275,19 @@ from leading partitions to costs is explained in the note and tested
 in [Python](../square_core_checks.py). Replay all three modules with
 `lake env leanchecker --fresh SquareOffsets` after building.
 
+## Can overlapping groups hide a change?
+
+[Overlap.lean](Overlap.lean) proves `meets_every_26` for the cost lists
+and `one_change_iff` for a shift under which only one candidate's divisor
+can change. [OverlapBounds.lean](OverlapBounds.lean) proves upper bounds
+on the best possible rival ratios in two reduced tables using kernel
+evaluation. The theorem `hidden_of_covered` explains how such a table
+proves a shift invisible when it covers the cheaper endpoints.
+
+The [finite checks](../overlap_checks.py) rebuild the local periods and
+verify the tables against the partitions in the [overlap note](../OVERLAP.md).
+Replay with `lake env leanchecker --fresh OverlapBounds` after building.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

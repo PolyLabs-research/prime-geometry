@@ -46,6 +46,14 @@ At 111 twos, all 65 leading partitions follow the same square pattern at positio
 
 [Find the exact boundary](CORE.md) · [Check a budget](square_core.py) · [Sharp bound on surviving runs in Lean](lean/SquareOffsets.lean)
 
+## Can the overlapping groups preserve the full period?
+
+At **26 twos** every neighbouring pair shares a square position. All pairs and triples of consecutive groups keep their full periods. Combine the first four groups and a factor of three disappears. Move the same four-group window one place and the factor returns.
+
+[![At 26 twos the six groups overlap. Only the first of the three four-centre blocks loses a factor of three.](figures/overlap.svg)](OVERLAP.md)
+
+[Why the chain fails](OVERLAP.md) · [Check the comparisons](overlap_checks.py) · [Lean proofs of the bounds](lean/OverlapBounds.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.
