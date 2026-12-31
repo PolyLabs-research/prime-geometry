@@ -400,6 +400,13 @@ in this proof need not exist. The interval proved here covers a
 vanishing fraction of a long row. It gives no reason to treat 120
 as a final cutoff.
 
+The [exact geometric boundary](CORE.md) is now known. After measuring
+from each candidate's own centre, all candidates share precisely
+the indices $r$ through $k-r$. The last shared position disappears
+when $2r>k$. This pinpoints where the common interval ends. The
+estimates used here also require enough primes for each comparison,
+so the period theorem still has the narrower range stated above.
+
 This is a written research argument awaiting independent review.
 Only the final implication from witnesses to minimality is formalised
 in [Exposure.lean](lean/Exposure.lean). The [new finite checks](extension_checks.py)

@@ -38,6 +38,14 @@ The [extended survey](losses-extension.csv) finds no more through **120 twos**. 
 
 [Read the argument](BAND.md) · [Replay the checks](extension_checks.py) · [Final implication in Lean](lean/Exposure.lean)
 
+## Where does the shared square pattern end?
+
+At 111 twos, all 65 leading partitions follow the same square pattern at positions 6, 7 and 8, measured from their own centres. At 112 only position 7 remains. At **113** the last shared position disappears. Group the partitions by centre and each group still has seven positions in common.
+
+[![Three shared positions at 111, one at 112 and none at 113. The nine groups at 113 still overlap.](figures/core.svg)](CORE.md)
+
+[Find the exact boundary](CORE.md) · [Check a budget](square_core.py) · [Sharp bound on surviving runs in Lean](lean/SquareOffsets.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

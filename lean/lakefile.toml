@@ -31,5 +31,8 @@ roots = [
   "SevenOthers", "Seven", "QuasiCheck",
 
   # Least periods and the quartic threshold
-  "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck", "Visibility", "Exposure"
+  "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck", "Visibility", "Exposure",
+
+  # Geometry of the square offsets
+  "SquareCore", "SquareRun", "SquareOffsets"
 ]

@@ -259,6 +259,22 @@ lake build
 lake env leanchecker --fresh Exposure
 ~~~
 
+## Where the shared square positions disappear
+
+The [square geometry note](../CORE.md) describes a partition by the
+costs of raising initial segments and repeating sizes. In the namespace
+`PrimeGeometry.Squares`, [SquareCore.lean](SquareCore.lean) proves
+`shared_iff`, `shared_run`, `centre_iff` and `pair_overlap`.
+[SquareRun.lean](SquareRun.lean) proves the lower bound on the
+longest shifted run and constructs a candidate attaining it.
+
+[SquareOffsets.lean](SquareOffsets.lean) derives the offsets from the
+rows built from those costs. Its theorem `longest_guarantee` gives
+both bounds for actual square runs of offsets. The inverse mapping
+from leading partitions to costs is explained in the note and tested
+in [Python](../square_core_checks.py). Replay all three modules with
+`lake env leanchecker --fresh SquareOffsets` after building.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
