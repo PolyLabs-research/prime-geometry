@@ -10,6 +10,24 @@ A turn visits **(11, 13), (17, 19), (29, 31), (41, 43), (59, 61)** in order. Cho
 
 At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 corners. At **163**, a third 2 opens another ten corners. Exactly two starts now return, alternating between heights two and three. [Try both walks →](https://polylabs-research.net/prime-geometry#walk)
 
+## What makes a first return take exactly half as long?
+
+Write **1,301** as the sum of thirteen primes.
+
+$$
+11+\mathbf{19}+\mathbf{29}+41+61+73+101+107+139+151+179+193+197.
+$$
+
+Change just **19 + 29** to **17 + 31**. We still have 1,301. Keep the pairs and their order fixed. The wait falls from **94 turns to 47**.
+
+[![The same partition 2 + 2 + 1 + 1. Moving one high choice puts the two marks opposite each other on a six-place ring, halving the first return.](figures/spacing.svg)](ELIMINATION.md)
+
+The [general period rule](ELIMINATION.md) explains why. At a blocked start, append a zero and remove all adjacent `10` pairs in one pass. Record where the pairs need to go back. Both starts reduce to the same shorter word. The second spacing pattern repeats after only three steps. [Lean verifies the two sums and first returns](lean/Halving.lean).
+
+The rule gives **every cycle length and its multiplicity** for any number of disjoint pairs and any budget. At twelve pairs and six twos, it gives [94 cycles on all 2,510 starts](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos). At 100 pairs and 18 twos it predicts a longest wait of **1,190,030,047 turns**. A [separate simulator](long_return.cpp) checked one such start at every turn through its first return.
+
+[How to calculate a period](ELIMINATION.md) · [Why the reduction works](STREAMS.md) · [Python calculator](elimination.py) · [Lean proofs](lean/README.md)
+
 ## The two-turn rule
 
 Take **n** disjoint pairs two apart and **b** spare twos when all choices are low, with 1 ≤ b ≤ n. Visit each pair once per turn, repeating the same order.
@@ -52,7 +70,7 @@ To organise the cycles, look at the minimum number of high choices during the wa
 | [Four](FOUR-TWOS.md) | 5 | At eight pairs, the second pair alone returns in 59 turns. |
 | [Five](FIVE-TWOS.md) | 7 | At ten pairs, 638 starts fit into 24 cycles. Their periods range from 3 to 73. |
 
-Two [rotation rules](ROTATIONS.md) also work at larger budgets. The [multiset proof](MULTISETS.md) combines them by letting several marks share a position. For example, at twelve pairs and six twos it explains why 609 starts return in 29 turns. Finding **all** cycles at larger budgets is still open here.
+Two [rotation rules](ROTATIONS.md) also work at larger budgets. The [multiset proof](MULTISETS.md) combines them by letting several marks share a position. For example, at twelve pairs and six twos it explains why 609 starts return in 29 turns. The [full count](ELIMINATION.md#all-2510-starts-at-twelve-pairs-and-six-twos) explains the other 1,901 starts too.
 
 ## Why do the counts go 3, 5, 7, 11, 15?
 
@@ -62,7 +80,7 @@ These are the numbers of ways to split three, four, five, six and seven into pos
 
 The [partition theorem](PARTITIONS.md) works at **any budget** $b$ with at least $2b-1$ pairs. Each cycle keeps the same partition. Every partition occurs. We can read it from a single word without following the cycle. The [Lean proof](lean/Probe.lean) verifies that each count used to read the partition survives every visit.
 
-A partition can contain several cycles of different lengths. The open question is how their spacing determines those lengths.
+A partition can contain several cycles of different lengths. The [deletion rule](ELIMINATION.md#remove-one-layer) finds the repetition lengths that determine each period.
 
 ## The 15 extra edges
 
@@ -94,6 +112,8 @@ python3 return_figure.py
 python3 cycle_spectrum.py
 python3 partitions.py
 python3 visit_figure.py
+python3 elimination_checks.py
+python3 spacing_figure.py
 ```
 
 The [verifier](check.py) compares direct exchanges with an independent path count on 77 grids covering 53,233 starts. It also checks chain lengths 1 through 64 and the three-piece example. The [original figure script](figures.py) regenerates the two-turn, Petersen and chain figures.
@@ -104,6 +124,8 @@ The [cycle checks](cycle_spectrum.py) compare the counts and periods with direct
 
 The [partition checks](partitions.py) cover 1,748,286 starts over 100 grids through 19 pairs. The [visit diagram script](visit_figure.py) draws the two visit rings, the five multiset steps and the partition example.
 
+The [general checks](elimination_checks.py) compare the periods and cycle counts against the original turn for all 171 positive-budget grids through 18 pairs, covering 4,980,717 starts. [spacing_figure.py](spacing_figure.py) draws the two cases at 1,301. The optional [billion-turn check](ELIMINATION.md#reproduce-the-results) uses a C++17 compiler.
+
 With Lean installed through Elan, run the [formal checks](lean/README.md) from the repository root.
 
 ```sh
@@ -111,7 +133,7 @@ cd lean
 lake build
 ```
 
-Lean proves the general formula for the second pair at budget three, the full-budget complement rule, the algebra of the family totals and six complete finite cycle lists. The full classifications for arbitrary pair counts are written proofs awaiting peer review.
+Lean proves the general formula for the second pair at budget three, the full-budget complement rule, the algebra of the family totals, local deletion identities, both returns at 1,301 and seven complete finite cycle lists. The full classifications for arbitrary pair counts are written proofs awaiting peer review.
 
 ## Source and licence
 

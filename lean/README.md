@@ -13,6 +13,28 @@ lake build
 The [toolchain file](lean-toolchain) selects the version inside this
 directory. The build has no external packages.
 
+## The general period calculation
+
+- [Halving.lean](Halving.lean) checks the [two starts at 1,301](../ELIMINATION.md).
+  Theorem `same_sum_1301` verifies the selected summands and the two least
+  periods of 94 and 47 turns. `same_totals` computes the same pickup totals
+  at capacities one and two. Primality of the supplied pairs is checked
+  in [Python](../elimination_checks.py).
+- [Elimination.lean](Elimination.lean) proves that a pair of inputs 10
+  is equivalent to outputs 01, and that inserting such pairs preserves
+  the supply seen by subsequent visits. `scan_erase_append` proves the
+  pickup recurrence under one simultaneous deletion for any binary word
+  and any probe capacity. `joint_period` combines two given return
+  conditions by taking the least common multiple.
+- [SixExample.lean](SixExample.lean) checks every turn on all 2,510
+  starts at twelve pairs with six twos. This is the largest finite
+  example and the most resource-intensive part of the build.
+
+The [global reconstruction](../STREAMS.md) and the
+[general multiplicity formula](../ELIMINATION.md#counting-all-the-cycles)
+are written proofs. The selected formal results above and the complete
+finite examples can be checked independently of those arguments.
+
 ## Exact return times and cycle counts
 
 - [Stride.lean](Stride.lean) proves `exact_stride` for any function.
@@ -64,6 +86,7 @@ each listed cycle has least period equal to its length.
 | 4 | 8 | 163 | [FourExamples.lean](FourExamples.lean) checks all 13 cycles. |
 | 5 | 6 and 8 | 63 and 219 | [FiveExamples.lean](FiveExamples.lean) includes the six-pair exception. |
 | 5 | 10 | 638 | [TenExample.lean](TenExample.lean) proves the 24 listed periods and uses a permutation-preserving sort to check coverage. |
+| 6 | 12 | 2,510 | [SixExample.lean](SixExample.lean) checks the 94 cycles by the original turn rule. |
 
 ## The [short-return note](../SHORT-RETURNS.md)
 

@@ -342,8 +342,8 @@ They make one cycle, leaving four visit cycles of length twelve.
 - [cycle_spectrum.py](cycle_spectrum.py) calculates all seven counts
   and checks the predicted cycles against direct visits and turns.
 - The [multiset proof](MULTISETS.md) extends the two-mark calculation
-  to more marks and larger budgets. A full classification for arbitrary
-  budgets remains open in these notes.
+  to more marks and larger budgets. The [deletion rule](ELIMINATION.md)
+  gives all periods and cycle counts for arbitrary budgets.
 
 The general seven-family proof is written mathematics awaiting peer
 review. It concerns a fixed list of pairs and makes no assumption

@@ -263,7 +263,7 @@ The two runs of length two have only one zero between them. The probe
 detects how much room that gap frees. Reading the runs individually
 loses this information.
 
-## Checks and open question
+## Checks and follow-up
 
 - [Probe.lean](lean/Probe.lean) proves the local exchange table and
   preservation of the set of closed pickup totals in both directions.
@@ -279,8 +279,10 @@ loses this information.
   Through 15 pairs it also follows a closed probe at every capacity
   from 1 to $b$ around every cycle and checks the direct calculation
   at every word.
-- The next question is how to count cycles and predict their periods
-  **within a given partition**, especially when several parts exceed one.
+- The [deletion and spacing rule](ELIMINATION.md) now gives the
+  periods and multiplicities **within each partition**. At thirteen
+  pairs and six twos, the partition $2+2+1+1$ gives two cycles of
+  47 turns and six of 94 turns.
 
 This is a working note about the binary exchange rule. It has not been
 peer reviewed and makes no claim of priority.

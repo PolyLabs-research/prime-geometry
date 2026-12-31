@@ -12,8 +12,10 @@ d5decf763585ec23702089cd51b182662e970d83.
 https://github.com/PolyLabs-research/lattice-lab/tree/d5decf763585ec23702089cd51b182662e970d83/site
 
 The notes on short returns, cycle lengths with three to five twos,
-rotations, multisets and partitions, together with their diagrams, Python checks
-and Lean files, extend that work on 31 December 2026.
+rotations, multisets, partitions and the general period rule extend
+that work on 31 December 2026. They include diagrams, Python checks,
+Lean files and an independent C++ simulation. ELIMINATION.md cites
+the related work on 10-elimination in periodic box-ball systems.
 
 The code is licensed under the Apache License, Version 2.0 (LICENSE).
 The text and figures are licensed under Creative Commons Attribution

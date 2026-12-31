@@ -5,6 +5,6 @@ defaultTargets = ["PrimeGeometry"]
 name = "PrimeGeometry"
 roots = [
   "Arithmetic", "Examples", "Transfer", "Switch",
-  "Stride", "Counts", "Probe", "Columns",
-  "Three", "ThreeExamples", "FourExamples", "FiveExamples", "TenExample"
+  "Stride", "Counts", "Probe", "Columns", "Elimination",
+  "Three", "ThreeExamples", "FourExamples", "FiveExamples", "TenExample", "SixExample", "Halving"
 ]
