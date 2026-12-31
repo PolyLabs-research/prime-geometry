@@ -311,9 +311,9 @@ multiples of the period.
 
 A full calculation gives 30 distinct winning formulas. Among budgets
 **0 through 36**, the only other reductions from the joint period
-occur at 26 and 27 twos, each by a factor of three. This is a finite
-check. A rule predicting exactly which budgets admit a reduction
-remains open here.
+occur at 26 and 27 twos, each by a factor of three. The [extended survey](LOSSES.md) finds no further
+reductions through 105. It also proves that every budget one above
+a triangular number keeps the full combined period.
 
 ## Reproduce
 

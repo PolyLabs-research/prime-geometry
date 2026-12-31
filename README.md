@@ -20,6 +20,16 @@ Ten is a triangular number, 1 + 2 + 3 + 4. List the squares from 0² to 4², ski
 
 [Read the argument](PERIODS.md) · [Predict a period](periods.py) · [Lean proofs at six and ten twos](lean/PeriodCheck.lean)
 
+## Which budgets keep the full period?
+
+The combined period tracks every candidate formula. Sometimes the winner repeats sooner. Of the first 105 budgets this happens at just **9, 26 and 27**.
+
+[![The first 105 budgets. Nine loses a factor of seven. Twenty-six and twenty-seven each lose a factor of three. The blue column always keeps the full period.](figures/losses.svg)](LOSSES.md)
+
+The blue column starts 2, 4, 7, 11, 16, … Each budget is one above a triangular number. [The full period survives in every row of this column](LOSSES.md#one-above-a-triangular-budget), even beyond the chart.
+
+[Why a factor disappears](LOSSES.md) · [Survey and witnesses](losses.csv) · [Comparison theorem in Lean](lean/Visibility.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

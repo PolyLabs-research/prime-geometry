@@ -227,6 +227,24 @@ lake build
 lake env leanchecker --fresh PeriodCheck
 ~~~
 
+## Which changes affect the winning formula?
+
+[Visibility.lean](Visibility.lean) ranks distinct numerator polynomials
+in coefficient order. The theorem **changed_iff** gives an exact test
+for a change of label, including ties. **hidden_iff** applies it to
+a whole shift. **no_loss** proves that a visible change at every
+prime shift suffices for the full combined period to be minimal.
+**ratio_forces_change** verifies the two-candidate inequality used in
+the [one-extra-two proof](../LOSSES.md#one-above-a-triangular-budget).
+
+The bounds for that infinite family and the survey of 105 budgets
+are written and computational results. After building, replay the
+formal comparison proofs with the following command.
+
+~~~sh
+lake env leanchecker --fresh Visibility
+~~~
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

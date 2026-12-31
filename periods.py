@@ -1,13 +1,15 @@
 """The shortest eventual formula period of a fixed-budget disjoint-pair walk.
 
 Uses the budget only. The tables are local to one prime at a time.
-See PERIODS.md for the proof, including the special staircase formula.
+See PERIODS.md for the staircase formula and LOSSES.md for the next budget.
 """
 
 from dataclasses import dataclass
 from itertools import product
-from math import gcd, isqrt, lcm, prod
+from math import lcm, prod
+from random import Random
 
+from divisor_periods import components, joint_period, primes_through
 from growth import exponent
 from quasi import Family
 
@@ -27,19 +29,12 @@ def staircase_period(k):
     return result
 
 
-def _small_primes(bound):
-    """Only primes up to twice the budget can enter a period."""
-    for p in range(2, bound+1):
-        if all(p % j for j in range(2, isqrt(p)+1)):
-            yield p
-
-
 def staircase_fast(k):
     """Same answer via the balanced sums of powers criterion."""
     if k < 0:
         raise ValueError("Negative staircase height")
     result = 1
-    for p in _small_primes(max(k, 2*k-3)):
+    for p in primes_through(max(k, 2*k-3)):
         power = 1
         while power*p <= k:
             power *= p
@@ -68,37 +63,10 @@ def contenders(b):
     return sorted(candidates, key=lambda f: f.numerator[::-1], reverse=True)
 
 
-def _power_in(d, p):
-    result = 1
-    while d % p == 0:
-        result *= p
-        d //= p
-    return result
-
-
-def _component(f, p, cap, largest):
-    """Least local period of one divisor, using the bounds in QUASI.md."""
-    height = _power_in(largest, p)
-    if height == 1:
-        return (1,)
-    values = tuple(gcd(f.divisor(n), height) for n in range(min(cap, height)))
-    while len(values) > 1:
-        step = len(values)//p
-        if values[step:] != values[:-step]:
-            break
-        values = values[:step]
-    return values
-
-
 def local_tables(b, families):
     """For each prime store the vector of local divisor parts by residue."""
-    maxima = [f.modulus() for f in families]
     tables = {}
-    for p in _small_primes(2*b):
-        power = p
-        while power*p <= 2*b:
-            power *= p
-        blocks = [_component(f, p, power*power, m) for f, m in zip(families, maxima)]
+    for p, blocks in components(b, families, materialize=True):
         size = max(map(len, blocks))
         if size > 1 or any(w[0] != 1 for w in blocks):
             tables[p] = tuple(tuple(w[r % len(w)] for w in blocks) for r in range(size))
@@ -140,6 +108,56 @@ def _frontier(options, i):
         keep = [(x, s) for x, s in keep if not better(values, x)]
         keep.append((values, r))
     return keep
+
+
+def _improve(options, i, initial, attempts):
+    """Try to make i win by improving its worst rival ratios first.
+
+    This only supplies positive witnesses. A miss always leaves the
+    exhaustive search to decide whether the shift can be removed.
+    """
+    rng = Random(100+i)
+    groups = list(options)
+    for trial in range(attempts):
+        if trial:
+            rng.shuffle(groups)
+        values = initial
+        chosen = {}
+        for m, options_m in groups:
+            factors, r = options_m[0]
+            if trial:
+                lowest = min(v[i] for v, _ in options_m)
+                factors, r = rng.choice([pair for pair in options_m if pair[0][i] == lowest])
+            values = _multiply(values, factors)
+            chosen[m] = factors, r
+
+        def wins():
+            return min(range(len(values)), key=values.__getitem__) == i
+
+        if wins():
+            return [(m, r) for m, (_, r) in chosen.items()]
+        for _ in range(6):
+            changed = False
+            for m, options_m in groups:
+                old, old_r = chosen[m]
+                base = tuple(x//y for x, y in zip(values, old))
+                common = max(v[i] for v, _ in options_m)
+
+                def quality(pair):
+                    v, _ = pair
+                    scale = common//v[i]
+                    return sorted(x*y*scale for x, y in zip(base, v))
+
+                best = max(options_m, key=quality)
+                if best[1] != old_r and quality(best) > quality(chosen[m]):
+                    chosen[m] = best
+                    values = _multiply(base, best[0])
+                    changed = True
+                    if wins():
+                        return [(m, r) for m, (_, r) in chosen.items()]
+            if not changed:
+                break
+    return None
 
 
 def _winning_completion(options, i, initial):
@@ -218,7 +236,20 @@ def _obstruction(tables, p, step, ranks):
                 trials.setdefault((x, i, a), (r, s))
             elif y < x:
                 trials.setdefault((y, i, b), (s, r))
-    for (_, i, v), (r, s) in sorted(trials.items()):
+    ordered = sorted(trials.items())
+    if len(ranks) >= 30:
+        # Distinct primes can have the same table length only when
+        # both are constant. Fold these into the starting costs.
+        varying = [(m, opts) for m, opts in options if m > 1]
+        for attempts in (2, 16):
+            for (_, i, v), (r, s) in ordered[:12]:
+                for m, opts in options:
+                    if m == 1:
+                        v = _multiply(v, opts[0][0])
+                path = _improve(varying, i, v, attempts)
+                if path is not None:
+                    return _combine(path+[(len(rows), r)]), _combine(path+[(len(rows), s)])
+    for (_, i, v), (r, s) in ordered:
         path = _winning_completion(options, i, v)
         if path is not None:
             return _combine(path+[(len(rows), r)]), _combine(path+[(len(rows), s)])
@@ -249,6 +280,15 @@ def predict(b):
     changes = {}
     for p, rows in tables.items():
         size = len(rows)
+        # Often even residue zero certifies that the full power is needed.
+        if size > 1:
+            shift = joint//p
+            for n in (0, 1, b, 2*b, 2*b-1, families[0].offsets[0]):
+                if branch(families, n) != branch(families, n+shift):
+                    changes[p] = (n, n+shift)
+                    break
+            if p in changes:
+                continue
         while size > 1:
             hit = _obstruction(tables, p, size//p, ranks)
             if hit is not None:
@@ -273,10 +313,22 @@ def predict(b):
     return Prediction(b, joint, period, witnesses)
 
 
+def extra_candidates(k):
+    """The only top-degree partitions one above the kth triangular budget."""
+    if k < 1:
+        raise ValueError("Expected a positive staircase height")
+    return (Family.build((k+1, *range(k-1, 0, -1))),
+            Family.build((*range(k, 0, -1), 1)))
+
+
 def shortest_period(b):
     k = exponent(b)
     if b == triangular(k):
         return staircase_fast(k)
+    if b == triangular(k) + 1:
+        # At one more than a triangular budget both candidates retain
+        # their entire periods when we take the winning formula.
+        return joint_period(b, extra_candidates(k))
     return predict(b).period
 
 
