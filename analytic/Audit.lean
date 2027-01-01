@@ -5,6 +5,7 @@ import PrimeSigned
 import FirstIntervals
 import FirstSeparation
 import FirstDilation
+import OverlapCore
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -145,3 +146,58 @@ open PrimeGeometry PrimeGeometry.Layers
 #print axioms first_prime_cancellation
 #check first_theta_cancellation
 #check first_prime_cancellation
+
+#print axioms overlapMask_bound
+#print axioms overlapMask_period
+#print axioms overlapMask_minimal
+#print axioms overlapMask_sum
+#print axioms overlapMask_zeros
+#print axioms alt_tilted_rows
+#print axioms alt_tilted_split
+#print axioms deepMask_period
+#print axioms deepMask_minimal
+#print axioms deepMask_bound
+#print axioms deepMask_gap
+#print axioms overlap_coverage
+#print axioms overlap_isolation
+#print axioms overlap_cancellation
+#print axioms overlap_absolute_lower
+#print axioms overlap_deep_lower
+#print axioms overlap_transfer
+#print axioms overlap_iff_RH
+#print axioms overlap_tail_absolute
+#print axioms overlap_window_quotient
+#print axioms drop_bottom_rows
+#print axioms overlap_window_error
+#print axioms overlap_window_iff_RH
+#print axioms alt_at_multiple
+#print axioms totalCost_le
+#print axioms depthWeight_bound
+#print axioms overlap_depth_bound
+#print axioms overlap_depth
+#print axioms overlap_growing_coverage
+#print axioms overlapCut_bound
+#print axioms overlap_growing_error
+#print axioms overlap_growing_iff_RH
+#print axioms weighted_rows
+#print axioms rowWeight_eq
+#print axioms rowWeight_bound
+#print axioms growingTail_rows
+#print axioms overlap_core_coverage
+#print axioms overlap_core_drop
+#print axioms overlap_core_error
+#print axioms overlap_core_iff_RH
+#print overlapMask
+#print deepMask
+#print overlapTail
+#check overlap_isolation
+#check overlap_iff_RH
+#check overlap_tail_absolute
+#print overlapLevel
+#print overlapCut
+#print depthWeight
+#print rowWeight
+#print overlapCore
+#check overlap_core_coverage
+#check overlap_core_error
+#check overlap_core_iff_RH

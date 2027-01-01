@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -115,7 +115,47 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.alt_tilted \
   PrimeGeometry.Layers.alt_first \
   PrimeGeometry.Layers.first_theta_cancellation \
-  PrimeGeometry.Layers.first_prime_cancellation > "$output"
+  PrimeGeometry.Layers.first_prime_cancellation \
+  PrimeGeometry.Layers.overlapMask_bound \
+  PrimeGeometry.Layers.overlapMask_period \
+  PrimeGeometry.Layers.overlapMask_minimal \
+  PrimeGeometry.Layers.overlapMask_sum \
+  PrimeGeometry.Layers.overlapMask_zeros \
+  PrimeGeometry.Layers.alt_tilted_rows \
+  PrimeGeometry.Layers.alt_tilted_split \
+  PrimeGeometry.Layers.deepMask_period \
+  PrimeGeometry.Layers.deepMask_minimal \
+  PrimeGeometry.Layers.deepMask_bound \
+  PrimeGeometry.Layers.deepMask_gap \
+  PrimeGeometry.Layers.overlap_coverage \
+  PrimeGeometry.Layers.overlap_isolation \
+  PrimeGeometry.Layers.overlap_cancellation \
+  PrimeGeometry.Layers.overlap_absolute_lower \
+  PrimeGeometry.Layers.overlap_deep_lower \
+  PrimeGeometry.Layers.overlap_transfer \
+  PrimeGeometry.Layers.overlap_iff_RH \
+  PrimeGeometry.Layers.overlap_tail_absolute \
+  PrimeGeometry.Layers.overlap_window_quotient \
+  PrimeGeometry.Layers.drop_bottom_rows \
+  PrimeGeometry.Layers.overlap_window_error \
+  PrimeGeometry.Layers.overlap_window_iff_RH \
+  PrimeGeometry.Layers.alt_at_multiple \
+  PrimeGeometry.Layers.totalCost_le \
+  PrimeGeometry.Layers.depthWeight_bound \
+  PrimeGeometry.Layers.overlap_depth_bound \
+  PrimeGeometry.Layers.overlap_depth \
+  PrimeGeometry.Layers.overlap_growing_coverage \
+  PrimeGeometry.Layers.overlapCut_bound \
+  PrimeGeometry.Layers.overlap_growing_error \
+  PrimeGeometry.Layers.overlap_growing_iff_RH \
+  PrimeGeometry.Layers.weighted_rows \
+  PrimeGeometry.Layers.rowWeight_eq \
+  PrimeGeometry.Layers.rowWeight_bound \
+  PrimeGeometry.Layers.growingTail_rows \
+  PrimeGeometry.Layers.overlap_core_coverage \
+  PrimeGeometry.Layers.overlap_core_drop \
+  PrimeGeometry.Layers.overlap_core_error \
+  PrimeGeometry.Layers.overlap_core_iff_RH > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

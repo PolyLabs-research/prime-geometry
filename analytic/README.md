@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-106 named results with their dependencies. It runs the bundled Nanoda,
+146 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -113,6 +113,22 @@ with [FirstIntervals](FirstIntervals.lean) for the prime-sum statement.
 | [FirstAngles](FirstAngles.lean), [FirstRoot](FirstRoot.lean) | Rational inequalities and continuity give a complex exponent with real part strictly between $1/2$ and 1 for which the original comparison vanishes before rounding. |
 | [FirstWave](FirstWave.lean), [FirstObstruction](FirstObstruction.lean), [FirstSeparation](FirstSeparation.lean) | On a strictly increasing comparison curve the equal-weight readings can stay bounded at every integer height while the weighted square-height estimate fails. |
 | [FirstAltTheta](FirstAltTheta.lean), [FirstDilation](FirstDilation.lean) | For both weights the alternating sum over reciprocal scales is $O(m)$ for one prime sum and $O(m\log m)$ for two. |
+
+## Isolating the first comparison
+
+[The overlap note](../INTERVAL-OVERLAP.md) gives the calculation and examples.
+Start with [OverlapCore](OverlapCore.lean) for the final statement. The proof
+of recovery is unconditional. The bound on the signed sum is equivalent to RH.
+
+| Files | Result |
+| --- | --- |
+| [OverlapMask](OverlapMask.lean), [OverlapRows](OverlapRows.lean) | Combine alternating signs into weights of least period 120. Separate the first comparison from all rows at or below $N/6$. |
+| [OverlapDeep](OverlapDeep.lean), [OverlapFilter](OverlapFilter.lean) | Three heights give weights of least period 720. The first comparison and the signed sum on rows through $N/12$ add to $O(\sqrt N+1)$. |
+| [OverlapAbsolute](OverlapAbsolute.lean), [OverlapCriterion](OverlapCriterion.lean) | The signed criterion is equivalent to RH. Taking absolute values row by row costs at least $N/60$ at $N=(60t)^2$ for positive integers $t$. |
+| [OverlapWindow](OverlapWindow.lean) | Remove rows through $m$ at cost $O(m)$ for the three-height sum. |
+| [OverlapDepth](OverlapDepth.lean), [OverlapGrowing](OverlapGrowing.lean) | Removing denominators 2 through $K$ costs at most a factor $K^2$. Take $K=5L-1$ with $L=1+\lfloor\log m\rfloor$. |
+| [OverlapExpansion](OverlapExpansion.lean), [OverlapWeight](OverlapWeight.lean) | Express weighted comparisons in rows. Each resulting weight has absolute value at most $3K^2$. |
+| [OverlapSupport](OverlapSupport.lean), [OverlapCore](OverlapCore.lean) | Restrict to $m<j\le m^2/(15L)$. Each row belongs to at least $2L$ original copies. The signed criterion on these rows is equivalent to RH. |
 
 ## Analytic inputs and scope
 

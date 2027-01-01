@@ -215,13 +215,13 @@ nondecreasing. For the second scale, replacing twice a floor by the
 floor of twice the argument can lose one row. Its logarithmic cost
 gives the extra factor of $\log m$.
 
-**The first term is still the difficulty.** Cancellation over all $d$
-does not by itself bound the $d=1$ reading. For the single prime sum,
-a precise next question is whether we can control the tail starting at
-$d=2$ using the overlap of the smaller copies of the intervals. An
-$O(m\log^2m)$ tail bound for $W_f$ would recover the boxed criterion.
-This target is itself equivalent to RH, since the full alternating sum
-is already $O(m)$.
+**Can the smaller copies isolate the first term?**
+[The overlap argument](INTERVAL-OVERLAP.md) combines the alternating
+sums at three heights. The answer for $W_f$ with $f(k)=\theta(k)-k$
+is yes, up to $O(m)$ error, using only rows at or below $m^2/12$.
+We can also let the minimum number of overlaps grow with $m$ at
+a cost of $O(m\log^2m)$. An independent bound for the remaining
+signed sum would recover the boxed criterion and remains open.
 
 ## Finite checks
 

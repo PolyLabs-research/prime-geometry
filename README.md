@@ -36,6 +36,16 @@ Lean proves that an error of order $O(m\log^2m)$ for this single comparison is *
 
 [Read the first-pair proof](FIRST-PAIR.md) · [Prime intervals in Lean](analytic/FirstIntervals.lean) · [Why the weights matter](analytic/FirstSeparation.lean) · [Finite checks](first-pair.csv)
 
+## Can overlapping smaller intervals isolate the first comparison?
+
+**Yes, up to a controlled error.** Add the alternating sum at half height and subtract the one at one third. The first comparison survives, the next two disappear and every other row lies in at least two original intervals.
+
+[![Weights at three heights cancel from quotient 6 through 11. After the first comparison, the next surviving row has quotient 12.](figures/interval-overlap.svg)](INTERVAL-OVERLAP.md)
+
+We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor$. At height $m^2$, Lean reduces the question to a signed sum on **just the rows $m<j\le m^2/(15L)$**. Each belongs to at least $2L$ original copies. The required $O(m\log^2m)$ estimate on this shrinking fraction of rows remains equivalent to RH.
+
+[See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
+
 ## Does excess growth get paid back?
 
 From square height 64 to 144, **four consecutive strips all grow faster than predicted**. The next strip need not compensate for the last one. But grouping rows by the integer quotient of the final height and the row number gives a cancellation theorem that Lean proves without RH.

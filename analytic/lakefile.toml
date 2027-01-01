@@ -26,4 +26,6 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "PrimeGap", "GapVariation", "LossVariation", "PrimeBlocks", "PrimeSigned",
   "FirstWeights", "FirstInverse", "FirstSample", "FirstTheta", "FirstPair",
   "FirstAngles", "FirstRoot", "FirstWave", "FirstObstruction", "FirstIntervals", "FirstSeparation",
-  "FirstAltTheta", "FirstDilation"]
+  "FirstAltTheta", "FirstDilation", "OverlapMask", "OverlapRows", "OverlapAbsolute",
+  "OverlapDeep", "OverlapFilter", "OverlapCriterion", "OverlapDepth", "OverlapWindow", "OverlapGrowing",
+  "OverlapExpansion", "OverlapSupport", "OverlapWeight", "OverlapCore"]
