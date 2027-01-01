@@ -37,5 +37,7 @@ roots = [
   "SquareCore", "SquareRun", "SquareOffsets", "Displaced", "DisplacedExample", "CentrePrice", "Mixed", "MixedExample", "DoubleRaise", "DoubleExample",
   "Paired", "PairedOffsets", "PairedSharp", "PairedExample",
   "ReadingPure", "ReadingRaises", "ReadingRepeats", "ReadingSharp", "ReadingFamily", "ReadingOnes", "ReadingTies", "Readings",
+  "ReadingCuts", "ReadingRectangle", "ReadingCounts", "ReadingWindows", "ReadingSlopes",
+  "ReadingJump", "ReadingJumpUpper", "ReadingHeight", "ReadingStable", "ReadingMinimum",
   "HalfLength", "Cutoff", "FirstCutoff", "Sparse", "ThreeTypes", "FiveTypes", "TypeBudget", "Overlap", "OverlapBounds", "TwoPositions"
 ]

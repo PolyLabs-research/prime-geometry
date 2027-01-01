@@ -237,7 +237,7 @@ private theorem initial {k : Nat} {H V h v : List Nat}
 
 /-- When there are at least two raises, the last cut is strictly before
     any repeat boundary. Its reading forces this for the rival too. -/
-private theorem multiple {k : Nat} {H V h v : List Nat}
+theorem multiple {k : Nat} {H V h v : List Nat}
     (fit : H.sum+V.sum ≤ k) (ph : ∀ x ∈ H, 0 < x) (many : 2 ≤ H.length)
     (cost : h.sum+v.sum = H.sum+V.sum) (pos : ∀ x ∈ h, 0 < x)
     (agree : ∀ i ∈ 0 :: H, offset k h v i = offset k H V i) :

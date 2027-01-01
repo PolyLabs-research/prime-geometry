@@ -527,6 +527,40 @@ The [finite survey](../reading_checks.py) independently computes
 the minima for every budget from 1 through 189. See the
 [illustrated argument](../READINGS.md).
 
+## Exact minima and height
+
+[ReadingMinimum.lean](ReadingMinimum.lean) collects the results for
+[the exact reading problem](../MINIMUM.md). Run `lake build` and
+`lake env leanchecker --fresh ReadingMinimum`.
+
+- [ReadingCuts.minimum_iff](ReadingCuts.lean) equates the minimum
+  with the shortest sorted list passing the independent raise and
+  repeat tests for every possible repeat total.
+- [ReadingWindows.recovers_iff and minimum](ReadingWindows.lean)
+  characterise all successful sets at fixed raises and repeat total.
+  The executable `windows` function gives disjoint cap intervals.
+- [ReadingRectangle.unique_iff](ReadingRectangle.lean) gives the
+  four inequalities for a unique bounded multiset with fixed sum.
+  [ReadingCounts.lean](ReadingCounts.lean) proves the possible
+  counts, residual interval update, exchange test and
+  `unique_blocks_iff` for the raise blocks.
+- [ReadingSlopes.possible](ReadingSlopes.lean) gives the integer
+  slope test for existence of a repeat list at a proposed total,
+  including the final segment to that total.
+- [ReadingHeight.lean](ReadingHeight.lean) proves the forced middle
+  reading, and the decrease from three to two for a unit raise
+  and a repeat of size $d\ge2$. [ReadingStable.lean](ReadingStable.lean)
+  proves stabilisation from height $2r-1$ and gives a counterexample
+  to a universal $2r-2$ threshold.
+- `threshold` combines [ReadingJump.lean](ReadingJump.lean) and
+  [ReadingJumpUpper.lean](ReadingJumpUpper.lean) to give the exact
+  minimum for $[a,a],[b,b+1]$ with $a,b\ge2$. The theorem
+  `opposite` gives both directions of change at surplus 15.
+
+The [written argument](../MINIMUM.md#the-minimum-as-a-shortest-path)
+connects the local tests to the compressed graph. The [Python search](../reading_minimum.py)
+is checked by [independent enumeration](../minimum_checks.py).
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

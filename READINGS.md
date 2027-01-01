@@ -284,7 +284,7 @@ lake build
 lake env leanchecker --fresh Readings
 ~~~
 
-This settles the proposed rule as a worst-case statement.
-A remaining question is exactly which other lists attain the
-bound, particularly when some gaps are one or only part of a
-list has ties.
+The [exact minimum for an individual target](MINIMUM.md) also
+depends on height. The next argument shows how to find the smallest
+set of positions from the two cost lists and the height, including
+ties and consecutive sizes.
