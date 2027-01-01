@@ -450,6 +450,29 @@ Run `lake env leanchecker --fresh Mixed` and
 The [proof at large heights](../MIXED.md), including the
 probability estimates and choice of residues, is a written argument.
 
+## Two raises and one repeat
+
+[DoubleRaise.lean](DoubleRaise.lean) gives the four centres in
+`centres`. Theorems `shortfall`, `first_iff`, `first_second`
+and `first_middle` classify rivals using the upper centres.
+Theorem `identify` recovers both raises up to order and the
+singleton repeat from the four centres. For equal raises,
+`identify_equal` uses the position of the first centre since
+the second stretch has length zero.
+
+[DoubleExample.lean](DoubleExample.lean) checks all 100 splits at
+the chosen width for budget 252. Theorems `mem_choices`, `target`,
+`census`, `unique` and `next_divisor` establish the enumeration,
+the four divisibility counts, the unique split avoiding both 5
+and 7, and the two smallest divisors in this family.
+
+Run `lake env leanchecker --fresh DoubleRaise` and
+`lake env leanchecker --fresh DoubleExample` after building.
+[Python](../double_checks.py) checks the comparisons with all
+other leading partitions and the limit on one prime test.
+The estimates and choice of primes in the [general argument](../DOUBLE.md)
+remain a written proof.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

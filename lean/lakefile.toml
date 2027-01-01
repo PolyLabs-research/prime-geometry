@@ -34,5 +34,5 @@ roots = [
   "LeastPeriod", "TenDefs", "TenForms", "TenPeriod", "TenWinner", "PeriodCheck", "Visibility", "Exposure",
 
   # Geometry of the square offsets
-  "SquareCore", "SquareRun", "SquareOffsets", "Displaced", "DisplacedExample", "CentrePrice", "Mixed", "MixedExample", "HalfLength", "Cutoff", "FirstCutoff", "Sparse", "ThreeTypes", "FiveTypes", "TypeBudget", "Overlap", "OverlapBounds", "TwoPositions"
+  "SquareCore", "SquareRun", "SquareOffsets", "Displaced", "DisplacedExample", "CentrePrice", "Mixed", "MixedExample", "DoubleRaise", "DoubleExample", "HalfLength", "Cutoff", "FirstCutoff", "Sparse", "ThreeTypes", "FiveTypes", "TypeBudget", "Overlap", "OverlapBounds", "TwoPositions"
 ]

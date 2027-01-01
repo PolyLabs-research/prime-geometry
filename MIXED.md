@@ -524,8 +524,6 @@ lake env leanchecker --fresh Mixed
 lake env leanchecker --fresh MixedExample
 ~~~
 
-The next question is whether one can still identify the cuts when
-there are **two large raises and a large repeat**. A single upper
-centre then ceases to identify the entire list of raises. The
-proof above relies on that identification to reduce the remaining
-rivals to a single moving boundary.
+The [next investigation](DOUBLE.md) examines **two large raises
+and a large repeat**. The upper centre alone no longer identifies
+the raises. The end of the second square stretch gives another clue.

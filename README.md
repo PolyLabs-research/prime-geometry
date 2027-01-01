@@ -142,6 +142,16 @@ A new written argument shows that one raise and one repeat can win at every suff
 
 [Read the argument](MIXED.md) · [123 more winning widths](mixed-widths.txt) · [Replay the comparisons](mixed_checks.py) · [Three square stretches in Lean](lean/Mixed.lean) · [The two prime tests in Lean](lean/MixedExample.lean)
 
+## What happens with two raises and a repeat?
+
+At **252 twos** there are 100 ways to split the 21 extra twos between two raises and a repeat. At pair counts with remainder 19 modulo 35, just one split avoids both factors 5 and 7. Raise the five largest sizes, then the eleven largest, and repeat five.
+
+[![Of 100 splits only the star at raises 5 and 11 avoids both 5 and 7.](figures/double.svg)](DOUBLE.md)
+
+At the example width this split beats all 35,001 rivals. The written argument covers three costs that each grow at least in proportion to the height, even when the two raises are equal. It awaits independent review. Lean checks the centre identities and the 100-way example.
+
+[Read the argument](DOUBLE.md) · [634 winning widths](double-widths.txt) · [Replay the comparisons](double_checks.py) · [Four square stretches in Lean](lean/DoubleRaise.lean) · [The example in Lean](lean/DoubleExample.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.
