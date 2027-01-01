@@ -467,6 +467,8 @@ corresponding changes in the minimum.
 **Follow-up.** The [half-length investigation](HALF.md) verifies
 the cutoff through 702 budgets and reduces the general question
 to extra powers at odd primes at most the staircase height.
+The [subsequent search](CUTOFF.md) finds the first loss at
+44,404 twos, where the combined period loses a factor of three.
 
 ## Reproducing the results
 

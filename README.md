@@ -78,9 +78,19 @@ At **64 twos**, the list spans only 117, yet three entries together force a fact
 
 [![The adjacent offsets 27 and 0 save seven factors of three together. The offset 108 saves seven at one width and six at another.](figures/half.svg)](HALF.md)
 
-Keeping stretches of at least half the list, rounded down, preserves the combined period through **702 twos**. The general argument covers 2 and all primes above the staircase height. The remaining question concerns extra powers of smaller odd primes. The separate survey of the winning formula still ends at 190.
+Keeping stretches of at least half the list, rounded down, preserves the combined period through **702 twos**. The general argument covers 2 and all primes above the staircase height. The first failure involves an extra power of three. The separate survey of the winning formula still ends at 190.
 
 [Read the argument](HALF.md) · [702 budgets](half.csv) · [Replay the checks](half_checks.py) · [Lean proofs](lean/HalfLength.lean)
+
+## Where does the half-length rule first fail?
+
+At **44,404 twos**, only one candidate supplies the full factor of $3^{15}$. Its longest square run lasts 147 positions. The cutoff requires 149. A retained candidate preserves both distances to the pair. The next entry changes how many factors of three can be saved.
+
+[![The discarded candidate has a gap of 545. The retained one has a gap of 543, divisible by three.](figures/cutoff.svg)](CUTOFF.md)
+
+The combined period loses exactly a factor of three. A second example at **293,445** loses a factor of five even though the retained list matches all three offsets exactly. The first-loss claim uses a finite search. The two failures have written proofs with selected steps checked in Lean.
+
+[Why the cutoff fails](CUTOFF.md) · [Search the triples](cutoff_search.py) · [First example in Lean](lean/FirstCutoff.lean) · [Classification in Lean](lean/Cutoff.lean)
 
 ## Does the longest wait follow a repeating rule?
 

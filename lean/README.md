@@ -339,8 +339,25 @@ Replay with `lake env leanchecker --fresh HalfLength`. The
 [written argument](../HALF.md) covers the period deductions, the
 balance of costs and the remaining prime ranges. The 702-budget
 survey and the finite cases through height 127 use the
-[separate verifier](../half_checks.py). The general half-length
-rule remains open.
+[separate verifier](../half_checks.py). The [follow-up](../CUTOFF.md)
+gives two counterexamples to the general rule.
+
+## Where the half-length rule fails
+
+[FirstCutoff.lean](FirstCutoff.lean) verifies the numerical exclusions
+at 44,404, the two budget and offset calculations, the valuations
+and the square run bounds. [Cutoff.lean](Cutoff.lean) works at 293,445.
+For arbitrary positive cost lists, `score_bound` limits every triple
+score to 12 and every arc at equality to 382 positions.
+`classify` and `all_hits` give the 70 possible cost lists and
+`positions` and `boundary` check the change at the cutoff.
+[SquareRun.lean](SquareRun.lean) supplies the two breaks in a
+single-raise, single-repeat list.
+
+Replay with `lake env leanchecker --fresh FirstCutoff` and
+`lake env leanchecker --fresh Cutoff`. The [written argument](../CUTOFF.md)
+deduces the period losses. The first-loss claim also uses the
+[finite search](../cutoff_search.py), outside Lean.
 
 ## Worked examples and local identities
 

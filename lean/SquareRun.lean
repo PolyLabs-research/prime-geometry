@@ -171,6 +171,15 @@ private theorem ends_at_copy {k a b d l u : Nat} {v : List Nat}
     omega
   · omega
 
+/-- With one positive raise and one repeat, a run cannot span the jump
+    or continue on both sides of the change in square index. -/
+theorem single_breaks {k a d l u : Nat} (pos : 0 < a)
+    (run : Run k [a] [d] l u) :
+    (u < a ∨ a ≤ l) ∧ (u ≤ k-d ∨ k-d ≤ l) := by
+  have padded : Run k [a,0] [d] l u := by
+    simpa [Run,gap,jump] using run
+  exact ⟨(ends_at_jump padded (by omega)).1, ends_at_copy padded (by omega)⟩
+
 /-- The advertised bound is attained at every height and surplus.
     One vertical cost, up to two horizontal costs, and spare ones suffice. -/
 theorem sharp {k r : Nat} (hk : r ≤ k) :

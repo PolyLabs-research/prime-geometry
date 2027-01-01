@@ -33,8 +33,9 @@ for fixed $B$ and nonnegative integer $t$. Count both endpoints.
 Let $U$ be the least common multiple of all candidate divisor periods
 and $U_L$ the same quantity for the retained candidates.
 
-**The general equality $U_L=U$ is open.** The following results
-narrow the question.
+**The general equality fails.** The [follow-up proof](CUTOFF.md)
+gives $U/U_L=3$ at 44,404 and $U/U_L=5$ at 293,445. The results
+below give the bounds used to locate the first loss.
 
 * **Finite verification.** Equality holds for every budget from
   1 through **702**. The [table](half.csv) covers 50,461,970 candidates
@@ -474,8 +475,8 @@ For heights 37 through 127 the [Python checks](half_checks.py)
 supply the finite cases used in the general proofs. There are
 87,349 checks of $P$ at primes $p\le k$ for the relevant surpluses
 and 1,466 constructions for $k<p\le2k+1$. These checks address
-the stated factors. They leave the extra odd prime powers in
-section 2 open at these heights too. A separate comparison checks
+the stated factors. The [later search](CUTOFF.md#4-verifying-that-44404-is-the-first-loss) covers
+the extra odd prime powers at these heights. A separate comparison checks
 the excess formula against 136,770 local periods calculated with
 the [earlier residue algorithm](divisor_periods.py).
 
@@ -492,9 +493,7 @@ runs the table consistency checks, the comparison with local
 periods and the finite cases of the proof. The Lean scope is
 listed in the [proof guide](lean/README.md).
 
-**Remaining question.** For an odd prime $p\le k$, can a discarded
-candidate attain a strictly larger positive excess in section 2
-than every retained candidate? Preserving a distance alone does
-not preserve the savings from the neighbouring pair. The next
-step is to control the two distances to that pair together with
-the saving $A_i$ at the remote index.
+**Follow-up.** A discarded candidate can attain a larger positive
+excess than every retained one. [The first loss](CUTOFF.md) shows
+how the saving at the remote index changes, even with both distances
+preserved.
