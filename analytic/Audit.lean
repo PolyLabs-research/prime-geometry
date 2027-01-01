@@ -8,6 +8,7 @@ import FirstDilation
 import OverlapCore
 import NeighbourTarget
 import StretchCriterion
+import CombinedBarrier
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -277,3 +278,48 @@ open PrimeGeometry PrimeGeometry.Layers
 #print axioms RH_of_totalSeparateCost
 #print totalSeparateCost
 #check RH_of_totalSeparateCost
+
+#print axioms removalWeight_moebius
+#print axioms totalCost_half
+#print axioms totalCost_log
+#print axioms bandWeight_cost
+#print axioms meanWeight_cost
+#print axioms stretchMass_theta
+#print axioms bandTotal_budget
+#print axioms separateCost_budget
+#print axioms removalCost_nonneg
+#print axioms blockReading_le_separateCost
+#print axioms separateCost_nonneg
+#print axioms fullBlocks_omission
+#print axioms signedCore_error_le_omission
+#print axioms combinedCore_le_totalSeparateCost
+#print axioms fullBlocks_cut_bound
+#print axioms combinedBudget_bound
+#print axioms combined_cut_rows
+#print axioms combined_tail_bound
+#print axioms combined_tail_log
+#print axioms combined_cut_binary
+#print axioms combinedCore_iff_totalSeparateCost
+#print axioms RH_of_combinedCore
+#print axioms signedCore_error
+#print axioms signedCore_iff_RH
+#print axioms first_band_weight
+#print axioms first_dyadic_weight
+#print axioms theta_step_lower
+#print axioms bandLength_lower
+#print axioms absoluteRows_length
+#print axioms absoluteRows_lower
+#print axioms large_dyadic_level
+#print axioms absoluteRows_obstruction
+#print combinedBudget
+#print coreReading
+#print combinedCore
+#print signedCore
+#print absoluteRows
+#check totalCost_log
+#check separateCost_budget
+#check combined_tail_bound
+#check combinedCore_iff_totalSeparateCost
+#check RH_of_combinedCore
+#check signedCore_iff_RH
+#check absoluteRows_obstruction

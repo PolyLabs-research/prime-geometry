@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -203,7 +203,39 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.RH_of_totalPairedCost \
   PrimeGeometry.Layers.RH_of_paired_stretches \
   PrimeGeometry.Layers.totalPairedCost_le_totalSeparateCost \
-  PrimeGeometry.Layers.RH_of_totalSeparateCost > "$output"
+  PrimeGeometry.Layers.RH_of_totalSeparateCost \
+  PrimeGeometry.Layers.removalWeight_moebius \
+  PrimeGeometry.Layers.totalCost_half \
+  PrimeGeometry.Layers.totalCost_log \
+  PrimeGeometry.Layers.bandWeight_cost \
+  PrimeGeometry.Layers.meanWeight_cost \
+  PrimeGeometry.Layers.stretchMass_theta \
+  PrimeGeometry.Layers.bandTotal_budget \
+  PrimeGeometry.Layers.separateCost_budget \
+  PrimeGeometry.Layers.removalCost_nonneg \
+  PrimeGeometry.Layers.blockReading_le_separateCost \
+  PrimeGeometry.Layers.separateCost_nonneg \
+  PrimeGeometry.Layers.fullBlocks_omission \
+  PrimeGeometry.Layers.signedCore_error_le_omission \
+  PrimeGeometry.Layers.combinedCore_le_totalSeparateCost \
+  PrimeGeometry.Layers.fullBlocks_cut_bound \
+  PrimeGeometry.Layers.combinedBudget_bound \
+  PrimeGeometry.Layers.combined_cut_rows \
+  PrimeGeometry.Layers.combined_tail_bound \
+  PrimeGeometry.Layers.combined_tail_log \
+  PrimeGeometry.Layers.combined_cut_binary \
+  PrimeGeometry.Layers.combinedCore_iff_totalSeparateCost \
+  PrimeGeometry.Layers.RH_of_combinedCore \
+  PrimeGeometry.Layers.signedCore_error \
+  PrimeGeometry.Layers.signedCore_iff_RH \
+  PrimeGeometry.Layers.first_band_weight \
+  PrimeGeometry.Layers.first_dyadic_weight \
+  PrimeGeometry.Layers.theta_step_lower \
+  PrimeGeometry.Layers.bandLength_lower \
+  PrimeGeometry.Layers.absoluteRows_length \
+  PrimeGeometry.Layers.absoluteRows_lower \
+  PrimeGeometry.Layers.large_dyadic_level \
+  PrimeGeometry.Layers.absoluteRows_obstruction > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

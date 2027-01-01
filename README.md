@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## How far can we get without pairing?
+
+**We can bound the final groups at every height.** The intervals share endpoints, so their upper bounds add up to a single endpoint estimate. Through $m=131{,}072$, this argument covers 98.71% of the individual stretches in the scan.
+
+[![At 9,497 two early groups still need an estimate. At 131,072 four early groups and one late group remain.](figures/combined-cut.svg)](COMBINED.md)
+
+Lean proves that a bound on the remaining groups would give the full unpaired bound and imply RH. That part remains open. We also prove why taking absolute values row by row fails even in the very first band.
+
+[See the proof and examples](COMBINED.md) · [Uniform tail estimate](analytic/CombinedTail.lean) · [Shortened criteria](analytic/CombinedCore.lean) · [Rowwise obstruction](analytic/CombinedBarrier.lean)
+
 ## How much cancellation do we have to keep?
 
 At $m=654$, two stretches contribute about $-2{,}429$ and $+2{,}381$. Count their sizes separately and the cost is about $4{,}810$. Add them first and it falls to **less than 49**.

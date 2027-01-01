@@ -185,6 +185,10 @@ shows why keeping only the prefix geometry and nonnegativity can
 lose all the cancellation. A separate estimate for the early groups
 would still be needed. The scan gives no bound beyond its range.
 
+The [follow-up](COMBINED.md) bounds the final groups unconditionally by
+summing over those disjoint intervals. It also shows why taking absolute
+values on individual rows cannot handle the first band.
+
 ## Reproduce and verify
 
 From the repository root, use Python 3.10 or later and GCC with

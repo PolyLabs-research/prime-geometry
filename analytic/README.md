@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-194 named results with their dependencies. It runs the bundled Nanoda,
+226 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -157,6 +157,21 @@ the finite tests. No numerical estimate from the scan is assumed as an axiom.
 | [StretchSharp](StretchSharp.lean) | Artificial densities chosen from $0,2$ attain equality for every prefix with zero endpoints. |
 | [StretchPairs](StretchPairs.lean) | Grouping subtotals keeps their cost between the absolute signed total and the sum of absolute subtotals. Pair adjacent nonzero-prefix stretches in order. |
 | [StretchCriterion](StretchCriterion.lean) | Either a uniform $C m\log m$ bound per complete group or a $C m\log^2 m$ bound on their summed costs implies RH. The latter also suffices with stretches counted separately. All three estimates are open. |
+
+## Bounding the combined cost without pairing
+
+The [combined bound note](../COMBINED.md) explains the cutoff and the
+remaining open estimate. The suffix bound and the rowwise obstruction
+are unconditional.
+
+| Files | Result |
+| --- | --- |
+| [CombinedWeight](CombinedWeight.lean) | Möbius inversion gives the exact doubling recurrence for the removal coefficients. Their absolute sum $W$ is bounded by $K$ times its binary length. |
+| [CombinedGroup](CombinedGroup.lean) | Charge each late group to its prime logarithms. A common estimate for early and late groups uses the same exact row endpoints. |
+| [CombinedSplit](CombinedSplit.lean), [CombinedTail](CombinedTail.lean) | The unpaired cost of all complete groups with $QK^2\ge mW$ is at most $15mK^2$. |
+| [CombinedCore](CombinedCore.lean) | The retained cost bound is equivalent to the full unpaired bound. The signed bound on the retained groups is equivalent to RH. |
+| [CombinedFirst](CombinedFirst.lean), [CombinedRows](CombinedRows.lean) | Compute the first coefficient at binary levels. Bound the cost from below if every integer row is charged separately. |
+| [CombinedLevel](CombinedLevel.lean), [CombinedBarrier](CombinedBarrier.lean) | For any constant, the first band alone violates the rowwise bound at arbitrarily large retained heights. |
 
 ## Analytic inputs and scope
 
