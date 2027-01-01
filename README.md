@@ -26,6 +26,16 @@ Height four fails the bound. A second theorem shows that it suffices to establis
 
 [Read the proof and the next question](STAIRCASE-RH.md) · [Lean criterion](analytic/StairSharp.lean) · [Square heights](analytic/StaircaseAnalysis.lean) · [Build and verify](analytic/README.md)
 
+## Does excess growth get paid back?
+
+From square height 64 to 144, **four consecutive strips all grow faster than predicted**. The next strip need not compensate for the last one. But grouping rows by the integer quotient of the final height and the row number gives a cancellation theorem that Lean proves without RH.
+
+[![At 144, the remaining rows lie in the first 48. Three pairs of adjacent intervals capture the leading terms.](figures/strip-pairs.svg)](STRIP-PAIRS.md)
+
+The remaining signed comparison uses a fraction of rows tending to $1-\pi/4$, about **21.46%**. At height $m^2$ it suffices to control just the first $\lfloor m/4\rfloor$ pairs. The uniform bound for these pairs remains open here.
+
+[Read the cancellation argument](STRIP-PAIRS.md) · [Lean reduction](analytic/PairTail.lean) · [Weighted squares](analytic/PairMoment.lean) · [Replay the finite checks](strip_checks.py)
+
 ## Can the budget predict the shortest repeat?
 
 Eight and nine spare twos give the same answer. The rule for the longest wait repeats every **360,360 pairs**. Give the walk a tenth two and the repeat drops to **720**. Why does a larger budget make the rule so much shorter?

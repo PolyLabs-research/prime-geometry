@@ -1,4 +1,8 @@
 import StaircaseAnalysis
+import StripSigns
+import PairDensity
+import PairMoment
+
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
 #print axioms staircase_iff_RH
@@ -12,3 +16,30 @@ open PrimeGeometry PrimeGeometry.Layers
 #check staircase_square_unit_iff_RH
 #print stairPeriod
 #print RiemannHypothesis
+
+#print axioms stripChange_two_negative
+#print axioms stripChange_four_positive
+#print axioms stripChange_sum_gt_ten
+#print axioms sum_stripChange_error
+#print axioms alt_stair_identity
+#print axioms oddRows_count
+#print axioms oddRows_bound
+#print axioms strips_minus_evenRows
+#print axioms paired_split
+#print axioms pair_support_density
+#print axioms pairedRows_eq
+#print axioms paired_lower_third
+#print axioms strips_minus_paired
+#print axioms paired_squares_iff_RH
+#print axioms band_tail
+#print axioms shortPairs_error
+#print axioms shortPairs_iff_RH
+#check oddRows_bound
+#check shortPairs_iff_RH
+#print bandPair
+#print shortPairs
+
+#print axioms pairMass_sq_le
+#print axioms RH_of_pairMass
+#print axioms RH_of_pairMoment
+#check RH_of_pairMoment

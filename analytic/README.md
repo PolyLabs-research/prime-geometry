@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-eight named results with their dependencies. It runs the bundled Nanoda,
+28 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -53,6 +53,30 @@ The main results are in the namespace `PrimeGeometry.Layers`.
 | [StairSharp](StairSharp.lean) | `staircase_unit_iff_RH`, `staircase_start_iff` and `staircase_record_iff_RH` fix the cutoff and the record. |
 | [StairSquares](StairSquares.lean) | `staircase_squares_iff_RH` follows from monotone interpolation between consecutive squares. |
 | [StaircaseAnalysis](StaircaseAnalysis.lean) | `staircase_square_unit_iff_RH` gives the square-height statement with explicit constants. |
+
+## Cancellation between strips
+
+[The strip investigation](../STRIP-PAIRS.md) studies signed row changes.
+The following unconditional results use no RH estimate.
+
+| File | Result |
+| --- | --- |
+| [StripDefs](StripDefs.lean), [StripSigns](StripSigns.lean) | Strips 8 through 11 all have positive excess and their sum exceeds ten. |
+| [StripLoss](StripLoss.lean) | Only the two endpoint corrections survive a sum over adjacent strips. |
+| [AlternatingFloor](AlternatingFloor.lean), [AlternatingRows](AlternatingRows.lean) | An alternating sum on quotient heights selects exactly the row changes with odd quotients. |
+| [AlternatingBound](AlternatingBound.lean) | At most twice the integer square root of the height times the maximum sample size is needed to bound an alternating sum. |
+| [AlternatingPsi](AlternatingPsi.lean), [AlternatingLinear](AlternatingLinear.lean) | Control the prime-power sums and the straight line separately. |
+| [AltStair](AltStair.lean), [StairCancellation](StairCancellation.lean) | The selected rows have total signed change of order at most $\sqrt N\log^2 N$. |
+| [PairedBands](PairedBands.lean), [PairDensity](PairDensity.lean) | The remaining signed differences compare adjacent bands. Their row density tends to $1-\pi/4$. |
+
+[StripCriterion](StripCriterion.lean) proves the exact split and the equivalence
+at square heights. [PairTail](PairTail.lean) proves a bound for the omitted
+pairs and `shortPairs_iff_RH`. [PairMoment](PairMoment.lean) gives two
+sufficient conditions. Neither condition is asserted unconditionally.
+
+From the repository root run `python3 strip_checks.py` for the finite
+interval tests or `python3 strip_figure.py` for the plot. These Python
+scripts are independent of the formal proofs.
 
 ## Analytic inputs and scope
 

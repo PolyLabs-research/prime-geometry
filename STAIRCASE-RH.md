@@ -174,6 +174,10 @@ minus the error at $9$. The open task for this approach is to bound those
 The existing geometric reading theorems distinguish partitions. They give
 no bound yet on this accumulation.
 
+The [investigation of strip cancellation](STRIP-PAIRS.md) rules out
+immediate compensation, proves a bound for two sums of rows, and reduces
+the remaining problem to the signed differences of neighbouring intervals.
+
 ## Scope and reproduction
 
 The formal criterion starts at the [square-difference LCM](lean/Staircase.lean).
