@@ -10,6 +10,22 @@ A turn visits **(11, 13), (17, 19), (29, 31), (41, 43), (59, 61)** in order. Cho
 
 At 161, we can afford at most two upper choices. That leaves 1 + 5 + 10 = 16 corners. At **163**, a third 2 opens another ten corners. Exactly two starts now return, alternating between heights two and three. [Try both walks →](https://polylabs-research.net/prime-geometry#walk)
 
+## Main research goal · Can the geometry explain the prime-counting error?
+
+Start with the squares from $0^2$ to $k^2$. Subtract pairs at least two positions apart and take the least common multiple of the differences. Call it $R_k$. Its logarithm follows the line $3k$. **How far can it wander?**
+
+[![The error relative to the square-root log-squared bound falls from 1.410 at height four to 0.840 at five.](figures/staircase-error.svg)](STAIRCASE-RH.md)
+
+Lean proves that **the Riemann hypothesis is equivalent** to the following statement about these square differences.
+
+$$
+|\log R_k-3k| < \sqrt{k}(\log k)^2 \qquad\text{for every integer } k\ge5.
+$$
+
+Height four fails the bound. A second theorem shows that it suffices to establish the inequality at the square heights $9,16,25,\ldots$. Our goal is to prove that bound directly from the geometry, a step that remains open here.
+
+[Read the proof and the next question](STAIRCASE-RH.md) · [Lean criterion](analytic/StairSharp.lean) · [Square heights](analytic/StaircaseAnalysis.lean) · [Build and verify](analytic/README.md)
+
 ## Can the budget predict the shortest repeat?
 
 Eight and nine spare twos give the same answer. The rule for the longest wait repeats every **360,360 pairs**. Give the walk a tenth two and the repeat drops to **720**. Why does a larger budget make the rule so much shorter?
@@ -332,7 +348,7 @@ Run `python3 growth.py 73 6 --witness` to see the winning partition and one star
 
 Run `python3 winning_checks.py --example 26 19` to check the highlighted partition and print an infinite sequence of winning widths. The [full replay](ALL-WINNERS.md#replay) covers all 113,209 leading candidates.
 
-With Lean installed through Elan, run the [formal checks](lean/README.md) from the repository root.
+The [staircase RH criterion](analytic/README.md) has a separate Mathlib build. With Lean installed through Elan, run the [original walk proofs](lean/README.md) from the repository root.
 
 ```sh
 cd lean

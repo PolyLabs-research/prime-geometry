@@ -68,6 +68,12 @@ differences are $4,8,9,12,15,16$. Their lcm is **720**.
 | 28 | 7 | 11,642,400 |
 | 36 | 8 | 302,702,400 |
 
+The [staircase criterion](STAIRCASE-RH.md) studies how these LCMs
+grow with height. Lean proves the [prime-power rule](analytic/StairBalanced.lean)
+for exponents of at least two at every height, and the
+[prime support formula](analytic/StairDiv.lean) for $k\ge3$.
+The general minimality argument later in this section is separate.
+
 ### How to calculate it without listing the differences
 
 For each prime $p\le k$, take the largest power $p^t\le k$.

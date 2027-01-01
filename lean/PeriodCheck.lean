@@ -1,3 +1,4 @@
+import Staircase
 import TenWinner
 
 /-!
@@ -10,12 +11,6 @@ for six and ten twos, and the sharp start of the quartic formula.
 -/
 
 namespace PrimeGeometry.Layers
-
-/-- An empty lcm is one. At i the non-adjacent indices run from
-    zero to i-2 inclusive. -/
-def stairPeriod (k : Nat) : Nat :=
-  ((List.range (k+1)).flatMap fun i =>
-    (List.range (i-1)).map fun j => i^2 - j^2).foldl Nat.lcm 1
 
 theorem staircase_predictions : stairPeriod 3 = 72 ∧ stairPeriod 4 = 720 :=
   by decide +kernel

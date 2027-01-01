@@ -13,6 +13,11 @@ lake build
 The [toolchain file](lean-toolchain) selects the version inside this
 directory. The build has no external packages.
 
+[Staircase.lean](Staircase.lean) defines the same square-difference LCM
+used in [PeriodCheck.lean](PeriodCheck.lean) and the new
+[analytic proof package](../analytic/README.md). The latter builds
+separately with Mathlib and proves the equivalence with RH.
+
 ## The general counting theorem
 
 Fix a number of pairs $n>0$, a budget $b$ and a first-return time $T>0$.
