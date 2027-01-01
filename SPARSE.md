@@ -46,7 +46,9 @@ three-way match modulo 17 among the twenty candidates. Restricting
 to two types loses a factor of 17. The [exact comparison](sparse_checks.py)
 also checks that two suffice through 31.
 
-Thus the smallest universal limit lies between **3 and 15**.
+These arguments put the smallest universal limit between **3 and 15**.
+The [next result](TYPES.md) rules out three, and a
+[different construction](FOUR.md) shows that four suffice.
 For fixed limit $m$, at most
 $\sum_{a=0}^m\binom{2r}{a}\binom{r}{a}$ lists need consideration.
 Choose the types, then positive multiplicities of total at most
@@ -410,5 +412,6 @@ lake env leanchecker --fresh Sparse
   The global choice and count of marks, the link to periods and
   the universal bound are written arguments.
 
-**Next question.** Can every required power be supplied with
-three types? The example at 32 rules out any smaller limit.
+**Follow-up.** Three types first fail at [2,993](TYPES.md).
+The [four-type construction](FOUR.md) allows the marked positions
+to move and sometimes changes which list supplies a power.

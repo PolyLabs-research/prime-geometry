@@ -376,6 +376,22 @@ The [written proof](../SPARSE.md) gives the choice of marks, the
 period deductions and the global bound of 15 cost types. These
 parts have yet to be formalized.
 
+## Why three types fail
+
+[ThreeTypes.lean](ThreeTypes.lean) works in
+`PrimeGeometry.Squares.ThreeTypes`. For every list at height 76
+with surplus 67 through 76, `force_four` bounds the score at
+three by twelve. Equality forces positions 61, 75 and 76,
+46 repeats costing exactly 66, and at least four types.
+The hypotheses take divisibility witnesses for the two distances
+and the unit tests when the gap and point penalties vanish.
+`witnesses` checks the two explicit geometries at 2,993.
+
+Run `lake env leanchecker --fresh ThreeTypes` after building.
+The [first-loss calculation](../TYPES.md), including the search
+at earlier budgets, and the [universal upper bound](../FOUR.md)
+use additional arguments outside Lean.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

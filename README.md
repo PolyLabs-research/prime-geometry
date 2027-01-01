@@ -94,13 +94,23 @@ The combined period loses exactly a factor of three. A second example at **293,4
 
 ## How few different costs can preserve the period?
 
-Keep every candidate built from **at most 15 different types of raise or repeat**. The [new argument](SPARSE.md) shows this keeps the combined divisor period at every budget. For a power beyond the largest possible offset, 11 suffice.
+Keep every candidate built from **at most 15 different types of raise or repeat**. The [first argument](SPARSE.md) shows how to do this by protecting selected positions. At 8,777 twos, four types suffice to keep the power of five in the figure.
 
 [![At 8,777 twos the number of distinct costs falls from sixteen to four. The marked triple still supplies five to the eighth power.](figures/sparse.svg)](SPARSE.md)
 
-Each size counts once per list, however many times we use it. At 32 twos, two types already fail. The smallest universal limit lies between **3 and 15**. The written proof awaits independent review.
+Each size counts once per list, however many times we use it. At 32 twos, two types already fail. That raises a natural question. Could three types always suffice?
 
 [Read the proof](SPARSE.md) · [Regroup the lists](sparse.py) · [Replay the checks](sparse_checks.py) · [Local lemmas in Lean](lean/Sparse.lean)
+
+## Are three cost types enough?
+
+Three work through **2,992 twos**. One more two changes the answer. To keep the full power of three, the repeats must cost exactly 66 and use at least three sizes. The extra unit has to go on a raise, introducing a fourth type.
+
+[![At 2,993 twos, extending a repeat changes a neighbouring step from 121 to 123. A unit raise keeps 121 and the twelfth power of three.](figures/types.svg)](TYPES.md)
+
+From **2,993 through 3,002**, keeping only three types loses exactly one factor of three. A new written proof gives **four as the smallest universal limit** for the combined divisor period. The proof uses finite checks and awaits independent review. The shortest period of the winning formula remains a separate question.
+
+[The first loss](TYPES.md) · [Why four suffice](FOUR.md) · [Lower powers](FOUR_BASE.md) · [Search](three_types.py) · [Construction](four_types.py) · [Obstruction in Lean](lean/ThreeTypes.lean)
 
 ## Does the longest wait follow a repeating rule?
 
