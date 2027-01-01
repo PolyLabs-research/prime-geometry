@@ -9,6 +9,9 @@ import OverlapCore
 import NeighbourTarget
 import StretchCriterion
 import CombinedBarrier
+import ShiftWindow
+import ShiftLimit
+import ShiftBarrier
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -323,3 +326,70 @@ open PrimeGeometry PrimeGeometry.Layers
 #check RH_of_combinedCore
 #check signedCore_iff_RH
 #check absoluteRows_obstruction
+
+#print axioms alt_theta_root
+#print axioms alt_frozenBand_bound
+#print axioms shiftedBand_bound
+#print axioms shiftLimit_pos
+#print axioms shift_early
+#print axioms shiftPrice_nonneg
+#print axioms shiftedBand_uniform
+#print axioms shiftTotal_bound
+#print axioms shiftTotal_saving
+#print axioms removalHarm_half
+#print axioms removalHarm_log
+#print axioms removalRoot_le
+#print axioms movedCost_error
+#print axioms movedReading_error
+#print axioms movedCore_error
+#print axioms movedSigned_error
+#print axioms shiftTotal_nonneg
+#print axioms movedCore_iff_totalSeparateCost
+#print axioms RH_of_movedCore
+#print axioms movedSigned_iff_RH
+#print axioms frozenBand_square
+#print axioms alt_frozenBand
+#print axioms frozenBand_shift_identity
+#print axioms shiftTotal_tendsto_zero
+#print axioms shiftLimit_cube
+#print axioms shiftLimit_eventually
+#print axioms window_eventually_shorter
+#print axioms removalHarm_nonneg
+#print axioms depthWeight_mass
+#print axioms depthWeight_mass_log
+#print axioms shift_logs
+#print axioms shift_scale
+#print axioms shiftedBand_congr
+#print axioms frozenBand_congr
+#print axioms frozenBand_bound_six
+#print axioms window_group
+#print axioms window_tests
+#print frozenBand
+#print shiftedBand
+#print shiftLimit
+#print shiftDepth
+#print shiftTotal
+#print movedCore
+#print movedSigned
+#check shiftedBand_bound
+#check shiftTotal_saving
+#check shiftTotal_tendsto_zero
+#check window_eventually_shorter
+#check window_tests
+#check movedCore_iff_totalSeparateCost
+#check RH_of_movedCore
+#check movedSigned_iff_RH
+
+#print axioms depthWeight_first
+#print axioms shiftedBand_rows
+#print axioms large_shift_level
+#print axioms shift_retained
+#print axioms shiftWeight_front
+#print axioms shiftedAbsoluteRows_lower
+#print axioms shiftedAbsoluteRows_obstruction
+#print shiftWeight
+#print shiftedAbsoluteRows
+#check shiftedBand_rows
+#check depthWeight_first
+#check shiftWeight_front
+#check shiftedAbsoluteRows_obstruction

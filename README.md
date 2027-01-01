@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can we read the first group using only smaller rows?
+
+**Yes, with a total error that becomes negligible on the target scale.** At $m=131{,}072$, four groups originally reach as high as row 95,443,717. We can replace all four using the first 5,965,232 rows. The last retained group already fits there.
+
+[![Four original intervals share a much smaller upper endpoint after shifting.](figures/shift-window.svg)](SHIFT.md)
+
+Lean proves that the sum of the absolute replacement errors divided by $m(\log m)^2$ tends to zero. The unpaired bound is equivalent to the same bound on this smaller set of rows. Combining all copies of each row still leaves too much error if we charge those rows separately. Controlling the signed sums within groups remains open.
+
+[See how the move works](SHIFT.md) · [Error estimate in Lean](analytic/ShiftLimit.lean) · [Row cutoff](analytic/ShiftWindow.lean) · [Two criteria](analytic/ShiftCriterion.lean) · [Why the signs matter](SHIFT.md#can-a-larger-constant-rescue-the-rowwise-estimate) · [Checked examples](shift-examples.csv)
+
 ## How far can we get without pairing?
 
 **We can bound the final groups at every height.** The intervals share endpoints, so their upper bounds add up to a single endpoint estimate. Through $m=131{,}072$, this argument covers 98.71% of the individual stretches in the scan.

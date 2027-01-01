@@ -201,10 +201,10 @@ starting at 150 and 300 contribute about $-58{,}340$ and $+70{,}244$.
 The unpaired problem charges both in full. A proof relying on their
 opposite signs would address the signed test instead.
 
-**Next question.** Can we control the early groups by summing prime
-errors across whole bands before applying any triangle inequality?
-The first group is a concrete place to test this. Bounding it alone
-would leave the other retained groups to handle.
+**What happens if we keep the rows signed?** By summing across whole
+bands we can [move the first groups to smaller rows](SHIFT.md).
+The total absolute error of the moves is $o(m(\log m)^2)$.
+The new readings still need a bound.
 
 ## Reproduce
 

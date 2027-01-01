@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-226 named results with their dependencies. It runs the bundled Nanoda,
+270 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -172,6 +172,25 @@ are unconditional.
 | [CombinedCore](CombinedCore.lean) | The retained cost bound is equivalent to the full unpaired bound. The signed bound on the retained groups is equivalent to RH. |
 | [CombinedFirst](CombinedFirst.lean), [CombinedRows](CombinedRows.lean) | Compute the first coefficient at binary levels. Bound the cost from below if every integer row is charged separately. |
 | [CombinedLevel](CombinedLevel.lean), [CombinedBarrier](CombinedBarrier.lean) | For any constant, the first band alone violates the rowwise bound at arbitrarily large retained heights. |
+
+## Moving early groups to smaller rows
+
+The [smaller rows note](../SHIFT.md) gives the construction and worked
+examples. The error of the move has a vanishing ratio to $m(\log m)^2$.
+Both bounds on the new readings remain open.
+
+| Files | Result |
+| --- | --- |
+| [ShiftDefs](ShiftDefs.lean), [ShiftIdentity](ShiftIdentity.lean) | Freeze the weights, commute alternation through the bands and identify the exact error of removing the first copies. |
+| [ShiftCost](ShiftCost.lean), [ShiftMass](ShiftMass.lean) | The reciprocal sum of absolute removal weights is at most $3(1+\log K)^2$. Count multiples to bound the absolute depth weights. |
+| [ShiftWidth](ShiftWidth.lean), [ShiftAlt](ShiftAlt.lean) | Telescope the two pieces per denominator. Apply the alternating prime error bound to obtain the price at any positive depth. |
+| [ShiftBound](ShiftBound.lean), [ShiftScale](ShiftScale.lean), [ShiftCore](ShiftCore.lean) | Choose the depth separately in each group and sum the absolute errors with a logarithmic saving. |
+| [ShiftLimit](ShiftLimit.lean) | The normalized total price tends to zero. Eventually the upper row endpoint falls by at least a factor of $4L^2$. |
+| [ShiftWindow](ShiftWindow.lean) | Reconstruct both totals from any error table agreeing with the actual one through $\lfloor m^2/P\rfloor$, where $P=\min(K^3,\lfloor\sqrt{Km}\rfloor)$. |
+| [ShiftCriterion](ShiftCriterion.lean) | The relocated unpaired bound is equivalent to the full unpaired bound and implies RH. The relocated signed bound is equivalent to RH. |
+| [ShiftRows](ShiftRows.lean) | Give each row one signed coefficient by combining all copies of that row. |
+| [ShiftFirst](ShiftFirst.lean), [ShiftLevel](ShiftLevel.lean) | The first nonzero copy after depth $R$ occurs by $2R$. The first group is retained and moved at arbitrarily large binary levels. |
+| [ShiftBarrier](ShiftBarrier.lean) | Charging the combined rows separately still violates every uniform bound on the target scale. |
 
 ## Analytic inputs and scope
 

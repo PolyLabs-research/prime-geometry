@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -235,7 +235,51 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.absoluteRows_length \
   PrimeGeometry.Layers.absoluteRows_lower \
   PrimeGeometry.Layers.large_dyadic_level \
-  PrimeGeometry.Layers.absoluteRows_obstruction > "$output"
+  PrimeGeometry.Layers.absoluteRows_obstruction \
+  PrimeGeometry.Layers.alt_theta_root \
+  PrimeGeometry.Layers.alt_frozenBand_bound \
+  PrimeGeometry.Layers.shiftedBand_bound \
+  PrimeGeometry.Layers.shiftLimit_pos \
+  PrimeGeometry.Layers.shift_early \
+  PrimeGeometry.Layers.shiftPrice_nonneg \
+  PrimeGeometry.Layers.shiftedBand_uniform \
+  PrimeGeometry.Layers.shiftTotal_bound \
+  PrimeGeometry.Layers.shiftTotal_saving \
+  PrimeGeometry.Layers.removalHarm_half \
+  PrimeGeometry.Layers.removalHarm_log \
+  PrimeGeometry.Layers.removalRoot_le \
+  PrimeGeometry.Layers.movedCost_error \
+  PrimeGeometry.Layers.movedReading_error \
+  PrimeGeometry.Layers.movedCore_error \
+  PrimeGeometry.Layers.movedSigned_error \
+  PrimeGeometry.Layers.shiftTotal_nonneg \
+  PrimeGeometry.Layers.movedCore_iff_totalSeparateCost \
+  PrimeGeometry.Layers.RH_of_movedCore \
+  PrimeGeometry.Layers.movedSigned_iff_RH \
+  PrimeGeometry.Layers.frozenBand_square \
+  PrimeGeometry.Layers.alt_frozenBand \
+  PrimeGeometry.Layers.frozenBand_shift_identity \
+  PrimeGeometry.Layers.shiftTotal_tendsto_zero \
+  PrimeGeometry.Layers.shiftLimit_cube \
+  PrimeGeometry.Layers.shiftLimit_eventually \
+  PrimeGeometry.Layers.window_eventually_shorter \
+  PrimeGeometry.Layers.removalHarm_nonneg \
+  PrimeGeometry.Layers.depthWeight_mass \
+  PrimeGeometry.Layers.depthWeight_mass_log \
+  PrimeGeometry.Layers.shift_logs \
+  PrimeGeometry.Layers.shift_scale \
+  PrimeGeometry.Layers.shiftedBand_congr \
+  PrimeGeometry.Layers.frozenBand_congr \
+  PrimeGeometry.Layers.frozenBand_bound_six \
+  PrimeGeometry.Layers.window_group \
+  PrimeGeometry.Layers.window_tests \
+  PrimeGeometry.Layers.depthWeight_first \
+  PrimeGeometry.Layers.shiftedBand_rows \
+  PrimeGeometry.Layers.large_shift_level \
+  PrimeGeometry.Layers.shift_retained \
+  PrimeGeometry.Layers.shiftWeight_front \
+  PrimeGeometry.Layers.shiftedAbsoluteRows_lower \
+  PrimeGeometry.Layers.shiftedAbsoluteRows_obstruction > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

@@ -33,4 +33,7 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "NeighbourAverage", "NeighbourDrift", "NeighbourBlocks", "NeighbourCriterion", "NeighbourLocal", "NeighbourTarget",
   "StretchDefs", "StretchDual", "StretchAbel", "StretchBound", "StretchPairs", "StretchSharp", "StretchCriterion",
   "CombinedWeight", "CombinedGroup", "CombinedSplit", "CombinedTail", "CombinedCore",
-  "CombinedFirst", "CombinedRows", "CombinedLevel", "CombinedBarrier"]
+  "CombinedFirst", "CombinedRows", "CombinedLevel", "CombinedBarrier",
+  "ShiftDefs", "ShiftCost", "ShiftWidth", "ShiftScale", "ShiftIdentity", "ShiftSupport", "ShiftMass", "ShiftAlt",
+  "ShiftBound", "ShiftCore", "ShiftCriterion", "ShiftWindow", "ShiftLimit",
+  "ShiftFirst", "ShiftRows", "ShiftLevel", "ShiftBarrier"]
