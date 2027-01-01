@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -75,7 +75,47 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned -- \
   PrimeGeometry.Layers.RH_of_prime_blocks \
   PrimeGeometry.Layers.earlyPrimePairs_abs_error \
   PrimeGeometry.Layers.earlyPrimePairs_error \
-  PrimeGeometry.Layers.earlyPrimePairs_iff_RH > "$output"
+  PrimeGeometry.Layers.earlyPrimePairs_iff_RH \
+  PrimeGeometry.Layers.first_linear_gap \
+  PrimeGeometry.Layers.first_weight_gap \
+  PrimeGeometry.Layers.firstTest_iff \
+  PrimeGeometry.Layers.tilted_step \
+  PrimeGeometry.Layers.tilted_sampling \
+  PrimeGeometry.Layers.tilted_four_iff \
+  PrimeGeometry.Layers.theta_linear \
+  PrimeGeometry.Layers.theta_step \
+  PrimeGeometry.Layers.theta_steps \
+  PrimeGeometry.Layers.theta_scale_iff_RH \
+  PrimeGeometry.Layers.primeError_eq \
+  PrimeGeometry.Layers.prime_scale_iff_RH \
+  PrimeGeometry.Layers.first_pair_iff \
+  PrimeGeometry.Layers.tilted_first \
+  PrimeGeometry.Layers.first_theta_iff_RH \
+  PrimeGeometry.Layers.first_prime_iff_RH \
+  PrimeGeometry.Layers.first_stair_iff_RH \
+  PrimeGeometry.Layers.intervalLog_eq \
+  PrimeGeometry.Layers.first_rounding_bounds \
+  PrimeGeometry.Layers.first_rounding_sharp \
+  PrimeGeometry.Layers.first_intervals_eq \
+  PrimeGeometry.Layers.first_intervals_iff_RH \
+  PrimeGeometry.Layers.firstPhase_half \
+  PrimeGeometry.Layers.firstPhase_one \
+  PrimeGeometry.Layers.firstPhase_zero \
+  PrimeGeometry.Layers.first_complex_root \
+  PrimeGeometry.Layers.wave_lipschitz \
+  PrimeGeometry.Layers.wave_continuous \
+  PrimeGeometry.Layers.wave_rounded \
+  PrimeGeometry.Layers.first_equal_obstruction \
+  PrimeGeometry.Layers.first_monotone_obstruction \
+  PrimeGeometry.Layers.first_pair_separation \
+  PrimeGeometry.Layers.alt_mono_bound \
+  PrimeGeometry.Layers.alt_power_gap \
+  PrimeGeometry.Layers.alt_theta_error \
+  PrimeGeometry.Layers.alt_div \
+  PrimeGeometry.Layers.alt_tilted \
+  PrimeGeometry.Layers.alt_first \
+  PrimeGeometry.Layers.first_theta_cancellation \
+  PrimeGeometry.Layers.first_prime_cancellation > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

@@ -23,4 +23,7 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "AlternatingBound", "AlternatingRows", "AlternatingLinear", "AltStair", "StairCancellation",
   "PairedBands", "PairDensity", "StripCriterion", "PairTail", "PairMoment",
   "StairJump", "MomentDyadic", "BandWidth", "MomentEdge", "MomentCut",
-  "PrimeGap", "GapVariation", "LossVariation", "PrimeBlocks", "PrimeSigned"]
+  "PrimeGap", "GapVariation", "LossVariation", "PrimeBlocks", "PrimeSigned",
+  "FirstWeights", "FirstInverse", "FirstSample", "FirstTheta", "FirstPair",
+  "FirstAngles", "FirstRoot", "FirstWave", "FirstObstruction", "FirstIntervals", "FirstSeparation",
+  "FirstAltTheta", "FirstDilation"]

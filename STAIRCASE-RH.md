@@ -179,7 +179,9 @@ immediate compensation, proves a bound for two sums of rows, and reduces
 the remaining problem to the signed differences of neighbouring intervals.
 [Grouping those pairs by powers of two](DYADIC-MOMENTS.md) gives a
 shorter signed criterion and a bound on the total contribution of
-higher prime powers.
+higher prime powers. [The first-pair theorem](FIRST-PAIR.md) then
+gives a separate criterion using a single comparison per square height
+by doubling the weight of the lower interval.
 
 ## Scope and reproduction
 

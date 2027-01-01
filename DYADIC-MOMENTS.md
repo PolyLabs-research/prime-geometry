@@ -251,6 +251,12 @@ prime sums at $r=1$ that uses more than their interval lengths. The
 signed criterion also leaves room for cancellation between different
 pairs if an individual bound proves too demanding.
 
+[The first-pair investigation](FIRST-PAIR.md) finds a precise obstruction
+to recovering the whole error from the equal-weight reading of a general
+curve. Giving the lower interval double weight yields an RH criterion
+using just one pair at each square. Lean also proves cancellation across
+reciprocal scales for both choices of weight.
+
 ## Reproduce the results
 
 [Build and audit the Lean package](analytic/README.md). The Lean proofs

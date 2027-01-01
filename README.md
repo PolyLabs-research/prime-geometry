@@ -26,6 +26,16 @@ Height four fails the bound. A second theorem shows that it suffices to establis
 
 [Read the proof and the next question](STAIRCASE-RH.md) · [Lean criterion](analytic/StairSharp.lean) · [Square heights](analytic/StaircaseAnalysis.lean) · [Build and verify](analytic/README.md)
 
+## Can we use just one pair of intervals?
+
+**Yes, if we give the first interval double weight.** Choose a square $N=m^2$. Add twice the log of each prime in $(N/5,N/4]$. Subtract the log of each prime in $(N/4,N/3]$. How far can the result stray from $N/60$?
+
+[![At 144, add the logarithms of 29 and 31 twice and subtract the logarithms of 37, 41, 43 and 47 once. The result is 3.733 below the reference value.](figures/first-intervals.svg)](FIRST-PAIR.md)
+
+Lean proves that an error of order $O(m\log^2m)$ for this single comparison is **equivalent to RH**. The bound itself remains open. The proof also explains why equal weights can miss a growing oscillation in an increasing curve. For the actual primes, we prove cancellation when we alternate the comparisons across smaller heights.
+
+[Read the first-pair proof](FIRST-PAIR.md) · [Prime intervals in Lean](analytic/FirstIntervals.lean) · [Why the weights matter](analytic/FirstSeparation.lean) · [Finite checks](first-pair.csv)
+
 ## Does excess growth get paid back?
 
 From square height 64 to 144, **four consecutive strips all grow faster than predicted**. The next strip need not compensate for the last one. But grouping rows by the integer quotient of the final height and the row number gives a cancellation theorem that Lean proves without RH.

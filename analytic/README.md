@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-66 named results with their dependencies. It runs the bundled Nanoda,
+106 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -97,6 +97,22 @@ below use the same square height $N=m^2$.
 | [PrimeSigned](PrimeSigned.lean) | The total absolute error in replacing the retained pairs by prime sums is $O(m)$. `earlyPrimePairs_iff_RH` proves the prime version of the signed criterion. |
 
 [Reproduce the separate numerical scan and figure](../DYADIC-MOMENTS.md#reproduce-the-results).
+
+## Testing the first pair
+
+[The first-pair note](../FIRST-PAIR.md) gives the interval formula, a
+worked example, diagrams and a separate numerical experiment. Start
+with [FirstIntervals](FirstIntervals.lean) for the prime-sum statement.
+
+| Files | Result |
+| --- | --- |
+| [FirstWeights](FirstWeights.lean), [FirstInverse](FirstInverse.lean) | The comparison with coefficients $3,-2,-1$ controls the full error under a linear growth assumption. |
+| [FirstSample](FirstSample.lean) | For logarithmic steps, sampling at square heights or multiples of four preserves the estimate. |
+| [FirstTheta](FirstTheta.lean), [FirstPair](FirstPair.lean) | The reweighted square comparison is equivalent to RH for the LCM, two prime sums and a single prime sum. |
+| [FirstIntervals](FirstIntervals.lean) | Two adjacent intervals give the main term $m^2/60$. The rounding correction ranges from $-3/4$ to $29/15$, with both endpoints attained. |
+| [FirstAngles](FirstAngles.lean), [FirstRoot](FirstRoot.lean) | Rational inequalities and continuity give a complex exponent with real part strictly between $1/2$ and 1 for which the original comparison vanishes before rounding. |
+| [FirstWave](FirstWave.lean), [FirstObstruction](FirstObstruction.lean), [FirstSeparation](FirstSeparation.lean) | On a strictly increasing comparison curve the equal-weight readings can stay bounded at every integer height while the weighted square-height estimate fails. |
+| [FirstAltTheta](FirstAltTheta.lean), [FirstDilation](FirstDilation.lean) | For both weights the alternating sum over reciprocal scales is $O(m)$ for one prime sum and $O(m\log m)$ for two. |
 
 ## Analytic inputs and scope
 

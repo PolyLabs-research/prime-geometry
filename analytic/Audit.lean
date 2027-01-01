@@ -2,6 +2,9 @@ import StaircaseAnalysis
 import StripSigns
 import PairDensity
 import PrimeSigned
+import FirstIntervals
+import FirstSeparation
+import FirstDilation
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -93,3 +96,52 @@ open PrimeGeometry PrimeGeometry.Layers
 #print earlyPrimePairs
 #print primePair
 #print primeError
+
+#print axioms first_linear_gap
+#print axioms first_weight_gap
+#print axioms firstTest_iff
+#print axioms tilted_step
+#print axioms tilted_sampling
+#print axioms tilted_four_iff
+#print axioms theta_linear
+#print axioms theta_step
+#print axioms theta_steps
+#print axioms theta_scale_iff_RH
+#print axioms primeError_eq
+#print axioms prime_scale_iff_RH
+#print axioms first_pair_iff
+#print axioms tilted_first
+#print axioms first_theta_iff_RH
+#print axioms first_prime_iff_RH
+#print axioms first_stair_iff_RH
+#print axioms intervalLog_eq
+#print axioms first_rounding_bounds
+#print axioms first_rounding_sharp
+#print axioms first_intervals_eq
+#print axioms first_intervals_iff_RH
+#print axioms firstPhase_half
+#print axioms firstPhase_one
+#print axioms firstPhase_zero
+#print axioms first_complex_root
+#print axioms wave_lipschitz
+#print axioms wave_continuous
+#print axioms wave_rounded
+#print axioms first_equal_obstruction
+#print axioms first_monotone_obstruction
+#print axioms first_pair_separation
+#print FirstSquareBound
+#print tilted
+#print intervalLog
+#check first_intervals_iff_RH
+#check first_pair_separation
+
+#print axioms alt_mono_bound
+#print axioms alt_power_gap
+#print axioms alt_theta_error
+#print axioms alt_div
+#print axioms alt_tilted
+#print axioms alt_first
+#print axioms first_theta_cancellation
+#print axioms first_prime_cancellation
+#check first_theta_cancellation
+#check first_prime_cancellation
