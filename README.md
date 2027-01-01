@@ -152,6 +152,16 @@ At the example width this split beats all 35,001 rivals. The written argument co
 
 [Read the argument](DOUBLE.md) · [634 winning widths](double-widths.txt) · [Replay the comparisons](double_checks.py) · [Four square stretches in Lean](lean/DoubleRaise.lean) · [The example in Lean](lean/DoubleExample.lean)
 
+## How many readings identify two raises and two repeats?
+
+**Five readings always suffice.** At 230 twos, raise four rows and six rows, then repeat six and four. Read just positions 3, 4, 6, 15 and 19 of the offset list to distinguish this partition from all 24,841 rivals. Each row in the picture changes a different set of positions. Four readings must miss at least one row.
+
+[![Five rivals change disjoint groups of offsets. Gold marks the five readings that identify raises 4 and 6 and repeats 6 and 4.](figures/paired.svg)](PAIRED.md)
+
+Lean verifies the upper bound for every paired target, including ties. Five are necessary when the smaller cost in each pair is at least two and the two sizes in each pair differ by at least two. We also found strict wins for **2,186 splits** across six budgets. The written argument for large heights assumes that each of the four costs takes at least a fixed positive fraction of the height and awaits independent review.
+
+[Read the argument](PAIRED.md) · [Five readings in Lean](lean/PairedOffsets.lean) · [The lower bound in Lean](lean/PairedSharp.lean) · [Three prime tests in Lean](lean/PairedExample.lean) · [Winning widths](paired-widths.txt) · [Replay the comparisons](paired_checks.py)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

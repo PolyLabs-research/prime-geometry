@@ -504,3 +504,6 @@ lake build
 lake env leanchecker --fresh DoubleRaise
 lake env leanchecker --fresh DoubleExample
 ~~~
+
+The [next investigation](PAIRED.md) adds a second repeat. Both
+pairs can be equal, so two stretches can disappear at once.

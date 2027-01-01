@@ -473,6 +473,29 @@ other leading partitions and the limit on one prime test.
 The estimates and choice of primes in the [general argument](../DOUBLE.md)
 remain a written proof.
 
+## Two raises and two repeats
+
+[Paired.lean](Paired.lean) proves the five canonical centres and
+identifies the two cost lists, including equal pairs.
+[PairedOffsets.lean](PairedOffsets.lean) proves `samples` using
+five raw offset readings. The positions depend on the proposed
+target. The rival may have any positive cost lists of the same total.
+[PairedSharp.lean](PairedSharp.lean) proves `sufficient` and
+`necessary`. If each pair has smaller size at least two and gap
+at least two, every identifying set needs at least five readings.
+
+[PairedExample.lean](PairedExample.lean) proves the enumeration
+of all 330 paired splits at 252 twos. At the chosen pair count,
+`census` and `unique` show how the tests at 5, 7 and 19 leave
+only the raises 5 and 5 with repeats 6 and 5.
+Theorems `target` and `next_divisor` give 16,384 and 1,146,880.
+
+After `lake build`, run `lake env leanchecker --fresh` with one
+module name at a time. The modules are `Paired`, `PairedOffsets`,
+`PairedSharp` and `PairedExample`. The [prime-test minima](../paired_example.py)
+and [full survey](../paired_checks.py) are Python calculations.
+The [asymptotic proof](../PAIRED.md) is a written argument.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
