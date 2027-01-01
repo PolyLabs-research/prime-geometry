@@ -496,6 +496,37 @@ module name at a time. The modules are `Paired`, `PairedOffsets`,
 and [full survey](../paired_checks.py) are Python calculations.
 The [asymptotic proof](../PAIRED.md) is a written argument.
 
+## General bounds on geometric readings
+
+[Readings.lean](Readings.lean) combines the proofs for arbitrary positive
+cost lists at fixed height and surplus. The positions may depend on the
+proposed target. All leading candidates are eligible rivals. Agreement
+means that the two cost lists match up to permutation.
+
+- `sufficient` proves the upper bound of $h+v+1$ with a positive
+  number of repeats, and $h$ otherwise. [ReadingRaises.lean](ReadingRaises.lean)
+  recovers the raises and total repeat cost, [ReadingRepeats.lean](ReadingRepeats.lean)
+  recovers the individual repeats, and [ReadingPure.lean](ReadingPure.lean)
+  saves a reading when there are no repeats.
+- `exact_separated` uses [ReadingSharp.lean](ReadingSharp.lean) to
+  prove necessity for lists whose sorted entries start at two or higher
+  and have gaps of at least two. `worst_case` uses
+  [ReadingFamily.lean](ReadingFamily.lean) to give targets attaining
+  the bound at every surplus at least $h(h+1)+v(v+1)$ that fits the
+  height, with $h+v>0$.
+- `exact_equal` and `exact_ones` cover uniform costs with at least
+  two operations on each side. [ReadingTies.lean](ReadingTies.lean)
+  gives the minimum four at size two or higher.
+  [ReadingOnes.lean](ReadingOnes.lean) gives two at size one.
+- `same_budget` proves that the gap between two minima at the same
+  budget with the same counts can grow without bound.
+  `example_324` gives the exact minima seven and four at 324 twos.
+
+Run `lake build` and `lake env leanchecker --fresh Readings`.
+The [finite survey](../reading_checks.py) independently computes
+the minima for every budget from 1 through 189. See the
+[illustrated argument](../READINGS.md).
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

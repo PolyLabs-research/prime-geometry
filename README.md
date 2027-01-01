@@ -152,6 +152,16 @@ At the example width this split beats all 35,001 rivals. The written argument co
 
 [Read the argument](DOUBLE.md) · [634 winning widths](double-widths.txt) · [Replay the comparisons](double_checks.py) · [Four square stretches in Lean](lean/DoubleRaise.lean) · [The example in Lean](lean/DoubleExample.lean)
 
+## Can the number of operations predict the number of readings?
+
+With $h$ raises and $v$ repeats, **at most $h+v+1$ offset readings** identify a target among all leading partitions. If there are no repeats, $h$ suffice. Both bounds are sharp when all sizes are at least two and the sizes in each list differ by at least two.
+
+[![At 324 twos use three raises and three repeats. Sizes 2, 4 and 6 on both sides need seven readings. Sizes 4, 4 and 4 need four.](figures/readings.svg)](READINGS.md)
+
+**The gap can grow without bound.** With $n$ operations on each side, the lists $2,4,\ldots,2n$ need $2n+1$ readings. Using $n$ copies of $n+1$ on each side spends exactly the same budget and needs four for every $n\ge2$. Lean proves both results.
+
+[Read the proof](READINGS.md) · [Main Lean theorems](lean/Readings.lean) · [Replay 113,208 exact minima](reading_checks.py)
+
 ## How many readings identify two raises and two repeats?
 
 **Five readings always suffice.** At 230 twos, raise four rows and six rows, then repeat six and four. Read just positions 3, 4, 6, 15 and 19 of the offset list to distinguish this partition from all 24,841 rivals. Each row in the picture changes a different set of positions. Four readings must miss at least one row.

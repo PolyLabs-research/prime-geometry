@@ -559,7 +559,6 @@ lake env leanchecker --fresh PairedSharp
 lake env leanchecker --fresh PairedExample
 ~~~
 
-A next question is how the least number of readings changes when
-one or both pairs are equal or adjacent. The disjoint intervals
-in the lower bound can then disappear. Can one predict the exact
-number directly from the four sizes?
+The [general reading theorem](READINGS.md) extends both bounds to
+arbitrary numbers of raises and repeats. It also gives an exact
+answer when both lists consist of copies of a single size.
