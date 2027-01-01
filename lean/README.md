@@ -392,6 +392,29 @@ The [first-loss calculation](../TYPES.md), including the search
 at earlier budgets, and the [universal upper bound](../FOUR.md)
 use additional arguments outside Lean.
 
+## How many types can win?
+
+[FiveTypes.lean](FiveTypes.lean) enumerates pairs of decreasing
+lists using `GrowthPartitions`. Theorem `mem_choices` checks
+coverage. Theorems `below` and `census` check the first surplus
+admitting five types and the two such lists among 300 choices.
+Theorems `first_minimum` and `second_minimum` compute the omission
+product gcds at widths 149 and 256. They establish strict minima
+of 12 and 32, rising to 16 and 48 under the four-type restriction.
+
+[TypeBudget.lean](TypeBudget.lean) proves `attainable` for
+arbitrary positive cost lists. The exact minimum budget for
+$t>0$ types is $\lfloor(t+1)^2/4\rfloor$ in surplus units.
+Theorem `necessary` assumes each candidate can beat every candidate
+of smaller type count at some width. It shows that a cap preserving
+the minimum at every width must allow every affordable count.
+
+Run `lake env leanchecker --fresh FiveTypes` and
+`lake env leanchecker --fresh TypeBudget` after building.
+The [written argument](../WINNERS.md) relates these checks to
+actual first returns. The full table of 300 winning widths and
+the asymptotic strict comparisons are outside these modules.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

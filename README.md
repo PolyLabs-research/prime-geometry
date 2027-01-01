@@ -112,6 +112,16 @@ From **2,993 through 3,002**, keeping only three types loses exactly one factor 
 
 [The first loss](TYPES.md) · [Why four suffice](FOUR.md) · [Lower powers](FOUR_BASE.md) · [Search](three_types.py) · [Construction](four_types.py) · [Obstruction in Lean](lean/ThreeTypes.lean)
 
+## Do four types still give the longest wait?
+
+At **54 twos and 149 pairs**, keeping four types cuts the predicted wait from 31.5 quadrillion turns to 21.2 quadrillion. The shortest repeat of the formula stays exactly the same. The lost candidate wins again after every full repeat.
+
+[![All 300 leading partitions can win at 54 twos. Four types retain 298, losing the winners at 149 and 256 pairs.](figures/winners.svg)](WINNERS.md)
+
+This is the first budget where four types fail. **Every one of the 300 leading candidates wins strictly at some width.** The [general argument](WINNERS.md#why-no-fixed-limit-works) shows why no fixed type limit works across all budgets.
+
+[Read the proof](WINNERS.md) · [Offline explorer](winners-54.html) · [All 300 widths](winners-54.csv) · [Verify the results](winner_checks.py) · [Two strict wins in Lean](lean/FiveTypes.lean) · [Type bound in Lean](lean/TypeBudget.lean) · [Recovering the geometry from polynomial roots](ROOTS.md)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

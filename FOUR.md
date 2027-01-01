@@ -13,8 +13,9 @@ $U_4=U$. The number four is best possible by the example at
 
 It is enough to supply the largest required power of each prime
 separately. We can choose different lists for different primes.
-This makes no assertion about the [winner](RANGE.md). The universal
-upper bound is a mathematical argument with the stated finite
+For the [winning formula](WINNERS.md), four types first fail at
+54 twos. The universal upper bound for the combined period
+is a mathematical argument with the stated finite
 checks. The [Lean proof](lean/ThreeTypes.lean) concerns the lower
 bound.
 
