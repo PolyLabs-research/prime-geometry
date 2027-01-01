@@ -359,6 +359,23 @@ Replay with `lake env leanchecker --fresh FirstCutoff` and
 deduces the period losses. The first-loss claim also uses the
 [finite search](../cutoff_search.py), outside Lean.
 
+## Keeping marked positions and steps
+
+[Sparse.lean](Sparse.lean) works in `PrimeGeometry.Squares.Sparse`.
+`balance` preserves the sum and count of a bin using two consecutive
+values. `Match` records the information retained across a cut.
+`keep_point` preserves an interior offset and both incident repeat
+counts. `keep_pair` preserves two consecutive offsets and their
+size gap. The comparison lemmas `occupied`, `empty_single` and
+`empty_pair` verify the arithmetic after expressing the valuations
+in terms of the hit counts and savings. `guard` and `unique_in_band`
+handle gaps and short intervals.
+
+Run `lake env leanchecker --fresh Sparse` after building.
+The [written proof](../SPARSE.md) gives the choice of marks, the
+period deductions and the global bound of 15 cost types. These
+parts have yet to be formalized.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

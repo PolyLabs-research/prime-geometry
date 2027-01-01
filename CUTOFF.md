@@ -343,3 +343,7 @@ neighbouring multiplier. A natural next question is whether one
 can select a small family of cost lists by preserving the two
 distances **and** the saving at the remote index, checking occupied
 lifts separately for one extra power.
+
+**Follow-up.** [Keeping marked offsets and neighbouring savings](SPARSE.md)
+gives a sufficient rule for every budget. Fifteen distinct cost
+types suffice, counting raises and repeats separately.

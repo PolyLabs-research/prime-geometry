@@ -92,6 +92,16 @@ The combined period loses exactly a factor of three. A second example at **293,4
 
 [Why the cutoff fails](CUTOFF.md) · [Search the triples](cutoff_search.py) · [First example in Lean](lean/FirstCutoff.lean) · [Classification in Lean](lean/Cutoff.lean)
 
+## How few different costs can preserve the period?
+
+Keep every candidate built from **at most 15 different types of raise or repeat**. The [new argument](SPARSE.md) shows this keeps the combined divisor period at every budget. For a power beyond the largest possible offset, 11 suffice.
+
+[![At 8,777 twos the number of distinct costs falls from sixteen to four. The marked triple still supplies five to the eighth power.](figures/sparse.svg)](SPARSE.md)
+
+Each size counts once per list, however many times we use it. At 32 twos, two types already fail. The smallest universal limit lies between **3 and 15**. The written proof awaits independent review.
+
+[Read the proof](SPARSE.md) · [Regroup the lists](sparse.py) · [Replay the checks](sparse_checks.py) · [Local lemmas in Lean](lean/Sparse.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.
