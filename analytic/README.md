@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-146 named results with their dependencies. It runs the bundled Nanoda,
+172 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -129,6 +129,21 @@ of recovery is unconditional. The bound on the signed sum is equivalent to RH.
 | [OverlapDepth](OverlapDepth.lean), [OverlapGrowing](OverlapGrowing.lean) | Removing denominators 2 through $K$ costs at most a factor $K^2$. Take $K=5L-1$ with $L=1+\lfloor\log m\rfloor$. |
 | [OverlapExpansion](OverlapExpansion.lean), [OverlapWeight](OverlapWeight.lean) | Express weighted comparisons in rows. Each resulting weight has absolute value at most $3K^2$. |
 | [OverlapSupport](OverlapSupport.lean), [OverlapCore](OverlapCore.lean) | Restrict to $m<j\le m^2/(15L)$. Each row belongs to at least $2L$ original copies. The signed criterion on these rows is equivalent to RH. |
+
+## Comparing neighbouring bands
+
+[The neighbouring-band note](../NEIGHBOURS.md) explains the identity, the
+threshold for discarding group averages and the finite experiments.
+
+| Files | Result |
+| --- | --- |
+| [NeighbourBands](NeighbourBands.lean), [NeighbourDefs](NeighbourDefs.lean) | Convert the retained rows to quotient bands. Define each density using the exact integer length. |
+| [NeighbourDensity](NeighbourDensity.lean), [NeighbourAverage](NeighbourAverage.lean) | Resolve the signed group total into neighbouring density changes and one term for the group average. |
+| [NeighbourMask](NeighbourMask.lean) | The stretched basic weights have sharp discrepancy $11r$. The combined weights have discrepancy at most $11K^3$. |
+| [NeighbourAbel](NeighbourAbel.lean), [NeighbourDrift](NeighbourDrift.lean) | Control the signed integer lengths by summation by parts and an explicit rounding bound. |
+| [NeighbourBlocks](NeighbourBlocks.lean) | The sum of absolute costs of removing averages for $Q^2\ge Km$ is at most $53K^2 m$. |
+| [NeighbourCriterion](NeighbourCriterion.lean) | The last incomplete group costs at most $18K^2 m$. The signed test on complete groups is equivalent to RH. |
+| [NeighbourLocal](NeighbourLocal.lean), [NeighbourTarget](NeighbourTarget.lean) | A uniform $C m\log m$ bound on individual readings at the visited starts would imply RH. This estimate remains open. |
 
 ## Analytic inputs and scope
 

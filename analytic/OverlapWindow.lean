@@ -30,7 +30,8 @@ theorem overlap_window_quotient {m j : ℕ} (hj : j ∈ Ioc m (m^2/12)) :
   exact ⟨(Nat.le_div_iff_mul_le (by decide : 0 < 12)).mp hu,
     by rw [sq]; exact Nat.mul_lt_mul_of_pos_left hl hm⟩
 
-private theorem overlap_prefix (w : ℕ → ℝ) {B : ℝ} (hB : 0 ≤ B)
+/-- Absolute cost of any prefix of centred prime rows with bounded weights. -/
+theorem overlap_prefix (w : ℕ → ℝ) {B : ℝ} (hB : 0 ≤ B)
     (hw : ∀ j, |w j| ≤ B) (k : ℕ) :
     ∑ j ∈ Ioc 0 k, |w j * (thetaError j - thetaError (j-1))| ≤
       B * (Chebyshev.theta k + k) := by

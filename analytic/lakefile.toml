@@ -28,4 +28,6 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "FirstAngles", "FirstRoot", "FirstWave", "FirstObstruction", "FirstIntervals", "FirstSeparation",
   "FirstAltTheta", "FirstDilation", "OverlapMask", "OverlapRows", "OverlapAbsolute",
   "OverlapDeep", "OverlapFilter", "OverlapCriterion", "OverlapDepth", "OverlapWindow", "OverlapGrowing",
-  "OverlapExpansion", "OverlapSupport", "OverlapWeight", "OverlapCore"]
+  "OverlapExpansion", "OverlapSupport", "OverlapWeight", "OverlapCore",
+  "NeighbourBands", "NeighbourMask", "NeighbourAbel", "NeighbourDefs", "NeighbourDensity",
+  "NeighbourAverage", "NeighbourDrift", "NeighbourBlocks", "NeighbourCriterion", "NeighbourLocal", "NeighbourTarget"]

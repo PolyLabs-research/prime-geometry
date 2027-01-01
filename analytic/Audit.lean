@@ -6,6 +6,7 @@ import FirstIntervals
 import FirstSeparation
 import FirstDilation
 import OverlapCore
+import NeighbourTarget
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -201,3 +202,42 @@ open PrimeGeometry PrimeGeometry.Layers
 #check overlap_core_coverage
 #check overlap_core_error
 #check overlap_core_iff_RH
+
+#print axioms overlap_prefix
+#print axioms rows_to_bands
+#print axioms overlapCore_bands
+#print axioms overlapMask_prefix_bounds
+#print axioms overlapMask_discrepancy
+#print axioms overlapMask_discrepancy_sharp
+#print axioms rowWeight_discrepancy_cost
+#print axioms rowWeight_discrepancy
+#print axioms decreasing_band_bound
+#print axioms smooth_band_bound
+#print axioms bandLength_pos
+#print axioms blockLength_pos
+#print axioms blockDensity_bound
+#print axioms centredPrefix_end
+#print axioms neighbour_identity
+#print axioms bandLength_rounding
+#print axioms blockDrift_bound
+#print axioms blockLoss_late
+#print axioms blockLoss_sum
+#print axioms bandTotal_last
+#print axioms neighbourTest_error
+#print axioms neighbourTest_iff_RH
+#print axioms fullBlocks_log_bound
+#print axioms fullBlocks_dyadic_bound
+#print axioms fullBlocks_local_bound
+#print axioms RH_of_neighbour_blocks
+#print bandLength
+#print bandDensity
+#print meanWeight
+#print centredPrefix
+#print neighbourComparison
+#print blockReading
+#print neighbourTest
+#check neighbour_identity
+#check blockLoss_sum
+#check neighbourTest_error
+#check neighbourTest_iff_RH
+#check RH_of_neighbour_blocks

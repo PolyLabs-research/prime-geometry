@@ -228,8 +228,8 @@ python3 interval_overlap_figure.py
 
 For a fixed quotient $q$ the rows form the interval
 $(N/(q+1),N/q]$. Its signed error is exactly the difference of two
-values of $f$. A next test is to keep those differences intact and
-compare neighbouring bands with opposite weights. How much survives
-after summing them in groups $Q\le q<2Q$? The zero mean of $c$
-over a period cannot answer that question by itself. It gives equal
-weight to each quotient, whereas the bands shrink with $q$.
+values of $f$. [The neighbouring-band argument](NEIGHBOURS.md)
+groups these differences over $Q\le q<2Q$. Once $Q^2\ge Km$,
+only differences in prime log density between adjacent bands need
+an estimate. The cost of removing the group averages is bounded
+in Lean even when their errors all have the same sign.

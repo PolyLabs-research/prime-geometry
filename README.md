@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Where do neighbouring bands cancel?
+
+At $m=602$, one group contains 209 weighted changes of prime log density. Their absolute values add to about 1.17 million. **Their signed sum is about 3,587.** This was the largest reading relative to $m\log m$ in the scan.
+
+[![The largest normalised reading occurs at m = 602. The cumulative weight changes sign once, but both stretches contribute positive subtotals.](figures/neighbour-peak.svg)](NEIGHBOURS.md)
+
+Lean proves that beyond an explicit cutoff, we can discard group averages and compare neighbouring densities. A uniform bound of $C m\log m$ on every complete group, using the original signed reading for the early groups, would imply RH. All 445,620 complete groups through $m=65{,}536$ passed with $C=1$. The general estimate remains open.
+
+[See the proof and examples](NEIGHBOURS.md) · [Equivalent signed criterion](analytic/NeighbourCriterion.lean) · [Sufficient local bound](analytic/NeighbourTarget.lean) · [Checked peaks](neighbour-peaks.csv)
+
 ## Does excess growth get paid back?
 
 From square height 64 to 144, **four consecutive strips all grow faster than predicted**. The next strip need not compensate for the last one. But grouping rows by the integer quotient of the final height and the row number gives a cancellation theorem that Lean proves without RH.

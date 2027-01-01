@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -155,7 +155,33 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.overlap_core_coverage \
   PrimeGeometry.Layers.overlap_core_drop \
   PrimeGeometry.Layers.overlap_core_error \
-  PrimeGeometry.Layers.overlap_core_iff_RH > "$output"
+  PrimeGeometry.Layers.overlap_core_iff_RH \
+  PrimeGeometry.Layers.overlap_prefix \
+  PrimeGeometry.Layers.rows_to_bands \
+  PrimeGeometry.Layers.overlapCore_bands \
+  PrimeGeometry.Layers.overlapMask_prefix_bounds \
+  PrimeGeometry.Layers.overlapMask_discrepancy \
+  PrimeGeometry.Layers.overlapMask_discrepancy_sharp \
+  PrimeGeometry.Layers.rowWeight_discrepancy_cost \
+  PrimeGeometry.Layers.rowWeight_discrepancy \
+  PrimeGeometry.Layers.decreasing_band_bound \
+  PrimeGeometry.Layers.smooth_band_bound \
+  PrimeGeometry.Layers.bandLength_pos \
+  PrimeGeometry.Layers.blockLength_pos \
+  PrimeGeometry.Layers.blockDensity_bound \
+  PrimeGeometry.Layers.centredPrefix_end \
+  PrimeGeometry.Layers.neighbour_identity \
+  PrimeGeometry.Layers.bandLength_rounding \
+  PrimeGeometry.Layers.blockDrift_bound \
+  PrimeGeometry.Layers.blockLoss_late \
+  PrimeGeometry.Layers.blockLoss_sum \
+  PrimeGeometry.Layers.bandTotal_last \
+  PrimeGeometry.Layers.neighbourTest_error \
+  PrimeGeometry.Layers.neighbourTest_iff_RH \
+  PrimeGeometry.Layers.fullBlocks_log_bound \
+  PrimeGeometry.Layers.fullBlocks_dyadic_bound \
+  PrimeGeometry.Layers.fullBlocks_local_bound \
+  PrimeGeometry.Layers.RH_of_neighbour_blocks > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'
