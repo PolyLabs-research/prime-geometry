@@ -549,3 +549,8 @@ A next test is to distinguish *where* the cut occurs, using the
 neighbouring offsets on each side. Can one make the interior
 members win against every partition, uniformly as the cut moves
 through the middle of a large row?
+
+**Follow-up.** The [mixed case](MIXED.md) gives a positive answer
+when the raise and repeat each take at least a fixed positive
+fraction of the height. It also covers an intervening stretch
+before the last budget of a row.

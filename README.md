@@ -132,6 +132,16 @@ At 26 and 27 every candidate wins somewhere, even though the winning formula los
 
 [The three exclusions](ALL-WINNERS.md) · [Winning progressions](winning-widths.txt) · [Check a partition](winning_checks.py) · [One winner within each group](ALL-WINNERS.md#one-exact-winning-residue-inside-every-group) · [Identities in Lean](lean/CentrePrice.lean)
 
+## Can a large raise and a large repeat win together?
+
+At **189 twos** raise the nine largest sizes by one and repeat nine. The resulting divisor is 92,160. Move the split left and a factor of 23 survives. Move it right and a factor of 11 survives. At this pair count the equal split beats **all 12,229 rivals**.
+
+[![The split 9 and 9 has one hit at each prime. Moving the boundary to eight adds a second hit at 23 and moving it to ten adds a second at 11.](figures/mixed.svg)](MIXED.md)
+
+A new written argument shows that one raise and one repeat can win at every sufficiently large height whenever both take at least a fixed positive fraction of the height. Lean checks the geometry and the comparison between all 17 positive splits at 189. The asymptotic argument awaits independent review.
+
+[Read the argument](MIXED.md) · [123 more winning widths](mixed-widths.txt) · [Replay the comparisons](mixed_checks.py) · [Three square stretches in Lean](lean/Mixed.lean) · [The two prime tests in Lean](lean/MixedExample.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.

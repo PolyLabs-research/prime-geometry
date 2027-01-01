@@ -429,6 +429,27 @@ canonical centres from [Displaced.lean](Displaced.lean) and
 additional estimates outside Lean. The [winning progressions](../ALL-WINNERS.md)
 are checked separately in Python.
 
+## One raise and one repeat
+
+[Mixed.lean](Mixed.lean) proves `left_iff`, `right_iff` and
+`both_iff` for positive cost lists. The two outer centres
+occur together exactly when each list is a singleton. Theorems
+`middle` and `middle_block` give the shared middle interval at
+fixed total repeat cost. Theorems `centres` and `offsets`
+compute the three square rules for one raise and one repeat.
+
+[MixedExample.lean](MixedExample.lean) computes the omission
+product gcd at a particular width for budget 189. Theorems
+`target`, `earlier`, `later` and `next_divisor` prove the
+two reflected hit tests and the strict win among the 17 positive
+splits. The [full comparison](../mixed_checks.py) includes
+12,213 other leading partitions, outside this Lean calculation.
+
+Run `lake env leanchecker --fresh Mixed` and
+`lake env leanchecker --fresh MixedExample` after building.
+The [proof at large heights](../MIXED.md), including the
+probability estimates and choice of residues, is a written argument.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence
