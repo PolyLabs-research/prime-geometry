@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## How much cancellation do we have to keep?
+
+At $m=654$, two stretches contribute about $-2{,}429$ and $+2{,}381$. Count their sizes separately and the cost is about $4{,}810$. Add them first and it falls to **less than 49**.
+
+[![The two stretches reinforce each other at 602 and nearly cancel at 654. At 920 pairing brings the relative cost down from 1.435 to 0.250.](figures/stretch-pairs.svg)](STRETCHES.md)
+
+We found **12 failures** of the proposed $m\log m$ bound when we counted stretches separately. We then paired consecutive stretches in late groups and kept the early readings unchanged. All 1,008,821 complete groups through $m=131{,}072$ passed. Lean proves that a bound with one constant at all heights would imply RH. That step is open.
+
+[Read the argument](STRETCHES.md) · [Lean bound](analytic/StretchBound.lean) · [Sufficient estimates](analytic/StretchCriterion.lean) · [Twelve exceptions](stretch-exceptions.csv) · [The summed test](STRETCHES.md#which-estimate-should-we-try-to-prove)
+
 ## Where do neighbouring bands cancel?
 
 At $m=602$, one group contains 209 weighted changes of prime log density. Their absolute values add to about 1.17 million. **Their signed sum is about 3,587.** This was the largest reading relative to $m\log m$ in the scan.

@@ -185,10 +185,12 @@ The sum of the absolute values of their subtotals is about 28,295,
 compared with 46.7 million for individual terms. The signed total
 is about $-8{,}382$.
 
-A next question is whether the sum of the absolute values of these
-subtotals stays within $O(m\log m)$ uniformly in the late groups.
-That would control their part of the local target. The early groups
-would still need a separate estimate.
+Does the sum of the absolute values of these subtotals stay within
+$O(m\log m)$ uniformly in the late groups? The [follow-up study](STRETCHES.md)
+finds 12 failures for the specific constant one. Pairing consecutive
+stretches before taking absolute values removes all 12 in the scan.
+Both uniform estimates are open. The early groups still require a
+separate estimate.
 
 ## Reproduce the scan
 

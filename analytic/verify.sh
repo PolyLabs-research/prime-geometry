@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -181,7 +181,29 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.fullBlocks_log_bound \
   PrimeGeometry.Layers.fullBlocks_dyadic_bound \
   PrimeGeometry.Layers.fullBlocks_local_bound \
-  PrimeGeometry.Layers.RH_of_neighbour_blocks > "$output"
+  PrimeGeometry.Layers.RH_of_neighbour_blocks \
+  PrimeGeometry.Layers.runValue_weighted \
+  PrimeGeometry.Layers.runMass_weighted \
+  PrimeGeometry.Layers.runMass_lower \
+  PrimeGeometry.Layers.runMass_dual \
+  PrimeGeometry.Layers.run_step_bound \
+  PrimeGeometry.Layers.run_abel_bound \
+  PrimeGeometry.Layers.runMass_upper \
+  PrimeGeometry.Layers.stretchMass_lower \
+  PrimeGeometry.Layers.centredPrefix_step \
+  PrimeGeometry.Layers.stretchMass_upper \
+  PrimeGeometry.Layers.stretchMass_band_errors \
+  PrimeGeometry.Layers.runMass_sharp \
+  PrimeGeometry.Layers.groupedMass_lower \
+  PrimeGeometry.Layers.groupedMass_upper \
+  PrimeGeometry.Layers.pairedStretchMass_lower \
+  PrimeGeometry.Layers.pairedStretchMass_upper \
+  PrimeGeometry.Layers.blockReading_le_pairedCost \
+  PrimeGeometry.Layers.neighbourTest_le_totalPairedCost \
+  PrimeGeometry.Layers.RH_of_totalPairedCost \
+  PrimeGeometry.Layers.RH_of_paired_stretches \
+  PrimeGeometry.Layers.totalPairedCost_le_totalSeparateCost \
+  PrimeGeometry.Layers.RH_of_totalSeparateCost > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

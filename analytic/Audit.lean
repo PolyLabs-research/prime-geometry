@@ -7,6 +7,7 @@ import FirstSeparation
 import FirstDilation
 import OverlapCore
 import NeighbourTarget
+import StretchCriterion
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -241,3 +242,38 @@ open PrimeGeometry PrimeGeometry.Layers
 #check neighbourTest_error
 #check neighbourTest_iff_RH
 #check RH_of_neighbour_blocks
+
+#print axioms runValue_weighted
+#print axioms runMass_weighted
+#print axioms runMass_lower
+#print axioms runMass_dual
+#print axioms run_step_bound
+#print axioms run_abel_bound
+#print axioms runMass_upper
+#print axioms stretchMass_lower
+#print axioms centredPrefix_step
+#print axioms stretchMass_upper
+#print axioms stretchMass_band_errors
+#print axioms runMass_sharp
+#print axioms groupedMass_lower
+#print axioms groupedMass_upper
+#print axioms pairedStretchMass_lower
+#print axioms pairedStretchMass_upper
+#print axioms blockReading_le_pairedCost
+#print axioms neighbourTest_le_totalPairedCost
+#print axioms RH_of_totalPairedCost
+#print axioms RH_of_paired_stretches
+#print runIndex
+#print runValue
+#print runMass
+#print pairTag
+#print pairedCost
+#check stretchMass_upper
+#check pairedStretchMass_lower
+#check pairedStretchMass_upper
+#check RH_of_totalPairedCost
+#check RH_of_paired_stretches
+#print axioms totalPairedCost_le_totalSeparateCost
+#print axioms RH_of_totalSeparateCost
+#print totalSeparateCost
+#check RH_of_totalSeparateCost

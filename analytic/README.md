@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-172 named results with their dependencies. It runs the bundled Nanoda,
+194 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -144,6 +144,19 @@ threshold for discarding group averages and the finite experiments.
 | [NeighbourBlocks](NeighbourBlocks.lean) | The sum of absolute costs of removing averages for $Q^2\ge Km$ is at most $53K^2 m$. |
 | [NeighbourCriterion](NeighbourCriterion.lean) | The last incomplete group costs at most $18K^2 m$. The signed test on complete groups is equivalent to RH. |
 | [NeighbourLocal](NeighbourLocal.lean), [NeighbourTarget](NeighbourTarget.lean) | A uniform $C m\log m$ bound on individual readings at the visited starts would imply RH. This estimate remains open. |
+
+## Pairing consecutive stretches
+
+The [stretch note](../STRETCHES.md) separates the general inequalities from
+the finite tests. No numerical estimate from the scan is assumed as an axiom.
+
+| Files | Result |
+| --- | --- |
+| [StretchDefs](StretchDefs.lean), [StretchDual](StretchDual.lean) | Label constant-sign stretches of the centred prefix. The sum of absolute subtotals is the largest reading attainable by choosing a sign per stretch. |
+| [StretchAbel](StretchAbel.lean), [StretchBound](StretchBound.lean) | Such sign choices never increase an absolute step of the prefix. Bound the combined cost by deviations from any reference density. |
+| [StretchSharp](StretchSharp.lean) | Artificial densities chosen from $0,2$ attain equality for every prefix with zero endpoints. |
+| [StretchPairs](StretchPairs.lean) | Grouping subtotals keeps their cost between the absolute signed total and the sum of absolute subtotals. Pair adjacent nonzero-prefix stretches in order. |
+| [StretchCriterion](StretchCriterion.lean) | Either a uniform $C m\log m$ bound per complete group or a $C m\log^2 m$ bound on their summed costs implies RH. The latter also suffices with stretches counted separately. All three estimates are open. |
 
 ## Analytic inputs and scope
 
