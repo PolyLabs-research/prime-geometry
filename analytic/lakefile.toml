@@ -21,4 +21,6 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "StairSmall", "StairLarge", "StairSharp", "StairSquares", "StaircaseAnalysis",
   "StripDefs", "StripSigns", "StripLoss", "AlternatingPsi", "AlternatingFloor",
   "AlternatingBound", "AlternatingRows", "AlternatingLinear", "AltStair", "StairCancellation",
-  "PairedBands", "PairDensity", "StripCriterion", "PairTail", "PairMoment"]
+  "PairedBands", "PairDensity", "StripCriterion", "PairTail", "PairMoment",
+  "StairJump", "MomentDyadic", "BandWidth", "MomentEdge", "MomentCut",
+  "PrimeGap", "GapVariation", "LossVariation", "PrimeBlocks", "PrimeSigned"]

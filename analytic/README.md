@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-28 named results with their dependencies. It runs the bundled Nanoda,
+66 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -77,6 +77,26 @@ sufficient conditions. Neither condition is asserted unconditionally.
 From the repository root run `python3 strip_checks.py` for the finite
 interval tests or `python3 strip_figure.py` for the plot. These Python
 scripts are independent of the formal proofs.
+
+## Early blocks and prime sums
+
+[The research note](../DYADIC-MOMENTS.md) distinguishes the signed
+criteria from the sufficient estimates on weighted squares. All results
+below use the same square height $N=m^2$.
+
+| File | Result |
+| --- | --- |
+| [StairJump](StairJump.lean) | The ratio $R_k/R_{k-1}$ divides $(2k)(2k-3)$ for $k\ge2$. |
+| [BandWidth](BandWidth.lean) | The width of both intervals, including rounding, is at most $m^2/(5r^2)$. |
+| [MomentDyadic](MomentDyadic.lean) | The weighted second moment splits into dyadic blocks. A common $O(m^2\log^2 m)$ bound on those blocks would suffice for RH. |
+| [MomentEdge](MomentEdge.lean) | Bounds on the absolute sum and weighted second moment over any subset of the tail. The block estimate holds for $R\ge m/(4\sqrt{\log m})$. |
+| [MomentCut](MomentCut.lean) | `earlyPairs_iff_RH` keeps just the pairs satisfying $r\log^2m<m$. Signed, absolute or second moment estimates per early block would each suffice. |
+| [PrimeGap](PrimeGap.lean), [GapVariation](GapVariation.lean) | Higher prime powers give a monotone contribution bounded by a constant times the square root of the height. Disjoint intervals allow a single variation bound. |
+| [LossVariation](LossVariation.lean) | Each pair of intervals costs at most $96\log^2m$ in the LCM correction. |
+| [PrimeBlocks](PrimeBlocks.lean) | `prime_block_error` gives a weighted square error of $O(m^2)$ per early block. `prime_blocks_iff` transfers the proposed bound in both directions. |
+| [PrimeSigned](PrimeSigned.lean) | The total absolute error in replacing the retained pairs by prime sums is $O(m)$. `earlyPrimePairs_iff_RH` proves the prime version of the signed criterion. |
+
+[Reproduce the separate numerical scan and figure](../DYADIC-MOMENTS.md#reproduce-the-results).
 
 ## Analytic inputs and scope
 

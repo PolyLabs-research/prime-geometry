@@ -177,6 +177,9 @@ no bound yet on this accumulation.
 The [investigation of strip cancellation](STRIP-PAIRS.md) rules out
 immediate compensation, proves a bound for two sums of rows, and reduces
 the remaining problem to the signed differences of neighbouring intervals.
+[Grouping those pairs by powers of two](DYADIC-MOMENTS.md) gives a
+shorter signed criterion and a bound on the total contribution of
+higher prime powers.
 
 ## Scope and reproduction
 

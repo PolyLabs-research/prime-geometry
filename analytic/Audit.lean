@@ -1,7 +1,7 @@
 import StaircaseAnalysis
 import StripSigns
 import PairDensity
-import PairMoment
+import PrimeSigned
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -43,3 +43,53 @@ open PrimeGeometry PrimeGeometry.Layers
 #print axioms RH_of_pairMass
 #print axioms RH_of_pairMoment
 #check RH_of_pairMoment
+
+#print axioms stair_jump_dvd
+#print axioms stair_jump_log
+#print axioms band_endpoints
+#print axioms band_width
+#print axioms pairMoment_blocks
+#print axioms RH_of_blockMoment
+#print axioms stair_step_le
+#print axioms bandPair_width_bound
+#print axioms index_mass_bound
+#print axioms index_moment_bound
+#print axioms blockMoment_width_bound
+#print axioms blockMoment_edge
+#print axioms late_moment_le
+#print axioms block_mass_sq_le
+#print axioms late_mass_le
+#print axioms earlyPairs_error
+#print axioms earlyPairs_iff_RH
+#print axioms RH_of_early_signed
+#print axioms RH_of_early_block_mass
+#print axioms RH_of_early_blocks
+#check earlyPairs_iff_RH
+#print earlyPairs
+#check RH_of_early_blocks
+#print blockMoment
+
+#print axioms block_abs_sq_le
+#print axioms powerGap_mono
+#print axioms powerGap_nonneg
+#print axioms powerGap_bound
+#print axioms contrast_sub
+#print axioms contrast_variation_Ico
+#print axioms contrast_variation
+#print axioms loss_contrast_step
+#print axioms loss_contrast_bound
+#print axioms bandPair_sub_primePair
+#print axioms powerGap_moment
+#print axioms loss_moment
+#print axioms prime_block_error
+#print axioms prime_blocks_iff
+#print axioms RH_of_prime_blocks
+#print axioms earlyPrimePairs_abs_error
+#print axioms earlyPrimePairs_error
+#print axioms earlyPrimePairs_iff_RH
+#check prime_block_error
+#print EarlyMomentBound
+#check earlyPrimePairs_iff_RH
+#print earlyPrimePairs
+#print primePair
+#print primeError

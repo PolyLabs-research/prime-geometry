@@ -180,9 +180,10 @@ $0.693147<\log 2<0.693148$. It sums lower and upper bounds over the
 two intervals of each pair and compares rational numbers. The finite
 data cannot establish the proposed asymptotic bounds.
 
-The next question is whether the weighted squares can be bounded
-**one range of pair indices at a time**. For instance, a uniform bound
-of order $m^2\log^2 m$ for $\sum_{R\le r<2R}rP_r(m^2)^2$ on each
-dyadic range would suffice, since there are only $O(\log m)$ ranges.
+[The next investigation](DYADIC-MOMENTS.md) groups the weighted squares
+by doubling the pair index. Lean proves a bound for the later blocks
+and an equivalent signed criterion keeping only the indices that
+satisfy $r\log^2 m<m$. It also shows that replacing the staircase
+by sums over primes costs only $O(m)$ across these indices.
 
 [Lean build and audit](analytic/README.md) · [Finite checks](strip_checks.py) · [Plot generator](strip_figure.py)

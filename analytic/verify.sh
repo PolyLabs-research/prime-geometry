@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PairMoment -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -37,7 +37,45 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PairMoment -- \
   PrimeGeometry.Layers.shortPairs_iff_RH \
   PrimeGeometry.Layers.pairMass_sq_le \
   PrimeGeometry.Layers.RH_of_pairMass \
-  PrimeGeometry.Layers.RH_of_pairMoment > "$output"
+  PrimeGeometry.Layers.RH_of_pairMoment \
+  PrimeGeometry.Layers.stair_jump_dvd \
+  PrimeGeometry.Layers.stair_jump_log \
+  PrimeGeometry.Layers.band_endpoints \
+  PrimeGeometry.Layers.band_width \
+  PrimeGeometry.Layers.pairMoment_blocks \
+  PrimeGeometry.Layers.RH_of_blockMoment \
+  PrimeGeometry.Layers.stair_step_le \
+  PrimeGeometry.Layers.bandPair_width_bound \
+  PrimeGeometry.Layers.index_mass_bound \
+  PrimeGeometry.Layers.index_moment_bound \
+  PrimeGeometry.Layers.blockMoment_width_bound \
+  PrimeGeometry.Layers.blockMoment_edge \
+  PrimeGeometry.Layers.late_moment_le \
+  PrimeGeometry.Layers.block_mass_sq_le \
+  PrimeGeometry.Layers.late_mass_le \
+  PrimeGeometry.Layers.earlyPairs_error \
+  PrimeGeometry.Layers.earlyPairs_iff_RH \
+  PrimeGeometry.Layers.RH_of_early_signed \
+  PrimeGeometry.Layers.RH_of_early_block_mass \
+  PrimeGeometry.Layers.RH_of_early_blocks \
+  PrimeGeometry.Layers.block_abs_sq_le \
+  PrimeGeometry.Layers.powerGap_mono \
+  PrimeGeometry.Layers.powerGap_nonneg \
+  PrimeGeometry.Layers.powerGap_bound \
+  PrimeGeometry.Layers.contrast_sub \
+  PrimeGeometry.Layers.contrast_variation_Ico \
+  PrimeGeometry.Layers.contrast_variation \
+  PrimeGeometry.Layers.loss_contrast_step \
+  PrimeGeometry.Layers.loss_contrast_bound \
+  PrimeGeometry.Layers.bandPair_sub_primePair \
+  PrimeGeometry.Layers.powerGap_moment \
+  PrimeGeometry.Layers.loss_moment \
+  PrimeGeometry.Layers.prime_block_error \
+  PrimeGeometry.Layers.prime_blocks_iff \
+  PrimeGeometry.Layers.RH_of_prime_blocks \
+  PrimeGeometry.Layers.earlyPrimePairs_abs_error \
+  PrimeGeometry.Layers.earlyPrimePairs_error \
+  PrimeGeometry.Layers.earlyPrimePairs_iff_RH > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

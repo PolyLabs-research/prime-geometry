@@ -36,6 +36,16 @@ The remaining signed comparison uses a fraction of rows tending to $1-\pi/4$, ab
 
 [Read the cancellation argument](STRIP-PAIRS.md) · [Lean reduction](analytic/PairTail.lean) · [Weighted squares](analytic/PairMoment.lean) · [Replay the finite checks](strip_checks.py)
 
+## How many pairs still need a bound?
+
+Group the pairs into batches of 1, 2, 4, 8 and so on. Their intervals get shorter as the indices grow. At $m=16{,}384$, we can now set aside 3,923 of the 4,096 pairs in the signed sum.
+
+[![The signed sum keeps 173 pairs. In the finite experiment both the staircase and prime sums have their largest normalized early block starting at pair two.](figures/dyadic-blocks.svg)](DYADIC-MOMENTS.md)
+
+**Lean proves that we can count primes alone.** Replacing the staircase by sums of logarithms of primes changes the retained comparisons by only $O(m)$ in total, even with absolute values. Bounding the remaining signed sum by $O(m\log^2m)$ is equivalent to RH. A uniform bound on the weighted squares in each early block would suffice. That estimate remains open.
+
+[See the proof and finite scan](DYADIC-MOMENTS.md) · [Shorter criterion](analytic/MomentCut.lean) · [Prime sums in Lean](analytic/PrimeSigned.lean) · [Block maxima](dyadic-blocks.csv)
+
 ## Can the budget predict the shortest repeat?
 
 Eight and nine spare twos give the same answer. The rule for the longest wait repeats every **360,360 pairs**. Give the walk a tenth two and the repeat drops to **720**. Why does a larger budget make the rule so much shorter?
