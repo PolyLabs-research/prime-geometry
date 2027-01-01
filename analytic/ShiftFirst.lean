@@ -45,7 +45,7 @@ private theorem removalWeight_two_pow (t : ℕ) :
     push_cast
     ring
 
-private theorem depthWeight_window (r d : ℕ) (hl : r < d) (hu : d ≤ 2*r) :
+theorem depthWeight_window (r d : ℕ) (hl : r < d) (hu : d ≤ 2*r) :
     depthWeight r d = -removalWeight d := by
   obtain ⟨_, _, h⟩ := depthWeight_bound
   have hz := (h d (by omega)).2.1 d (by omega) le_rfl

@@ -36,4 +36,5 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "CombinedFirst", "CombinedRows", "CombinedLevel", "CombinedBarrier",
   "ShiftDefs", "ShiftCost", "ShiftWidth", "ShiftScale", "ShiftIdentity", "ShiftSupport", "ShiftMass", "ShiftAlt",
   "ShiftBound", "ShiftCore", "ShiftCriterion", "ShiftWindow", "ShiftLimit",
-  "ShiftFirst", "ShiftRows", "ShiftLevel", "ShiftBarrier"]
+  "ShiftFirst", "ShiftRows", "ShiftLevel", "ShiftBarrier",
+  "FrontSum", "FrontSieve", "FrontRange", "FrontPair", "FrontBand", "FrontWeight", "FrontParity", "FrontInterval", "FrontPrice", "FrontCopies", "FrontBound"]

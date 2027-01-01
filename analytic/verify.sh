@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -279,7 +279,30 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.shift_retained \
   PrimeGeometry.Layers.shiftWeight_front \
   PrimeGeometry.Layers.shiftedAbsoluteRows_lower \
-  PrimeGeometry.Layers.shiftedAbsoluteRows_obstruction > "$output"
+  PrimeGeometry.Layers.shiftedAbsoluteRows_obstruction \
+  PrimeGeometry.Layers.depthWeight_window \
+  PrimeGeometry.Layers.front_weight \
+  PrimeGeometry.Layers.front_endpoints \
+  PrimeGeometry.Layers.front_replacement_bound \
+  PrimeGeometry.Layers.front_relocation \
+  PrimeGeometry.Layers.shiftedBand_split \
+  PrimeGeometry.Layers.secondReading_congr \
+  PrimeGeometry.Layers.front_remainder \
+  PrimeGeometry.Layers.front_spacing \
+  PrimeGeometry.Layers.front_eventually \
+  PrimeGeometry.Layers.frontPair_of_squarefree \
+  PrimeGeometry.Layers.frontPair_unique \
+  PrimeGeometry.Layers.cubic_depth_formula \
+  PrimeGeometry.Layers.cubic_depth_even \
+  PrimeGeometry.Layers.front_first_unit \
+  PrimeGeometry.Layers.front_price \
+  PrimeGeometry.Layers.front_range \
+  PrimeGeometry.Layers.two_squarefree \
+  PrimeGeometry.Layers.reciprocal_square_sum \
+  PrimeGeometry.Layers.removalWeight_odd_part \
+  PrimeGeometry.Layers.removalWeight_le_self \
+  PrimeGeometry.Layers.first_band_vanishes \
+  PrimeGeometry.Layers.front_vanishes > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

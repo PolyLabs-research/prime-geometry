@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-270 named results with their dependencies. It runs the bundled Nanoda,
+293 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -191,6 +191,22 @@ Both bounds on the new readings remain open.
 | [ShiftRows](ShiftRows.lean) | Give each row one signed coefficient by combining all copies of that row. |
 | [ShiftFirst](ShiftFirst.lean), [ShiftLevel](ShiftLevel.lean) | The first nonzero copy after depth $R$ occurs by $2R$. The first group is retained and moved at arbitrarily large binary levels. |
 | [ShiftBarrier](ShiftBarrier.lean) | Charging the combined rows separately still violates every uniform bound on the target scale. |
+
+## Before the second copy arrives
+
+[The first interval](../FRONT.md) examines the top of the shifted first
+group. The proof uses an elementary prime counting estimate and the
+alternating error bound. The independent estimate of the signed sum
+is open.
+
+| Files | Result |
+| --- | --- |
+| [FrontSum](FrontSum.lean), [FrontSieve](FrontSieve.lean) | Count multiples of prime squares to guarantee two squarefree indices in a short interval. |
+| [FrontRange](FrontRange.lean), [FrontPair](FrontPair.lean) | The sieve applies eventually. The squarefree witnesses bound the first two surviving denominators. |
+| [FrontBand](FrontBand.lean), [FrontInterval](FrontInterval.lean) | When $Q(e-d)\le d$, every row before the second copy enters has the same coefficient. This condition holds for all sufficiently large heights in the first group. |
+| [FrontWeight](FrontWeight.lean), [FrontParity](FrontParity.lean) | Compute the removal coefficients from the odd parts. The front vanishes when the spacing condition holds and $5\mid L$. The cubic depth is always even. |
+| [FrontCopies](FrontCopies.lean) | Split off the whole interval, move it below the second endpoint and identify the exact remainder. |
+| [FrontPrice](FrontPrice.lean), [FrontBound](FrontBound.lean) | Bound the price of that move by $O(m(\log m)^2/\sqrt L)$. The new first group reading uses only rows through $\lfloor m^2/(Qe)\rfloor$. |
 
 ## Analytic inputs and scope
 

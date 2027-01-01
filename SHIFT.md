@@ -312,12 +312,10 @@ It applies **after all copies of each row have been combined**.
 
 Taking a single absolute value **after summing the group** still allows
 its distinct rows to cancel. The obstruction leaves that route open.
-One concrete place to start is the part where only $d_0$ contributes.
-It covers $Qd_0\le t<\min(2Qd_0,Qd_1)$,
-where $d_1$ is the index of the next nonzero copy. There the sum reduces to one
-weighted sequence of consecutive prime intervals. Can its signed
-error be bounded directly, or must it cancel against a later part
-of the same group?
+[The next study](FRONT.md) handles the interval before the second
+surviving copy enters. Eventually all its rows carry a single
+coefficient. We can move the interval below its lower endpoint
+with a vanishing relative cost on the target scale.
 
 A proof of the unpaired estimate must control the sum of the absolute
 group readings, including the unchanged early groups and the remaining

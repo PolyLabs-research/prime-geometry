@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## What happens before the second copy arrives?
+
+At $m=69{,}694{,}507$, a single weight applies to **209,093,893 rows** of the first shifted group. Their sum depends on just two values of the prime error.
+
+[![In both examples the second copy arrives after 285 quotients. The first band lasts at least that long.](figures/front-interval.svg)](FRONT.md)
+
+Lean proves that for all sufficiently large heights the entire interval before the second copy enters has one weight. We can replace it using rows below it at a cost negligible compared with $m(\log m)^2$. Bounding the signed sum remains open.
+
+[Read the proof](FRONT.md) · [Spacing theorem](analytic/FrontInterval.lean) · [Replacement theorem](analytic/FrontBound.lean) · [Two checked intervals](front-examples.csv)
+
 ## Can we read the first group using only smaller rows?
 
 **Yes, with a total error that becomes negligible on the target scale.** At $m=131{,}072$, four groups originally reach as high as row 95,443,717. We can replace all four using the first 5,965,232 rows. The last retained group already fits there.

@@ -12,6 +12,7 @@ import CombinedBarrier
 import ShiftWindow
 import ShiftLimit
 import ShiftBarrier
+import FrontBound
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -393,3 +394,35 @@ open PrimeGeometry PrimeGeometry.Layers
 #check depthWeight_first
 #check shiftWeight_front
 #check shiftedAbsoluteRows_obstruction
+
+#print axioms depthWeight_window
+#print axioms front_weight
+#print axioms front_endpoints
+#print axioms front_replacement_bound
+#print axioms front_relocation
+#print axioms shiftedBand_split
+#print axioms secondReading_congr
+#print axioms front_remainder
+#print axioms front_spacing
+#print axioms front_eventually
+#print axioms frontPair_of_squarefree
+#print axioms frontPair_unique
+#print axioms cubic_depth_formula
+#print axioms cubic_depth_even
+#print axioms front_first_unit
+#print axioms front_price
+#print axioms front_range
+#print axioms two_squarefree
+#print axioms reciprocal_square_sum
+#print axioms removalWeight_odd_part
+#print axioms removalWeight_le_self
+#print axioms first_band_vanishes
+#print axioms front_vanishes
+#print FrontPair
+#print frontReading
+#print frontCopies
+#print secondReading
+#check front_eventually
+#check front_vanishes
+#check front_replacement_bound
+#check front_relocation
