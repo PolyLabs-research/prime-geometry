@@ -561,6 +561,32 @@ The [written argument](../MINIMUM.md#the-minimum-as-a-shortest-path)
 connects the local tests to the compressed graph. The [Python search](../reading_minimum.py)
 is checked by [independent enumeration](../minimum_checks.py).
 
+## How the minimum varies with height
+
+[ReadingProfile.lean](ReadingProfile.lean) gathers the
+[one-step theorem](../HEIGHTS.md). Run `lake build` and
+`lake env leanchecker --fresh ReadingProfile`.
+
+- [ReadingChange](ReadingChange.lean) defines the two fixed-total
+  problems. [ReadingSplit](ReadingSplit.lean) extracts them from
+  any certificate. [ReadingPlateau](ReadingPlateau.lean) shows
+  when one extra reading suffices to determine both totals.
+- [ReadingTransport](ReadingTransport.lean) removes clipping
+  losses from the early equations. [ReadingExtension](ReadingExtension.lean)
+  carries a surviving rival to greater heights. [ReadingMotion](ReadingMotion.lean)
+  proves `monotone`, `exceptional` and `no_oscillation`.
+- [ReadingReverse](ReadingReverse.lean) constructs transfers back to
+  sufficiently tall staircases. [ReadingEven](ReadingEven.lean) supplies
+  the even-surplus examples. [ReadingDeadline.settled_iff](ReadingDeadline.lean)
+  gives the exact universal stabilisation threshold at every surplus.
+- [ReadingLocation](ReadingLocation.lean) isolates the sole possible
+  increase. [ReadingProfile.changes and two_evaluations](ReadingProfile.lean)
+  prove the possible directions, size and location of a change and
+  the shortcut for computing the profile.
+
+The [profile calculator](../reading_profile.py) and
+[finite checks](../profile_checks.py) are Python programs.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

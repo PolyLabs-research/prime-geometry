@@ -355,6 +355,11 @@ readings.
 
 ### How long can height matter?
 
+**Update.** The [one-step theorem](HEIGHTS.md) proves that the
+minimum can change only once and gives the sharp last possible
+height of a change at each surplus. The earlier bound below is
+a shorter way to see why the search over heights is finite.
+
 For $r\ge1$ the answer is constant for all $k\ge2r-1$.
 At $k\ge2r$ the variable portions at the two ends are disjoint
 and the middle tells us only the repeat total. At $k=2r-1$,

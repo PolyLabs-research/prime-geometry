@@ -39,5 +39,7 @@ roots = [
   "ReadingPure", "ReadingRaises", "ReadingRepeats", "ReadingSharp", "ReadingFamily", "ReadingOnes", "ReadingTies", "Readings",
   "ReadingCuts", "ReadingRectangle", "ReadingCounts", "ReadingWindows", "ReadingSlopes",
   "ReadingJump", "ReadingJumpUpper", "ReadingHeight", "ReadingStable", "ReadingMinimum",
+  "ReadingChange", "ReadingSplit", "ReadingPlateau", "ReadingExtension", "ReadingTransport", "ReadingReverse", "ReadingMotion", "ReadingEven",
+  "ReadingDeadline", "ReadingLocation", "ReadingProfile",
   "HalfLength", "Cutoff", "FirstCutoff", "Sparse", "ThreeTypes", "FiveTypes", "TypeBudget", "Overlap", "OverlapBounds", "TwoPositions"
 ]

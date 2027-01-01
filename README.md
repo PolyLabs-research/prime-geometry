@@ -152,13 +152,23 @@ At the example width this split beats all 35,001 rivals. The written argument co
 
 [Read the argument](DOUBLE.md) · [634 winning widths](double-widths.txt) · [Replay the comparisons](double_checks.py) · [Four square stretches in Lean](lean/DoubleRaise.lean) · [The example in Lean](lean/DoubleExample.lean)
 
+## Can the minimum ever change twice?
+
+**No.** Fix the raises and repeats, then add rows to the staircase. The minimum either stays constant forever or takes a single step of one reading. Only a unit raise paired with a single repeat can make it fall.
+
+[![At surplus 23, four different targets show a drop at height 24, rises at heights 25 or 28, and no change.](figures/reading-profile.svg)](HEIGHTS.md)
+
+If it rises, the first higher value occurs at **$3b+d-2$**, where $b$ is the largest raise and $d$ the largest repeat. This gives the entire profile with at most two minimum calculations. At each surplus we also know the latest possible change, with a target that attains it.
+
+[Read the proof](HEIGHTS.md) · [Calculate every height](reading_profile.py) · [Lean theorem](lean/ReadingProfile.lean) · [Sharp stability bound](lean/ReadingDeadline.lean) · [Replay the checks](profile_checks.py)
+
 ## Can we predict the exact number of readings?
 
 Spend 15 extra twos in either of two ways. On a staircase of height 15 both targets need three readings. Add a row and keep the extra costs fixed. One target now needs **two** readings. The other needs **four**.
 
 [![One more row takes the minimum from three to two for a raise of 1 and repeat of 14. For raises 5, 5 and repeats 2, 3 the minimum rises from three to four.](figures/reading-height.svg)](MINIMUM.md)
 
-The gaps and multiplicities need one more input, the staircase height. An exact recurrence finds the fewest readings and where to take them without enumerating the rival partitions. For surplus $r>0$ the minimum is constant from height $2r-1$ onwards.
+The gaps and multiplicities need one more input, the staircase height. An exact recurrence finds the fewest readings and where to take them without enumerating the rival partitions. The [height profile](HEIGHTS.md) shows exactly how long this extra input can matter.
 
 [Read the argument](MINIMUM.md) · [Compute the minimum](reading_minimum.py) · [Repeat intervals](REPEAT-WINDOWS.md) · [Lean theorems](lean/ReadingMinimum.lean) · [Check against raw offsets](minimum_checks.py)
 
