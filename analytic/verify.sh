@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -336,7 +336,32 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.firstReversal_exists \
   PrimeGeometry.Layers.firstReversal_bound \
   PrimeGeometry.Layers.shiftRadius_le \
-  PrimeGeometry.Layers.shiftedBand_first_reversal > "$output"
+  PrimeGeometry.Layers.shiftedBand_first_reversal \
+  PrimeGeometry.Layers.upperJump_error \
+  PrimeGeometry.Layers.upperChange_error \
+  PrimeGeometry.Layers.reversal_overshoot_upper \
+  PrimeGeometry.Layers.quotientHits_bound \
+  PrimeGeometry.Layers.firstReversal_abs_sub \
+  PrimeGeometry.Layers.firstReversal_last_step_eq \
+  PrimeGeometry.Layers.firstReversal_overshoot_le \
+  PrimeGeometry.Layers.firstReversal_jump_bound \
+  PrimeGeometry.Layers.translateReading_step \
+  PrimeGeometry.Layers.boundaryWeight_mass \
+  PrimeGeometry.Layers.separated_card \
+  PrimeGeometry.Layers.quotientDrop_pack \
+  PrimeGeometry.Layers.reversal_scale \
+  PrimeGeometry.Layers.quotientDrop_mono \
+  PrimeGeometry.Layers.quotientDrop_spacing \
+  PrimeGeometry.Layers.quotientDrop_last \
+  PrimeGeometry.Layers.quotientDrop_range \
+  PrimeGeometry.Layers.quotientDrop_pos \
+  PrimeGeometry.Layers.dilatedSign_count \
+  PrimeGeometry.Layers.stepRows_root \
+  PrimeGeometry.Layers.stepRows_root_saving \
+  PrimeGeometry.Layers.quotientHits_wide \
+  PrimeGeometry.Layers.stepRows_prefix \
+  PrimeGeometry.Layers.reversal_excess_error \
+  PrimeGeometry.Layers.reversal_window > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

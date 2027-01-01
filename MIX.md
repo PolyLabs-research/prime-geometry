@@ -202,6 +202,11 @@ combined contribution directly. In the first scan $T(x)$ is positive
 at every integer from 1,954 through 4,096. A short wait from the
 original offset does not imply a short wait from every offset.
 
+The [next study](REVERSAL.md) bounds every single step on the first
+$m$ rows, including the final step regardless of the reversal time.
+It identifies the remaining sum on larger rows and measures its cost
+in both examples.
+
 Even an affirmative answer for this group would leave the other
 groups in the [unpaired bound](COMBINED.md) to handle. This result
 does not prove the Riemann hypothesis.

@@ -14,6 +14,7 @@ import ShiftLimit
 import ShiftBarrier
 import FrontBound
 import MixBoundary
+import ReversalWindow
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -473,3 +474,38 @@ open PrimeGeometry PrimeGeometry.Layers
 #check translateReading_mean
 #check shiftRadius_le
 #check shiftedBand_boundary_bound
+
+#print axioms upperJump_error
+#print axioms upperChange_error
+#print axioms reversal_overshoot_upper
+#print axioms quotientHits_bound
+#print axioms firstReversal_abs_sub
+#print axioms firstReversal_last_step_eq
+#print axioms firstReversal_overshoot_le
+#print axioms firstReversal_jump_bound
+#print axioms translateReading_step
+#print axioms boundaryWeight_mass
+#print axioms separated_card
+#print axioms quotientDrop_pack
+#print axioms reversal_scale
+#print axioms quotientDrop_mono
+#print axioms quotientDrop_spacing
+#print axioms quotientDrop_last
+#print axioms quotientDrop_range
+#print axioms quotientDrop_pos
+#print axioms dilatedSign_count
+#print axioms stepRows_root
+#print axioms stepRows_root_saving
+#print axioms quotientHits_wide
+#print axioms stepRows_prefix
+#print axioms reversal_excess_error
+#print axioms reversal_window
+#print quotientDrop
+#print quotientHits
+#print stepRows
+#print upperChange
+#print upperJump
+#check quotientHits_bound
+#check quotientHits_wide
+#check stepRows_root_saving
+#check reversal_window

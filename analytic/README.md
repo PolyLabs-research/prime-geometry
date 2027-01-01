@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-327 named results with their dependencies. It runs the bundled Nanoda,
+352 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -222,6 +222,22 @@ The [combined reading](../MIX.md) keeps the rows through $V=\lfloor m^2/(Qe)\rfl
 | [MixBoundary](MixBoundary.lean) | Express the signed change exactly using the prime intervals crossing each boundary. Bound the shifted first group by the magnitude of that change at the first reversal plus the relocation cost. |
 
 The uniform bound for the signed boundary sum remains open. The numerical examples are separate from the proof.
+
+## Uniform estimates on the way to a reversal
+
+The [boundary study](../REVERSAL.md) measures how much the combined sum changes in one step and how much those changes can accumulate.
+
+| Files | Result |
+|---|---|
+| [ReversalJump](ReversalJump.lean) | The change at a reversal equals the starting magnitude plus the overshoot. The last step reads one band at each boundary. |
+| [ReversalSlope](ReversalSlope.lean), [ReversalPack](ReversalPack.lean) | Compare equal integer quotient drops with a decreasing rational function. Pack runs of equal drops using the gaps between runs. |
+| [ReversalCount](ReversalCount.lean) | When $u^5\le m$, at most $21m(1+\log u)/u$ rows through $m$ hit any given quotient residue modulo $u$. |
+| [ReversalMass](ReversalMass.lean) | Combine the contributions of all dilated signs using two harmonic sums and the clipped interval bound. |
+| [ReversalScale](ReversalScale.lean), [ReversalTail](ReversalTail.lean) | For any single shift the absolute row cost through $m$ is $O(m(\log m)^2/\sqrt K)$, uniformly in the offset. |
+| [ReversalBound](ReversalBound.lean), [ReversalWide](ReversalWide.lean) | Isolate the upper bands. Disjoint blocks of consecutive bands give a second residue count for rows above $m$. |
+| [ReversalWindow](ReversalWindow.lean) | Extend the cutoff to $\lfloor m^2/b\rfloor$ for $4QR\le b\le m$. The accumulated estimate pays for each step. The overshoot estimate needs just the last one. |
+
+The estimate leaves the larger rows and the general accumulated change open.
 
 ## Analytic inputs and scope
 

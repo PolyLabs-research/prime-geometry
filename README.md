@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Which rows matter when the sum crosses zero?
+
+A sliding set of weights on the prime rows must eventually reverse a nonzero sum for the relocated first group. **How much can one step change it?** At height $m^2$ we can now control every step on the first $m$ rows, even if we take absolute values row by row.
+
+[![The rows above m contribute 91.7% and 92.2% of the absolute cost by band on the final step in two examples.](figures/reversal-rows.svg)](REVERSAL.md)
+
+The proof counts how often a quotient returns to a given residue. Lean shows that the cost through $m$ becomes negligible on the target scale, uniformly in the offset. The result extends beyond $m$. Bounding the entire signed change up to the first reversal remains open.
+
+[Read the proof](REVERSAL.md) · [Counting theorem](analytic/ReversalCount.lean) · [Uniform estimate](analytic/ReversalWindow.lean) · [Measured costs](reversal-examples.csv)
+
 ## Can the overlapping weights force a sign change?
 
 Choose a square $N=m^2$. At each row $j$, the prime error increases by $\log j-1$ if $j$ is prime and by $-1$ otherwise. Several intervals can give that row different weights. Add their weights first, then ask what happens if we shift the weights by one position while keeping all the prime rows fixed.
