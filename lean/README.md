@@ -415,6 +415,20 @@ The [written argument](../WINNERS.md) relates these checks to
 actual first returns. The full table of 300 winning widths and
 the asymptotic strict comparisons are outside these modules.
 
+## Comparing several square centres
+
+[CentrePrice.lean](CentrePrice.lean) proves `price` for every positive
+number of marked repeats and every natural shift. Theorem
+`total_price` sums the identity over a list of shifts. Theorem
+`second_difference` recovers the count at each positive shift
+from the total excess above three consecutive levels.
+
+Run `lake env leanchecker --fresh CentrePrice` after building.
+The [written proof](../CENTRES.md) uses these identities, the
+canonical centres from [Displaced.lean](Displaced.lean) and
+additional estimates outside Lean. The [winning progressions](../ALL-WINNERS.md)
+are checked separately in Python.
+
 ## Worked examples and local identities
 
 - [SpectrumExamples.lean](SpectrumExamples.lean) checks the recurrence

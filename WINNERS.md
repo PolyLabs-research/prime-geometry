@@ -248,6 +248,12 @@ in the winning formula in the range above. Whether every candidate
 also wins for **every** sufficiently large height at $r=k$ remains
 open. The example at 54 lies exactly at that boundary.
 
+The [follow-up survey](ALL-WINNERS.md) finds strict wins for every
+leading candidate at budgets 10 through 190. The
+[multiple-centre proof](CENTRES.md) gives a growing lower bound
+on the number of winners at the last budget of every sufficiently
+large row.
+
 ## Replay and proof status
 
 ~~~sh

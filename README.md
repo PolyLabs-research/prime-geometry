@@ -122,6 +122,16 @@ This is the first budget where four types fail. **Every one of the 300 leading c
 
 [Read the proof](WINNERS.md) · [Offline explorer](winners-54.html) · [All 300 widths](winners-54.csv) · [Verify the results](winner_checks.py) · [Two strict wins in Lean](lean/FiveTypes.lean) · [Type bound in Lean](lean/TypeBudget.lean) · [Recovering the geometry from polynomial roots](ROOTS.md)
 
+## Can every leading partition win?
+
+From **10 through 190 twos**, every leading partition wins outright at infinitely many widths. At 189 that gives 12,230 different winners. Across all 190 budgets only three leading partitions never win. Two occur at budget 5 and one at 9.
+
+[![At 26 twos a partition wins with divisor 48 where a step of one third of the period leaves it unchanged. Where the divisor changes from 8,748 to 2,916 a rival already wins with 4.](figures/winning.svg)](ALL-WINNERS.md)
+
+At 26 and 27 every candidate wins somewhere, even though the winning formula loses a factor of three from the period. A [new argument for several square centres](CENTRES.md) proves wins for any fixed number of repeats with no raises in every sufficiently large row. The case of arbitrary raises and repeats remains open.
+
+[The three exclusions](ALL-WINNERS.md) · [Winning progressions](winning-widths.txt) · [Check a partition](winning_checks.py) · [One winner within each group](ALL-WINNERS.md#one-exact-winning-residue-inside-every-group) · [Identities in Lean](lean/CentrePrice.lean)
+
 ## Does the longest wait follow a repeating rule?
 
 With seven twos, the same partition wins at 44 and 1,144 pairs. Look at the centre of the two rows. The blue square repeats, but its number changes from 8 to 16. That number divides the cubic giving the longest wait.
@@ -259,6 +269,8 @@ The [partition checks](partitions.py) cover 1,748,286 starts over 100 grids thro
 The [general checks](elimination_checks.py) compare the periods and cycle counts against the original turn for all 171 positive-budget grids through 18 pairs, covering 4,980,717 starts. [spacing_figure.py](spacing_figure.py) draws the two cases at 1,301. The optional [billion-turn check](ELIMINATION.md#reproduce-the-results) uses a C++17 compiler.
 
 Run `python3 growth.py 73 6 --witness` to see the winning partition and one starting word. The [growth checks](growth_checks.py) compare the maximum with simulation, the full cycle census and the six-twos formulas.
+
+Run `python3 winning_checks.py --example 26 19` to check the highlighted partition and print an infinite sequence of winning widths. The [full replay](ALL-WINNERS.md#replay) covers all 113,209 leading candidates.
 
 With Lean installed through Elan, run the [formal checks](lean/README.md) from the repository root.
 
