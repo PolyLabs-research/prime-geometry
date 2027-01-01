@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -302,7 +302,41 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.removalWeight_odd_part \
   PrimeGeometry.Layers.removalWeight_le_self \
   PrimeGeometry.Layers.first_band_vanishes \
-  PrimeGeometry.Layers.front_vanishes > "$output"
+  PrimeGeometry.Layers.front_vanishes \
+  PrimeGeometry.Layers.parityGap_sum_le \
+  PrimeGeometry.Layers.parityGap_step \
+  PrimeGeometry.Layers.combinedWave_step \
+  PrimeGeometry.Layers.combinedWave_crossings \
+  PrimeGeometry.Layers.translateReading_sub \
+  PrimeGeometry.Layers.shiftedBand_boundary_bound \
+  PrimeGeometry.Layers.waveBudget_nonneg \
+  PrimeGeometry.Layers.combinedWave_sum_le \
+  PrimeGeometry.Layers.widthSteps_sum \
+  PrimeGeometry.Layers.pairMean_shift \
+  PrimeGeometry.Layers.combinedWave_mean \
+  PrimeGeometry.Layers.translateReading_zero \
+  PrimeGeometry.Layers.translateReading_mean \
+  PrimeGeometry.Layers.pairMean_add \
+  PrimeGeometry.Layers.pairMean_const_mul \
+  PrimeGeometry.Layers.pairMean_mul_const \
+  PrimeGeometry.Layers.pairMean_neg \
+  PrimeGeometry.Layers.pairMean_sub \
+  PrimeGeometry.Layers.pairMean_sum \
+  PrimeGeometry.Layers.pairMean_parity \
+  PrimeGeometry.Layers.pairMean_parityGap \
+  PrimeGeometry.Layers.frontCopies_rows \
+  PrimeGeometry.Layers.depthWeight_prefix \
+  PrimeGeometry.Layers.depthWeight_interval \
+  PrimeGeometry.Layers.shiftWeight_wave \
+  PrimeGeometry.Layers.secondReading_rows \
+  PrimeGeometry.Layers.secondReading_bands \
+  PrimeGeometry.Layers.pairMean_opposite \
+  PrimeGeometry.Layers.pairMean_oscillation \
+  PrimeGeometry.Layers.translateReading_opposite \
+  PrimeGeometry.Layers.firstReversal_exists \
+  PrimeGeometry.Layers.firstReversal_bound \
+  PrimeGeometry.Layers.shiftRadius_le \
+  PrimeGeometry.Layers.shiftedBand_first_reversal > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

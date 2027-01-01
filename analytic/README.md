@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-293 named results with their dependencies. It runs the bundled Nanoda,
+327 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -207,6 +207,21 @@ is open.
 | [FrontWeight](FrontWeight.lean), [FrontParity](FrontParity.lean) | Compute the removal coefficients from the odd parts. The front vanishes when the spacing condition holds and $5\mid L$. The cubic depth is always even. |
 | [FrontCopies](FrontCopies.lean) | Split off the whole interval, move it below the second endpoint and identify the exact remainder. |
 | [FrontPrice](FrontPrice.lean), [FrontBound](FrontBound.lean) | Bound the price of that move by $O(m(\log m)^2/\sqrt L)$. The new first group reading uses only rows through $\lfloor m^2/(Qe)\rfloor$. |
+
+## Reversal of the relocated first group
+
+The [combined reading](../MIX.md) keeps the rows through $V=\lfloor m^2/(Qe)\rfloor$ fixed and translates the quotient argument of the weights. The proof of reversal works for any input function. The bound on the first group uses the prime error and the earlier relocation theorem.
+
+| Files | Result |
+|---|---|
+| [MixDefs](MixDefs.lean), [MixOld](MixOld.lean), [MixNew](MixNew.lean) | Compute both coefficients as sums of differences between the parities of two integer quotients. |
+| [MixRows](MixRows.lean) | Combine them on each row and sum over quotient bands. |
+| [MixBalance](MixBalance.lean), [MixCost](MixCost.lean) | Bound the sum of the combined weights over any consecutive quotient interval independently of its length. |
+| [MixMean](MixMean.lean), [MixKernel](MixKernel.lean) | Average over the subset sums of widths $1,\ldots,2QR$. This same average kills every row and hence every translated reading. |
+| [MixSpread](MixSpread.lean), [MixTranslate](MixTranslate.lean) | A nonzero initial value must reverse sign by $QR(2QR+1)$. The first reversal controls its magnitude. |
+| [MixBoundary](MixBoundary.lean) | Express the signed change exactly using the prime intervals crossing each boundary. Bound the shifted first group by the magnitude of that change at the first reversal plus the relocation cost. |
+
+The uniform bound for the signed boundary sum remains open. The numerical examples are separate from the proof.
 
 ## Analytic inputs and scope
 

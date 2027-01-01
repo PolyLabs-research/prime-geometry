@@ -188,9 +188,10 @@ $$
 
 The eligible indices $s$ form one consecutive interval. Its signs
 sum to $-1$, $0$ or $1$, even when many copies reach the same row.
-Can we combine this coefficient with the existing weights below $V$
-and bound the resulting signed sum? This is the next question.
-The replacement theorem alone gives no bound on $G$ or on that sum.
+The [next study](MIX.md) combines this coefficient with the existing
+weights through $V$. It proves that shifting the combined weights
+must reverse any nonzero signed sum within an explicit distance.
+The size of the signed change at that reversal remains open.
 
 ## Reproduce
 

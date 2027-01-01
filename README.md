@@ -46,6 +46,18 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can the overlapping weights force a sign change?
+
+Choose a square $N=m^2$. At each row $j$, the prime error increases by $\log j-1$ if $j$ is prime and by $-1$ otherwise. Several intervals can give that row different weights. Add their weights first, then ask what happens if we shift the weights by one position while keeping all the prime rows fixed.
+
+[![The first combined sum changes sign at shift 3. The second changes sign at shift 1.](figures/mix-reversals.svg)](MIX.md)
+
+**A nonzero sum for the relocated first group must reverse sign.** Lean proves this by averaging pairs of shifts, one for each width in the weights. Every row cancels in the same average. The two checked examples reverse after just three positions and one position respectively.
+
+To bound the starting sum it suffices to bound the signed change up to the first reversal. We have an exact formula for that change using the prime intervals that crossed a boundary. A uniform estimate for it remains open.
+
+[Read the argument](MIX.md) · [Sign reversal in Lean](analytic/MixTranslate.lean) · [Boundary formula](analytic/MixBoundary.lean) · [Both scans](mix-examples.csv)
+
 ## What happens before the second copy arrives?
 
 At $m=69{,}694{,}507$, a single weight applies to **209,093,893 rows** of the first shifted group. Their sum depends on just two values of the prime error.

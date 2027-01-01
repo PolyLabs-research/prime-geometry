@@ -13,6 +13,7 @@ import ShiftWindow
 import ShiftLimit
 import ShiftBarrier
 import FrontBound
+import MixBoundary
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -426,3 +427,49 @@ open PrimeGeometry PrimeGeometry.Layers
 #check front_vanishes
 #check front_replacement_bound
 #check front_relocation
+
+#print axioms parityGap_sum_le
+#print axioms parityGap_step
+#print axioms combinedWave_step
+#print axioms combinedWave_crossings
+#print axioms translateReading_sub
+#print axioms shiftedBand_boundary_bound
+#print axioms waveBudget_nonneg
+#print axioms combinedWave_sum_le
+#print axioms widthSteps_sum
+#print axioms pairMean_shift
+#print axioms combinedWave_mean
+#print axioms translateReading_zero
+#print axioms translateReading_mean
+#print axioms pairMean_add
+#print axioms pairMean_const_mul
+#print axioms pairMean_mul_const
+#print axioms pairMean_neg
+#print axioms pairMean_sub
+#print axioms pairMean_sum
+#print axioms pairMean_parity
+#print axioms pairMean_parityGap
+#print axioms frontCopies_rows
+#print axioms depthWeight_prefix
+#print axioms depthWeight_interval
+#print axioms shiftWeight_wave
+#print axioms secondReading_rows
+#print axioms secondReading_bands
+#print axioms pairMean_opposite
+#print axioms pairMean_oscillation
+#print axioms translateReading_opposite
+#print axioms firstReversal_exists
+#print axioms firstReversal_bound
+#print axioms shiftRadius_le
+#print axioms shiftedBand_first_reversal
+#print parityGap
+#print combinedWave
+#print pairMean
+#print translateReading
+#print FirstReversal
+#print boundaryReading
+#check secondReading_rows
+#check combinedWave_sum_le
+#check translateReading_mean
+#check shiftRadius_le
+#check shiftedBand_boundary_bound
