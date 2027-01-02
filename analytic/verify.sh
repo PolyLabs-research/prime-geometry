@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -452,7 +452,58 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.repeat_cost \
   PrimeGeometry.Layers.repeat_dual \
   PrimeGeometry.Layers.repeat_alternating \
-  PrimeGeometry.Layers.repeat_witness > "$output"
+  PrimeGeometry.Layers.repeat_witness \
+  PrimeGeometry.Layers.nest_chain \
+  PrimeGeometry.Layers.nest_step \
+  PrimeGeometry.Layers.nest_missing \
+  PrimeGeometry.Layers.nest_shell \
+  PrimeGeometry.Layers.nest_prime_interval \
+  PrimeGeometry.Layers.nest_signed_mass \
+  PrimeGeometry.Layers.nest_mass_exact \
+  PrimeGeometry.Layers.nest_mass \
+  PrimeGeometry.Layers.nest_jump \
+  PrimeGeometry.Layers.nest_location \
+  PrimeGeometry.Layers.nest_center \
+  PrimeGeometry.Layers.nest_reading \
+  PrimeGeometry.Layers.nest_by_class \
+  PrimeGeometry.Layers.nest_layer_cost \
+  PrimeGeometry.Layers.nest_cost \
+  PrimeGeometry.Layers.nest_reference \
+  PrimeGeometry.Layers.nest_blocks \
+  PrimeGeometry.Layers.nest_geometric \
+  PrimeGeometry.Layers.nest_cut \
+  PrimeGeometry.Layers.nest_signed_test \
+  PrimeGeometry.Layers.class_root_negligible \
+  PrimeGeometry.Layers.nest_price_change \
+  PrimeGeometry.Layers.nest_theta_price \
+  PrimeGeometry.Layers.nest_powers_negligible \
+  PrimeGeometry.Layers.nest_powers_iff \
+  PrimeGeometry.Layers.nest_psi_signed_test \
+  PrimeGeometry.Layers.nest_end_bounds \
+  PrimeGeometry.Layers.nest_lcm \
+  PrimeGeometry.Layers.nest_lcm_once \
+  PrimeGeometry.Layers.nest_squarefree \
+  PrimeGeometry.Layers.nest_adjacent \
+  PrimeGeometry.Layers.nest_height \
+  PrimeGeometry.Layers.nest_isolate \
+  PrimeGeometry.Layers.nest_rem_pow \
+  PrimeGeometry.Layers.nest_pick_jump \
+  PrimeGeometry.Layers.nest_select \
+  PrimeGeometry.Layers.nest_maximum \
+  PrimeGeometry.Layers.nest_scale_RH \
+  PrimeGeometry.Layers.nest_cross \
+  PrimeGeometry.Layers.nest_width_mono \
+  PrimeGeometry.Layers.nest_selected \
+  PrimeGeometry.Layers.nest_one_necessary \
+  PrimeGeometry.Layers.nest_one_global \
+  PrimeGeometry.Layers.nest_class_RH \
+  PrimeGeometry.Layers.nest_psi_RH \
+  PrimeGeometry.Layers.nest_one_iff \
+  PrimeGeometry.Layers.nest_isolate_eq \
+  PrimeGeometry.Layers.nest_keep_class \
+  PrimeGeometry.Layers.nest_terminal_RH \
+  PrimeGeometry.Layers.nest_at_height \
+  PrimeGeometry.Layers.nest_comparison_iff_RH > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

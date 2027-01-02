@@ -14,6 +14,11 @@ remains open.**
 
 ![At both heights, width 131,072 is alone in class 17. Its endpoint and alternating terms almost cancel.](figures/class-endpoint.svg)
 
+**Update.** The [nested interval argument](NEST-CONVERSE.md) now
+isolates one nonzero width at every sufficiently large height.
+Its reading can contain two errors. Lean proves that a uniform bound
+on the proposed class cost would imply RH.
+
 ## What is being bounded?
 
 At the square height $N=m^2$, group widths by the exponent of two

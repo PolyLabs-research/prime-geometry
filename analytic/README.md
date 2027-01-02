@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-443 named results with their dependencies. It runs the bundled Nanoda,
+494 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -293,6 +293,24 @@ The [endpoint test](../CLASS.md) concerns the first shifted group. Its cost is t
 | [RepeatSparse](RepeatSparse.lean) | Evaluate each band contribution. Every interior denominator outside the doubling sequences has coefficient zero in every class. |
 | [RepeatCost](RepeatCost.lean) | Recover the common coefficient by conservation, express the original endpoint cost through the matrix and prove the dual test for arbitrary finite matrices. |
 | [RepeatWitness](RepeatWitness.lean) | Alternating class signs detect at least a quarter of the absolute weight on the classes from a single doubling sequence at a given positive depth. |
+
+## Nested intervals and a conditional implication to RH
+
+[The nested calculation](../NEST.md) keeps the signed contribution from each interval between successive samples. [One selected class](../NEST-CONVERSE.md) retains its entire endpoint value at every sufficiently large height even when the earlier depths are discarded.
+
+| Files | Result |
+|---|---|
+| [NestChain](NestChain.lean), [NestShell](NestShell.lean), [NestMass](NestMass.lean) | Reindex by doublings, telescope to shells, identify the missing coefficient and compute the signed and absolute sums of weights. |
+| [NestBand](NestBand.lean), [NestCost](NestCost.lean) | Recover the common value with the raw class totals. Group the signed shells by starting valuation and depth. |
+| [NestBlock](NestBlock.lean), [NestTerminal](NestTerminal.lean) | Bound sums using a reference per block. Keep the deepest contributions together and bound the rest by a geometric sum. |
+| [NestShift](NestShift.lean), [NestPowers](NestPowers.lean) | The full endpoint cost changes by $o(m\log^2 m)$ on replacing $\theta$ by $\psi$. Both uniform bounds are equivalent. |
+| [NestLCM](NestLCM.lean) | Each shell uses an exact squarefree LCM quotient. Only 2 and 3 can occur in adjacent quotients on the same chain. |
+| [NestSelect](NestSelect.lean), [NestIsolate](NestIsolate.lean) | Select the jump and the largest row power. Compute the reading in its class exactly and show that every shallower shell contributes zero there. |
+| [NestHeight](NestHeight.lean), [NestCross](NestCross.lean) | Prove eventual monotonicity of the denominators. Bound the overshoot at the first crossing and use a running maximum to recover every integer. |
+| [NestConverse](NestConverse.lean) | `nest_one_iff` identifies the selected reading with a global $O(\sqrt{n\log n})$ error bound. `nest_class_RH`, `nest_psi_RH` and `nest_terminal_RH` give three conditional routes to RH. |
+| [NestSharp](NestSharp.lean) | `nest_comparison_iff_RH` proves that $\lvert 2E(y)-E(V)\rvert=O(m\sqrt{\log m})$ for the selected endpoints is equivalent to Mathlib's RH. |
+
+The uniform estimates on the actual prime errors remain open. The [block estimates](../NEST-BOUNDS.md) and [artificial example](../NEST-OBSTRUCTION.md) are paper arguments. The numerical data and figures are separate from the formal proofs.
 
 ## Analytic inputs and scope
 

@@ -158,8 +158,9 @@ The first scale matches the necessary condition on the special
 levels, though here it is needed at every sufficiently large height.
 The second still loses a factor of $\log K$, of order $\log\log m$.
 The artificial values that force this loss give no counterexample
-for primes. A next test is to keep the errors at $b,2b,4b,\ldots$
-together and use the fact that they measure nested prime intervals.
+for primes. [Keeping the errors at $b,2b,4b,\ldots$ together](NEST.md)
+reveals an exact cancellation and a class that survives it. A uniform
+bound on the surviving reading would already imply RH.
 
 ## Reproduce
 

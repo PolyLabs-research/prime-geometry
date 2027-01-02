@@ -46,6 +46,22 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can a single surviving class detect RH?
+
+**Yes.** Subtract successive counts on nested prime intervals and group the widths by how many factors of two they contain. At every sufficiently large height, one class retains just one width. Its entire reading survives in the common term and at most the last two depths.
+
+[![At the first height the surviving width gives one prime error. At level 30 it gives twice one error minus another.](figures/nest-class.svg)](NEST-CONVERSE.md)
+
+Write $E(n)=\theta(n)-n$, where $\theta$ sums the logarithms of primes. The selected width gives two endpoints $V\le y$. Count prime logarithms once through $V$ and twice on $(V,y]$. Lean proves the following [equivalence](analytic/NestSharp.lean) for the error as $m$ grows.
+
+$$
+|2E(y)-E(V)|=O(m\sqrt{\log m})\quad\Longleftrightarrow\quad\mathrm{RH}.
+$$
+
+Our original budget for all classes would allow only $O(m/\log m)$ for the same reading. We can now focus on the more generous allowance in the display. **Proving that bound remains open.**
+
+[See the cancellation and compare two scans](NEST.md) · [How to select the endpoints](NEST-CONVERSE.md) · [Conditional bounds in Lean](analytic/NestConverse.lean) · [Check the examples](nest_class.py)
+
 ## Can repeated endpoints close the gap?
 
 **At denominator 2,560, two terms cancel exactly.** Widths 512 and 2,560 use the same prime error with coefficients $+384$ and $-384$. Both are in class 9. At 4,096 four coefficients also sum to zero, but they sit in four different classes.

@@ -21,6 +21,8 @@ import CommonCentre
 import ClassTest
 import ClassSufficient
 import RepeatWitness
+import NestTerminal
+import NestSharp
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -669,3 +671,114 @@ open PrimeGeometry PrimeGeometry.Layers
 #check repeat_cost
 #check repeat_dual
 #check repeat_witness
+
+#print nestDelta
+#print nestShellWeight
+#print nestJump
+#print nestLayer
+#print nestTerminal
+#print axioms nest_chain
+#print axioms nest_step
+#print axioms nest_missing
+#print axioms nest_shell
+#print axioms nest_prime_interval
+#print axioms nest_signed_mass
+#print axioms nest_mass_exact
+#print axioms nest_mass
+#print axioms nest_jump
+#print axioms nest_location
+#print axioms nest_center
+#print axioms nest_reading
+#print axioms nest_by_class
+#print axioms nest_layer_cost
+#print axioms nest_cost
+#print axioms nest_reference
+#print axioms nest_blocks
+#print axioms nest_geometric
+#print axioms nest_cut
+#print axioms nest_signed_test
+#check nest_shell
+#check nest_missing
+#check nest_prime_interval
+#check nest_mass_exact
+#check nest_reading
+#check nest_cost
+#check nest_blocks
+#check nest_cut
+#check nest_signed_test
+
+#print nestPrice
+#print nestPsi
+#print nestPsiCost
+#print nestRatio
+#print nestWidth
+#print nestOne
+#print nestScale
+#print axioms class_root_negligible
+#print axioms nest_price_change
+#print axioms nest_theta_price
+#print axioms nest_powers_negligible
+#print axioms nest_powers_iff
+#print axioms nest_psi_signed_test
+#print axioms nest_end_bounds
+#print axioms nest_lcm
+#print axioms nest_lcm_once
+#print axioms nest_squarefree
+#print axioms nest_adjacent
+#print axioms nest_height
+#print axioms nest_isolate
+#print axioms nest_rem_pow
+#print axioms nest_pick_jump
+#print axioms nest_select
+#print axioms nest_maximum
+#print axioms nest_scale_RH
+#print axioms nest_cross
+#print axioms nest_width_mono
+#print axioms nest_selected
+#print axioms nest_one_necessary
+#print axioms nest_one_global
+#print axioms nest_class_RH
+#print axioms nest_psi_RH
+#print axioms nest_one_iff
+#check class_root_negligible
+#check nest_price_change
+#check nest_theta_price
+#check nest_powers_negligible
+#check nest_powers_iff
+#check nest_psi_signed_test
+#check nest_end_bounds
+#check nest_lcm
+#check nest_lcm_once
+#check nest_squarefree
+#check nest_adjacent
+#check nest_height
+#check nest_isolate
+#check nest_rem_pow
+#check nest_pick_jump
+#check nest_select
+#check nest_maximum
+#check nest_scale_RH
+#check nest_cross
+#check nest_width_mono
+#check nest_selected
+#check nest_one_necessary
+#check nest_one_global
+#check nest_class_RH
+#check nest_psi_RH
+#check nest_one_iff
+
+#print nestTail
+#print axioms nest_isolate_eq
+#check nest_isolate_eq
+#print axioms nest_keep_class
+#check nest_keep_class
+#print axioms nest_terminal_RH
+#check nest_terminal_RH
+
+#print nestDenom
+#print nestComparison
+#print NestComparisonBound
+#print axioms nest_at_height
+#check nest_at_height
+#print axioms nest_comparison_iff_RH
+#check nest_comparison_iff_RH
