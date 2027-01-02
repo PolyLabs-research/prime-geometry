@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-536 named results with their dependencies. It runs the bundled Nanoda,
+582 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -342,6 +342,24 @@ The signed tail estimate itself remains open. The obstruction to taking termwise
 | [RowStrip](RowStrip.lean) | Compute changes in the last strip by summing Möbius values. Bound how much a group can save when the readings vary within a known range. |
 
 The lower bounds on the sum of magnitudes for [literal area strips](../ROW-OBSTRUCTION.md) and [corrected rows](../ROW-CORRECTED.md) are paper arguments. The formal group estimates provide finite inequalities used in those arguments. The export does not assert a lower bound on the signed sum.
+
+## Combining shared divisors across strips
+
+[The doubling argument](../FOLD.md) bounds the sum on multiples of any integer greater than one and gives a test where both axes are odd.
+
+| File | Result |
+|---|---|
+| [SharedStrip](SharedStrip.lean) | Classify the second strip exactly. Express the coefficient of $p^a r$ for $a\ge1$ and $p\nmid r$ using only divisors of $r$ between $D/p$ and $D$. |
+| [FoldMultiple](FoldMultiple.lean) | `fold_multiple_exact` collects all multiples of $q>1$ by least common multiples. `fold_multiple_bound` pays at most $D(1+\log n)$ for their total. |
+| [FoldSieve](FoldSieve.lean) | Bound the cost of excluding any finite set of progressions. Count just the eligible squarefree divisors or use a reduced cutoff. |
+| [FoldMoment](FoldMoment.lean) | Bound the odd-column prefix, slope, reciprocal sum, area and logarithmic moment. |
+| [FoldSpacing](FoldSpacing.lean) | Subtract the count at spacing $2d$ from that at $d$ to retain odd multiples. Match the odd slope and logarithmic term at $H$ and $3H$. |
+| [FoldColumns](FoldColumns.lean), [FoldCentre](FoldCentre.lean) | Remove the even columns, exchange the two axes, bound the new weight and compute the exact factorial correction. |
+| [FoldCost](FoldCost.lean) | Pay for those changes, the early rows and all even rows with a single explicit estimate. |
+| [FoldCriterion](FoldCriterion.lean) | `fold_odd_iff_RH` proves the criterion with both axes odd. `fold_sieved_iff_RH` allows a height-dependent list of exclusions and cutoff under the stated budget. |
+| [FoldJumps](FoldJumps.lean) | Prove the corrected weight never changes at even positions and give its formula on the first two strips. |
+
+[The comparison with termwise magnitudes and the density estimates](../FOLD-SIEVE.md) are paper arguments. The numerical tables are separate from the formal proofs.
 
 ## Analytic inputs and scope
 

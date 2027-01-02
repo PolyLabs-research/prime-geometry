@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## What do a divisor and its double have in common?
+
+Every even multiple of 11 is also a multiple of 22. When both divisors are present, their weights cancel on **every even column**. At cutoff 16 the second weight falls outside the sum. The gap leaves one complete family at spacing 22, which we know how to bound.
+
+[![Four pairs cancel at cutoff 16. Three complete families remain at spacings 22, 26 and 30.](figures/fold-strips.svg)](FOLD.md)
+
+Lean proves we can account for all even columns across every strip together. Using new area corrections, we can now restrict the lattice to **odd rows and odd columns simultaneously**. The remaining signed estimate is equivalent to RH. An independent proof of that estimate is still missing.
+
+[Follow the doubling calculation](FOLD.md) · [Odd axes in Lean](analytic/FoldCriterion.lean) · [Removing several progressions](FOLD-SIEVE.md) · [Check the examples](fold_checks.py)
+
 ## Can neighbouring rows explain the cancellation?
 
 Take the remaining prime-power rows and put each beside its neighbour. In our largest single-endpoint example, the pairs save just **496 out of 5,984,557** in total magnitude. Why so little?

@@ -47,4 +47,6 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "RepeatOdd", "RepeatFront", "RepeatGroup", "RepeatSign", "RepeatSparse", "RepeatCost", "RepeatWitness",
   "NestChain", "NestShell", "NestMass", "NestBand", "NestCost", "NestBlock", "NestTerminal", "NestShift", "NestPowers", "NestLCM", "NestIsolate", "NestSelect", "NestCross", "NestHeight", "NestConverse", "NestSharp",
   "DirectHarm", "DirectInvert", "DirectQuot", "DirectBound", "DirectCriterion",
-  "RowMoment", "RowBlocks", "RowCentre", "RowCost", "RowEven", "RowOdd", "RowCriterion", "RowStrip"]
+  "RowMoment", "RowBlocks", "RowCentre", "RowCost", "RowEven", "RowOdd", "RowCriterion", "RowStrip",
+  "SharedStrip", "FoldMultiple", "FoldMoment", "FoldSieve", "FoldSpacing", "FoldColumns",
+  "FoldCentre", "FoldCost", "FoldCriterion", "FoldJumps"]

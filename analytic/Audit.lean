@@ -25,6 +25,7 @@ import NestTerminal
 import NestSharp
 import DirectCriterion
 import RowStrip
+import FoldJumps
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -883,3 +884,99 @@ open PrimeGeometry PrimeGeometry.Layers
 #check row_strip_variation
 #print axioms row_group_saving
 #check row_group_saving
+
+#print PrimeGeometry.Layers.foldWeight
+#print PrimeGeometry.Layers.foldOdd
+#print PrimeGeometry.Layers.OddAxesBound
+#print axioms shared_second_coeff
+#check shared_second_coeff
+#print axioms shared_odd_double
+#check shared_odd_double
+#print axioms shared_second_support
+#check shared_second_support
+#print axioms shared_prime_step
+#check shared_prime_step
+#print axioms shared_prime_power
+#check shared_prime_power
+#print axioms shared_prime_band
+#check shared_prime_band
+#print axioms shared_second_families
+#check shared_second_families
+#print axioms shared_second_nonzero
+#check shared_second_nonzero
+#print axioms shared_prime_vanish
+#check shared_prime_vanish
+#print axioms shared_odd_chain
+#check shared_odd_chain
+#print axioms fold_progression
+#check fold_progression
+#print axioms fold_multiple_exact
+#check fold_multiple_exact
+#print axioms fold_multiple_bound
+#check fold_multiple_bound
+#print axioms fold_prefix_bound
+#check fold_prefix_bound
+#print axioms fold_slope_bound
+#check fold_slope_bound
+#print axioms fold_inverse
+#check fold_inverse
+#print axioms fold_area
+#check fold_area
+#print axioms fold_moment_bound
+#check fold_moment_bound
+#print axioms fold_sieve_sparse
+#check fold_sieve_sparse
+#print axioms fold_sieve_bound
+#check fold_sieve_bound
+#print axioms fold_sieve_budget
+#check fold_sieve_budget
+#print axioms fold_sieve_unit
+#check fold_sieve_unit
+#print axioms fold_step_bound
+#check fold_step_bound
+#print axioms fold_step_exact
+#check fold_step_exact
+#print axioms fold_log_bound
+#check fold_log_bound
+#print axioms fold_coefficients
+#check fold_coefficients
+#print axioms fold_linear_cancel
+#check fold_linear_cancel
+#print axioms fold_log_cancel
+#check fold_log_cancel
+#print axioms fold_even_cost
+#check fold_even_cost
+#print axioms fold_rows
+#check fold_rows
+#print axioms fold_coefficient_cost
+#check fold_coefficient_cost
+#print axioms fold_weight_bound
+#check fold_weight_bound
+#print axioms fold_exact
+#check fold_exact
+#print axioms fold_sum_bound
+#check fold_sum_bound
+#print axioms fold_initial
+#check fold_initial
+#print axioms fold_discard
+#check fold_discard
+#print axioms fold_odd_cost
+#check fold_odd_cost
+#print axioms fold_endpoint
+#check fold_endpoint
+#print axioms fold_test_cost
+#check fold_test_cost
+#print axioms fold_test_iff
+#check fold_test_iff
+#print axioms fold_odd_iff
+#check fold_odd_iff
+#print axioms fold_odd_iff_RH
+#check fold_odd_iff_RH
+#print axioms fold_sieved_iff_RH
+#check fold_sieved_iff_RH
+#print axioms fold_step_flat
+#check fold_step_flat
+#print axioms fold_even_flat
+#check fold_even_flat
+#print axioms fold_two_strips
+#check fold_two_strips

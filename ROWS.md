@@ -226,3 +226,6 @@ strip** interacts with the preceding strip $2h\le t<3h$.
 The same Möbius values occur in both, with extra copies from doubling
 in the second. Keeping those shared values together may reveal
 cancellation that short groups of neighbouring $j$ cannot capture.
+
+[The doubling calculation](FOLD.md) resolves this overlap, controls
+the even columns across all strips and gives a test with both axes odd.

@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp DirectCriterion RowStrip -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp DirectCriterion RowStrip FoldJumps -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -545,7 +545,53 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.row_strip_coeff \
   PrimeGeometry.Layers.row_strip_change \
   PrimeGeometry.Layers.row_strip_variation \
-  PrimeGeometry.Layers.row_group_saving > "$output"
+  PrimeGeometry.Layers.row_group_saving \
+  PrimeGeometry.Layers.shared_second_coeff \
+  PrimeGeometry.Layers.shared_odd_double \
+  PrimeGeometry.Layers.shared_second_support \
+  PrimeGeometry.Layers.shared_prime_step \
+  PrimeGeometry.Layers.shared_prime_power \
+  PrimeGeometry.Layers.shared_prime_band \
+  PrimeGeometry.Layers.shared_second_families \
+  PrimeGeometry.Layers.shared_second_nonzero \
+  PrimeGeometry.Layers.shared_prime_vanish \
+  PrimeGeometry.Layers.shared_odd_chain \
+  PrimeGeometry.Layers.fold_progression \
+  PrimeGeometry.Layers.fold_multiple_exact \
+  PrimeGeometry.Layers.fold_multiple_bound \
+  PrimeGeometry.Layers.fold_prefix_bound \
+  PrimeGeometry.Layers.fold_slope_bound \
+  PrimeGeometry.Layers.fold_inverse \
+  PrimeGeometry.Layers.fold_area \
+  PrimeGeometry.Layers.fold_moment_bound \
+  PrimeGeometry.Layers.fold_sieve_sparse \
+  PrimeGeometry.Layers.fold_sieve_bound \
+  PrimeGeometry.Layers.fold_sieve_budget \
+  PrimeGeometry.Layers.fold_sieve_unit \
+  PrimeGeometry.Layers.fold_step_bound \
+  PrimeGeometry.Layers.fold_step_exact \
+  PrimeGeometry.Layers.fold_log_bound \
+  PrimeGeometry.Layers.fold_coefficients \
+  PrimeGeometry.Layers.fold_linear_cancel \
+  PrimeGeometry.Layers.fold_log_cancel \
+  PrimeGeometry.Layers.fold_even_cost \
+  PrimeGeometry.Layers.fold_rows \
+  PrimeGeometry.Layers.fold_coefficient_cost \
+  PrimeGeometry.Layers.fold_weight_bound \
+  PrimeGeometry.Layers.fold_exact \
+  PrimeGeometry.Layers.fold_sum_bound \
+  PrimeGeometry.Layers.fold_initial \
+  PrimeGeometry.Layers.fold_discard \
+  PrimeGeometry.Layers.fold_odd_cost \
+  PrimeGeometry.Layers.fold_endpoint \
+  PrimeGeometry.Layers.fold_test_cost \
+  PrimeGeometry.Layers.fold_test_iff \
+  PrimeGeometry.Layers.fold_odd_iff \
+  PrimeGeometry.Layers.fold_odd_iff_RH \
+  PrimeGeometry.Layers.fold_sieved_iff_RH \
+  PrimeGeometry.Layers.fold_step_flat \
+  PrimeGeometry.Layers.fold_even_flat \
+  PrimeGeometry.Layers.fold_two_strips > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'
