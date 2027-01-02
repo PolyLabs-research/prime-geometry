@@ -23,6 +23,7 @@ import ClassSufficient
 import RepeatWitness
 import NestTerminal
 import NestSharp
+import DirectCriterion
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -782,3 +783,38 @@ open PrimeGeometry PrimeGeometry.Layers
 #check nest_at_height
 #print axioms nest_comparison_iff_RH
 #check nest_comparison_iff_RH
+
+#print directBlock
+#print directCoeff
+#print directValue
+#print directTail
+#print directPair
+#print directCut
+#print directReading
+#print directPrefix
+#print directArea
+#print DirectTailBound
+#print axioms direct_block_bound
+#check direct_block_bound
+#print axioms direct_invert
+#check direct_invert
+#print axioms direct_block_exact
+#check direct_block_exact
+#print axioms direct_exact
+#check direct_exact
+#print axioms direct_block_cost
+#check direct_block_cost
+#print axioms direct_pair_bound
+#check direct_pair_bound
+#print axioms direct_row_limit
+#check direct_row_limit
+#print axioms direct_selected_range
+#check direct_selected_range
+#print axioms direct_bound
+#check direct_bound
+#print axioms direct_rows
+#check direct_rows
+#print axioms direct_tail_iff
+#check direct_tail_iff
+#print axioms direct_iff_RH
+#check direct_iff_RH

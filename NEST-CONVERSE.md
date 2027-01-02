@@ -253,3 +253,10 @@ terminal argument to prime powers is on paper. It uses the identical
 quotient expansion and increment bound for $E(n)=\psi(n)-n$. The [signed sufficient test](NEST-BOUNDS.md) separates the costs,
 but controlling a single class uniformly already poses a substantial
 analytic problem.
+
+## Can the geometry supply the bound?
+
+The [direct calculation](DIRECT.md) bounds complete blocks and
+leaves a signed sum over much smaller prime-power arguments.
+The [two runs of distinct endpoints](DIRECT-LEVELS.md) explain why
+a large part of the question concerns a single prime error.

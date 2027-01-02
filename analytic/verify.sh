@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp DirectCriterion -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -503,7 +503,19 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.nest_keep_class \
   PrimeGeometry.Layers.nest_terminal_RH \
   PrimeGeometry.Layers.nest_at_height \
-  PrimeGeometry.Layers.nest_comparison_iff_RH > "$output"
+  PrimeGeometry.Layers.nest_comparison_iff_RH \
+  PrimeGeometry.Layers.direct_block_bound \
+  PrimeGeometry.Layers.direct_invert \
+  PrimeGeometry.Layers.direct_block_exact \
+  PrimeGeometry.Layers.direct_exact \
+  PrimeGeometry.Layers.direct_block_cost \
+  PrimeGeometry.Layers.direct_pair_bound \
+  PrimeGeometry.Layers.direct_row_limit \
+  PrimeGeometry.Layers.direct_selected_range \
+  PrimeGeometry.Layers.direct_bound \
+  PrimeGeometry.Layers.direct_rows \
+  PrimeGeometry.Layers.direct_tail_iff \
+  PrimeGeometry.Layers.direct_iff_RH > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

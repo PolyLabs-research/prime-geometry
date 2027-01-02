@@ -45,4 +45,5 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "CommonParity", "CommonBlocks", "CommonMean", "CommonRun", "CommonFull", "CommonEnergy", "CommonBound", "CommonHalf", "CommonCentre", "CommonRows",
   "ClassCut", "ClassMass", "ClassPower", "ClassScale", "ClassBound", "ClassSingle", "ClassFamily", "ClassHeights", "ClassTest", "ClassRoot", "ClassQuotient", "ClassSufficient",
   "RepeatOdd", "RepeatFront", "RepeatGroup", "RepeatSign", "RepeatSparse", "RepeatCost", "RepeatWitness",
-  "NestChain", "NestShell", "NestMass", "NestBand", "NestCost", "NestBlock", "NestTerminal", "NestShift", "NestPowers", "NestLCM", "NestIsolate", "NestSelect", "NestCross", "NestHeight", "NestConverse", "NestSharp"]
+  "NestChain", "NestShell", "NestMass", "NestBand", "NestCost", "NestBlock", "NestTerminal", "NestShift", "NestPowers", "NestLCM", "NestIsolate", "NestSelect", "NestCross", "NestHeight", "NestConverse", "NestSharp",
+  "DirectHarm", "DirectInvert", "DirectQuot", "DirectBound", "DirectCriterion"]

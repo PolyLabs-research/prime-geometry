@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-494 named results with their dependencies. It runs the bundled Nanoda,
+506 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -311,6 +311,20 @@ The [endpoint test](../CLASS.md) concerns the first shifted group. Its cost is t
 | [NestSharp](NestSharp.lean) | `nest_comparison_iff_RH` proves that $\lvert 2E(y)-E(V)\rvert=O(m\sqrt{\log m})$ for the selected endpoints is equivalent to Mathlib's RH. |
 
 The uniform estimates on the actual prime errors remain open. The [block estimates](../NEST-BOUNDS.md) and [artificial example](../NEST-OBSTRUCTION.md) are paper arguments. The numerical data and figures are separate from the formal proofs.
+
+## Bounding the surviving comparison directly
+
+The [direct calculation](../DIRECT.md) separates the complete blocks from the signed sum that remains. In the notation of that note, the following results hold.
+
+| File | Result |
+|---|---|
+| [DirectHarm](DirectHarm.lean) | Bound each centred factorial and harmonic sum by $1+\log n$, keeping the real quotient. |
+| [DirectInvert](DirectInvert.lean) | Truncate Möbius inversion on the lattice of products for an arbitrary real-valued function. |
+| [DirectQuot](DirectQuot.lean) | Identify the block exactly, isolate the tail and bound the sum of the comparison and the signed tail by $3D(1+\log y)+C\sqrt y+2$. |
+| [DirectBound](DirectBound.lean) | Choose $D=\lceil m/\sqrt{\log m}\rceil$. Prove the cost is $O(m\sqrt{\log m})$ and bound the last remaining prime-power argument by $m/(\log m)^{5/2}$ eventually. |
+| [DirectCriterion](DirectCriterion.lean) | `direct_rows` exchanges the order of summation. `direct_tail_iff` and `direct_iff_RH` prove the equivalences with the selected comparison and with Mathlib's RH. |
+
+The signed tail estimate itself remains open. The obstruction to taking termwise magnitudes, the [two runs of levels](../DIRECT-LEVELS.md) and the [argument using only logarithmic windows](../DIRECT-WINDOW.md) are paper proofs outside the Lean export.
 
 ## Analytic inputs and scope
 

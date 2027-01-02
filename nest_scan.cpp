@@ -10,6 +10,7 @@
 #include <map>
 #include <omp.h>
 #include <set>
+#include <string_view>
 
 namespace {
 using namespace mix_log;
@@ -106,18 +107,26 @@ void self_test() {
 }
 } // namespace
 
-int main() try {
+int main(int argc, char** argv) try {
     omp_set_num_threads(std::min(16, omp_get_max_threads()));
     mix_log::init_table();
     self_test();
-    const std::map<int,int> examples{{69694507,286}, {87931248,321}};
+    std::map<int,std::set<int>> examples;
+    if (argc == 1) {
+        examples = {{69694507,denominators(69694507,286)}, {87931248,denominators(87931248,321)}};
+    } else if (argc == 2 && std::string_view(argv[1]) == "--selected") {
+        // Independently verify the four endpoints used in direct_scan.cpp.
+        examples = {{69694507,{81510}}, {87931248,{91485}}, {178490000,{131072,133500}}};
+    } else {
+        throw std::invalid_argument("expected no arguments or --selected");
+    }
     std::map<i64, PrefixLog> samples;
-    for (const auto& [m,e] : examples)
-        for (int b : denominators(m,e)) samples[i64(m)*m/b];
+    for (const auto& [m,points] : examples)
+        for (int b : points) samples[i64(m)*m/b];
     compute(samples, 1<<20);
     std::cout << "m,b,n,primes,lo,hi\n";
-    for (const auto& [m,e] : examples) {
-        for (int b : denominators(m,e)) {
+    for (const auto& [m,points] : examples) {
+        for (int b : points) {
             const i64 n = i64(m)*m/b;
             const auto& s = samples.at(n);
             const i128 low = s.lower-i128(n)*unit;

@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## How far can the geometry take us on its own?
+
+The [surviving comparison](#can-a-single-surviving-class-detect-rh) counts primes up to two endpoints. When they coincide, we have just one prime error to control. This happens on **about 77.15% of the levels** in the limit over complete blocks. The blue runs below show where the endpoints separate.
+
+[![The endpoints coincide except on two runs. A shaded interval marks a band where just one prime error remains.](figures/direct-levels.svg)](DIRECT-LEVELS.md)
+
+A complete block of lattice points under the curve $jk=n$ costs at most $1+\log n$ after centring. Lean verifies that we can afford all the blocks we remove. In the largest example, the original endpoint is **243,062,439,727**, but the remaining sum uses prime powers only through **5,935**. The weights still depend on much larger regions. **Bounding the signed remainder is equivalent to RH and remains open.**
+
+[Follow the calculation](DIRECT.md) · [Lean equivalence](analytic/DirectCriterion.lean) · [Why two runs appear](DIRECT-LEVELS.md) · [Why the shaded bands suffice on paper](DIRECT-WINDOW.md)
+
 ## Can a single surviving class detect RH?
 
 **Yes.** Subtract successive counts on nested prime intervals and group the widths by how many factors of two they contain. At every sufficiently large height, one class retains just one width. Its entire reading survives in the common term and at most the last two depths.
