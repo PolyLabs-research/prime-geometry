@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-428 named results with their dependencies. It runs the bundled Nanoda,
+443 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -280,6 +280,19 @@ The [endpoint test](../CLASS.md) concerns the first shifted group. Its cost is t
 | [ClassPower](ClassPower.lean), [ClassSingle](ClassSingle.lean) | Compute the surviving coefficient of a power of two and bound its absolute contribution by the endpoint cost when it occupies a class alone. |
 | [ClassFamily](ClassFamily.lean), [ClassHeights](ClassHeights.lean), [ClassTest](ClassTest.lean) | At arbitrarily large levels $L=3s$ with $s$ a power of two, the isolated width $4096s^3$ has coefficient $768s^3$. Bounded class costs imply $\lvert\theta(V)-V\rvert\log m=O(m)$ on these levels. |
 | [ClassRoot](ClassRoot.lean), [ClassSufficient](ClassSufficient.lean) | Sum the inverse square roots of the quotient denominators. Give an explicit sufficient estimate on the theta errors for denominators from $Q$ to $Qe$. |
+
+## Repeated endpoints
+
+[Combining repeated denominators](../REPEAT.md) gives one matrix entry per class and endpoint. The formal results cover the exact algebra, the finite extremal test and the alternating sign calculation. The [asymptotic estimates](../REPEAT-BOUNDS.md), including the Mertens function argument, are paper proofs.
+
+| Files | Result |
+|---|---|
+| [RepeatGroup](RepeatGroup.lean) | Reindex each quotient sum by its denominator, with a separate coefficient for the common endpoint. |
+| [RepeatFront](RepeatFront.lean) | Use the first surviving correction to extend the divisor sum for every interior endpoint. |
+| [RepeatOdd](RepeatOdd.lean), [RepeatSign](RepeatSign.lean) | Fixing the power of two leaves an odd divisor sum. Evaluate it with its exact quotient sign. |
+| [RepeatSparse](RepeatSparse.lean) | Evaluate each band contribution. Every interior denominator outside the doubling sequences has coefficient zero in every class. |
+| [RepeatCost](RepeatCost.lean) | Recover the common coefficient by conservation, express the original endpoint cost through the matrix and prove the dual test for arbitrary finite matrices. |
+| [RepeatWitness](RepeatWitness.lean) | Alternating class signs detect at least a quarter of the absolute weight on the classes from a single doubling sequence at a given positive depth. |
 
 ## Analytic inputs and scope
 

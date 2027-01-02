@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -437,7 +437,22 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.class_root_sum \
   PrimeGeometry.Layers.classEndpoint_bound \
   PrimeGeometry.Layers.class_endpoint_upper \
-  PrimeGeometry.Layers.class_theta_sufficient > "$output"
+  PrimeGeometry.Layers.class_theta_sufficient \
+  PrimeGeometry.Layers.repeat_collect \
+  PrimeGeometry.Layers.repeat_exact \
+  PrimeGeometry.Layers.repeat_odd_sum \
+  PrimeGeometry.Layers.repeat_odd_cancel \
+  PrimeGeometry.Layers.repeat_front \
+  PrimeGeometry.Layers.repeat_lift \
+  PrimeGeometry.Layers.repeat_dyadic \
+  PrimeGeometry.Layers.repeat_band \
+  PrimeGeometry.Layers.repeat_vanish \
+  PrimeGeometry.Layers.repeat_conserve \
+  PrimeGeometry.Layers.repeat_matrix \
+  PrimeGeometry.Layers.repeat_cost \
+  PrimeGeometry.Layers.repeat_dual \
+  PrimeGeometry.Layers.repeat_alternating \
+  PrimeGeometry.Layers.repeat_witness > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

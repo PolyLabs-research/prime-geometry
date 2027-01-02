@@ -164,8 +164,9 @@ error of order $m\sqrt{\log m}$. The sufficient test asks for
 $D_m=O(m\sqrt{\log m}/(1+\log K)^4)$ **across the entire list at
 every large height**. Both the extra factor and the range matter.
 This estimate discards all the signs between quotient endpoints.
-A direct next question is how much of that loss we can recover by
-combining equal denominators inside each class before estimating them.
+The [repeated endpoint calculation](REPEAT.md) now combines equal
+denominators inside each class. It removes three of the four powers
+in the interior and all four at the shared endpoint.
 
 ## Why the two examples look small
 

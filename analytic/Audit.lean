@@ -20,6 +20,7 @@ import UpperWeights
 import CommonCentre
 import ClassTest
 import ClassSufficient
+import RepeatWitness
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -638,3 +639,33 @@ open PrimeGeometry PrimeGeometry.Layers
 #check classEndpoint_quotient
 #check class_endpoint_upper
 #check class_theta_sufficient
+
+#print repeatSign
+#print repeatDyadic
+#print repeatWeight
+#print repeatTop
+#print repeatMatrix
+#print axioms repeat_collect
+#print axioms repeat_exact
+#print axioms repeat_odd_sum
+#print axioms repeat_odd_cancel
+#print axioms repeat_front
+#print axioms repeat_lift
+#print axioms repeat_dyadic
+#print axioms repeat_band
+#print axioms repeat_vanish
+#print axioms repeat_conserve
+#print axioms repeat_matrix
+#print axioms repeat_cost
+#print axioms repeat_dual
+#print axioms repeat_alternating
+#print axioms repeat_witness
+#check repeat_exact
+#check repeat_odd_sum
+#check repeat_front
+#check repeat_band
+#check repeat_vanish
+#check repeat_conserve
+#check repeat_cost
+#check repeat_dual
+#check repeat_witness

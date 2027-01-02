@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can repeated endpoints close the gap?
+
+**At denominator 2,560, two terms cancel exactly.** Widths 512 and 2,560 use the same prime error with coefficients $+384$ and $-384$. Both are in class 9. At 4,096 four coefficients also sum to zero, but they sit in four different classes.
+
+[![Two terms vanish in class 9. Four classes survive separately. In the two scans, merging equal endpoints cuts the estimated cost by about 80%.](figures/repeat-endpoints.svg)](REPEAT.md)
+
+Lean proves that only repeated doublings of a band endpoint can survive in the interior. In the two scans, merging equal endpoints reduces the upper bound by about 79% and 81%. A paper proof reduces the loss from four powers of $1+\log K$ to one. Removing the last factor requires information about how the errors at different endpoints are related. **The uniform class bound remains open.**
+
+[See the examples](REPEAT.md) · [Growth estimates on paper](REPEAT-BOUNDS.md) · [Doubling rule in Lean](analytic/RepeatSparse.lean) · [Worst-case test in Lean](analytic/RepeatCost.lean) · [Numerical checks](repeat_checks.py)
+
 ## Can one class force a large error?
 
 **Some classes contain just one width.** In both scans, class 17 contains only 131,072. Its two contributions almost cancel, leaving less than half a percent of our target. Can we rely on that as the height grows?
