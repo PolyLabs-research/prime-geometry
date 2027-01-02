@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can one class force a large error?
+
+**Some classes contain just one width.** In both scans, class 17 contains only 131,072. Its two contributions almost cancel, leaving less than half a percent of our target. Can we rely on that as the height grows?
+
+[![Width 131,072 sits above the endpoint and below the width limit at both heights. Two signed contributions of about 12% leave less than 0.44% of the target.](figures/class-endpoint.svg)](CLASS.md)
+
+Lean proves that the complete alternating sums together cost a vanishing fraction of the target. At arbitrarily large heights the surviving part of one class measures a single prime-counting error. We have a necessary estimate there and a sufficient test across a longer list of endpoints. **Boundedness of the combined class totals remains open.**
+
+[Read the argument](CLASS.md) · [Equivalent endpoint test](analytic/ClassBound.lean) · [Necessary estimate](analytic/ClassTest.lean) · [Sufficient estimate](analytic/ClassSufficient.lean) · [Numerical checks](class_checks.py)
+
 ## Can the widths cancel each other?
 
 Taking a separate magnitude at every width eventually costs more than the target in both scans. Instead write each width as $2^k$ times an odd number and keep the signs until each class has been added. Only 18 classes occur in these examples.

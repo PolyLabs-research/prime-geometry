@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-401 named results with their dependencies. It runs the bundled Nanoda,
+428 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -267,6 +267,19 @@ The [common-shift study](../COMMON.md) separates pointwise bounds from identitie
 | [CommonCentre](CommonCentre.lean) | Average the class squares over common lengths. Bound the original first shifted group by the half-period class cost divided by two plus an arbitrarily small relocation error. |
 
 The half-period formula removes the waiting time. A uniform bound for its class totals remains open.
+
+## What a bound on the class totals requires
+
+The [endpoint test](../CLASS.md) concerns the first shifted group. Its cost is the sum of the absolute values of the signed half-period totals, with one total for each exponent of two. The equivalence below is unconditional. The estimates on the sampled theta errors remain open.
+
+| Files | Result |
+|---|---|
+| [ClassCut](ClassCut.lean), [ClassQuotient](ClassQuotient.lean) | Split each half-period into a complete alternating sum and endpoint terms. Expand the latter at the exact quotient denominators. |
+| [ClassMass](ClassMass.lean), [ClassScale](ClassScale.lean) | The complete alternating sums together cost $o(m\log^2 m)$ even when charged separately. |
+| [ClassBound](ClassBound.lean) | The difference between the two grouped costs is negligible. Boundedness on the target scale is equivalent for the original and endpoint costs. |
+| [ClassPower](ClassPower.lean), [ClassSingle](ClassSingle.lean) | Compute the surviving coefficient of a power of two and bound its absolute contribution by the endpoint cost when it occupies a class alone. |
+| [ClassFamily](ClassFamily.lean), [ClassHeights](ClassHeights.lean), [ClassTest](ClassTest.lean) | At arbitrarily large levels $L=3s$ with $s$ a power of two, the isolated width $4096s^3$ has coefficient $768s^3$. Bounded class costs imply $\lvert\theta(V)-V\rvert\log m=O(m)$ on these levels. |
+| [ClassRoot](ClassRoot.lean), [ClassSufficient](ClassSufficient.lean) | Sum the inverse square roots of the quotient denominators. Give an explicit sufficient estimate on the theta errors for denominators from $Q$ to $Qe$. |
 
 ## Analytic inputs and scope
 

@@ -35,7 +35,7 @@ private theorem reversal_width_eventually :
       _ ≤ _ := by linarith only [he, mul_le_mul_of_nonneg_right hlog (pow_nonneg h 15)]
   exact_mod_cast hk
 
-private theorem reversal_harmonic (k r : ℕ) (hk : 1 ≤ k) (hr : 1 ≤ r) (h : r ≤ k^3) :
+theorem reversal_harmonic (k r : ℕ) (hk : 1 ≤ k) (hr : 1 ≤ r) (h : r ≤ k^3) :
     12 * removalHarm k * removalHarm r + 2 ≤ 974 * (1 + log (k:ℝ))^4 := by
   have hrk : (r:ℝ) ≤ (k:ℝ)^3 := by exact_mod_cast h
   have hlog : 1 + log (r:ℝ) ≤ 3 * (1 + log (k:ℝ)) :=

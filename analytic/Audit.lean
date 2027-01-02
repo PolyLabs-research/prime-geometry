@@ -18,6 +18,8 @@ import ReversalWindow
 import UpperSaving
 import UpperWeights
 import CommonCentre
+import ClassTest
+import ClassSufficient
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -591,3 +593,48 @@ open PrimeGeometry PrimeGeometry.Layers
 #check halfRun_rows
 #check common_length_identity
 #check shiftedBand_half_classes
+
+#print classEndpoint
+#print halfCost
+#print endpointCost
+#print ClassBounded
+#print axioms reversal_harmonic
+#print axioms halfRun_cut
+#print axioms classEndpoint_high
+#print axioms classEndpoint_middle
+#print axioms class_alt_mass
+#print axioms class_alt_negligible
+#print axioms groupCost_change
+#print axioms class_cut_negligible
+#print axioms class_bounded_iff
+#print axioms mergedWidth_power
+#print axioms bandWeight_power
+#print axioms mergedWidth_power_value
+#print axioms mergedWidth_power_band
+#print axioms groupCost_single
+#print axioms class_single
+#print axioms class_power_family
+#print axioms overlapLevel_exp_succ
+#print axioms class_heights
+#print axioms class_family_lower
+#print axioms class_theta_necessary
+#print axioms class_family_unbounded
+#check halfRun_cut
+#check class_alt_negligible
+#check class_cut_negligible
+#check class_bounded_iff
+#check class_single
+#check mergedWidth_power_band
+#check class_power_family
+#check class_family_lower
+#check class_theta_necessary
+#check class_family_unbounded
+#print axioms class_width_mass
+#print axioms classEndpoint_quotient
+#print axioms class_root_sum
+#print axioms classEndpoint_bound
+#print axioms class_endpoint_upper
+#print axioms class_theta_sufficient
+#check classEndpoint_quotient
+#check class_endpoint_upper
+#check class_theta_sufficient

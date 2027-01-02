@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -410,7 +410,34 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.halfRun_sign \
   PrimeGeometry.Layers.halfRun_rows \
   PrimeGeometry.Layers.common_length_identity \
-  PrimeGeometry.Layers.shiftedBand_half_classes > "$output"
+  PrimeGeometry.Layers.shiftedBand_half_classes \
+  PrimeGeometry.Layers.reversal_harmonic \
+  PrimeGeometry.Layers.halfRun_cut \
+  PrimeGeometry.Layers.classEndpoint_high \
+  PrimeGeometry.Layers.classEndpoint_middle \
+  PrimeGeometry.Layers.class_alt_mass \
+  PrimeGeometry.Layers.class_alt_negligible \
+  PrimeGeometry.Layers.groupCost_change \
+  PrimeGeometry.Layers.class_cut_negligible \
+  PrimeGeometry.Layers.class_bounded_iff \
+  PrimeGeometry.Layers.mergedWidth_power \
+  PrimeGeometry.Layers.bandWeight_power \
+  PrimeGeometry.Layers.mergedWidth_power_value \
+  PrimeGeometry.Layers.mergedWidth_power_band \
+  PrimeGeometry.Layers.groupCost_single \
+  PrimeGeometry.Layers.class_single \
+  PrimeGeometry.Layers.class_power_family \
+  PrimeGeometry.Layers.overlapLevel_exp_succ \
+  PrimeGeometry.Layers.class_heights \
+  PrimeGeometry.Layers.class_family_lower \
+  PrimeGeometry.Layers.class_theta_necessary \
+  PrimeGeometry.Layers.class_family_unbounded \
+  PrimeGeometry.Layers.class_width_mass \
+  PrimeGeometry.Layers.classEndpoint_quotient \
+  PrimeGeometry.Layers.class_root_sum \
+  PrimeGeometry.Layers.classEndpoint_bound \
+  PrimeGeometry.Layers.class_endpoint_upper \
+  PrimeGeometry.Layers.class_theta_sufficient > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

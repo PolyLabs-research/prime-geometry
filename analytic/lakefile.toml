@@ -42,4 +42,5 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "ReversalJump", "ReversalSlope", "ReversalMass", "ReversalPack", "ReversalCount",
   "ReversalScale", "ReversalTail", "ReversalBound", "ReversalWide", "ReversalWindow",
   "UpperTerms", "UpperPairs", "UpperEdge", "UpperFold", "UpperForm", "UpperControl", "UpperSaving", "UpperSpan", "UpperWeights",
-  "CommonParity", "CommonBlocks", "CommonMean", "CommonRun", "CommonFull", "CommonEnergy", "CommonBound", "CommonHalf", "CommonCentre", "CommonRows"]
+  "CommonParity", "CommonBlocks", "CommonMean", "CommonRun", "CommonFull", "CommonEnergy", "CommonBound", "CommonHalf", "CommonCentre", "CommonRows",
+  "ClassCut", "ClassMass", "ClassPower", "ClassScale", "ClassBound", "ClassSingle", "ClassFamily", "ClassHeights", "ClassTest", "ClassRoot", "ClassQuotient", "ClassSufficient"]

@@ -239,8 +239,11 @@ $E(H)=O(S^2/D)$. Neither estimate follows from the averaging theorem.
 At these cutoffs $U\le 2K^3$, so even the full list of classes grows
 only as $O(1+\log K)$.
 
-The next question is **which classes carry the largest part of the
-square sum as the height grows?** The largest individual bars here
+The [endpoint test](CLASS.md) now shows that a class containing only
+one width forces a necessary estimate on a single prime error at
+arbitrarily large heights. A related question is **which classes carry
+the largest part of the square sum as the height grows?** The
+largest individual bars here
 occur at exponents 15 and 11. At high exponents there are fewer
 widths, but some have large coefficients. Separating their contribution
 from the many smaller exponents would test whether the square bound
