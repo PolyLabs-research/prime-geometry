@@ -24,6 +24,7 @@ import RepeatWitness
 import NestTerminal
 import NestSharp
 import DirectCriterion
+import RowStrip
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -818,3 +819,67 @@ open PrimeGeometry PrimeGeometry.Layers
 #check direct_tail_iff
 #print axioms direct_iff_RH
 #check direct_iff_RH
+
+#print PrimeGeometry.Layers.rowCentred
+#print PrimeGeometry.Layers.rowOdd
+#print PrimeGeometry.Layers.OddRowBound
+#print axioms row_slope_bound
+#check row_slope_bound
+#print axioms row_harmonic
+#check row_harmonic
+#print axioms row_inverse
+#check row_inverse
+#print axioms row_moment_bound
+#check row_moment_bound
+#print axioms row_floor
+#check row_floor
+#print axioms row_prefix_linear
+#check row_prefix_linear
+#print axioms row_factorial
+#check row_factorial
+#print axioms row_factorial_bound
+#check row_factorial_bound
+#print axioms row_coefficients
+#check row_coefficients
+#print axioms row_linear_cancel
+#check row_linear_cancel
+#print axioms row_log_cancel
+#check row_log_cancel
+#print axioms row_centred_bound
+#check row_centred_bound
+#print axioms row_exact
+#check row_exact
+#print axioms row_area
+#check row_area
+#print axioms row_cost_bound
+#check row_cost_bound
+#print axioms row_initial
+#check row_initial
+#print axioms row_even
+#check row_even
+#print axioms row_even_weighted
+#check row_even_weighted
+#print axioms row_pair_deficit
+#check row_pair_deficit
+#print axioms row_pairs_bound
+#check row_pairs_bound
+#print axioms row_discard
+#check row_discard
+#print axioms row_odd_cost
+#check row_odd_cost
+#print axioms row_endpoint
+#check row_endpoint
+#print axioms row_reading_cost
+#check row_reading_cost
+#print axioms row_odd_iff
+#check row_odd_iff
+#print axioms row_odd_iff_RH
+#check row_odd_iff_RH
+#print axioms row_strip_coeff
+#check row_strip_coeff
+#print axioms row_strip_change
+#check row_strip_change
+#print axioms row_strip_variation
+#check row_strip_variation
+#print axioms row_group_saving
+#check row_group_saving

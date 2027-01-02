@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-506 named results with their dependencies. It runs the bundled Nanoda,
+536 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -325,6 +325,23 @@ The [direct calculation](../DIRECT.md) separates the complete blocks from the si
 | [DirectCriterion](DirectCriterion.lean) | `direct_rows` exchanges the order of summation. `direct_tail_iff` and `direct_iff_RH` prove the equivalences with the selected comparison and with Mathlib's RH. |
 
 The signed tail estimate itself remains open. The obstruction to taking termwise magnitudes, the [two runs of levels](../DIRECT-LEVELS.md) and the [argument using only logarithmic windows](../DIRECT-WINDOW.md) are paper proofs outside the Lean export.
+
+## Subtracting the area and keeping the odd rows
+
+[The row calculation](../ROWS.md) uses two spacings to match the slope and logarithmic moment of the divisor weights. The signed sum over the remaining odd prime powers is still an open estimate.
+
+| File | Result |
+|---|---|
+| [RowMoment](RowMoment.lean) | Bound the two moments and approximate the reciprocal sum to within $D$ using a harmonic estimate at real arguments. |
+| [RowBlocks](RowBlocks.lean) | Bound the cumulative rounding error and evaluate the prime-power sum of a complete family of multiples by a factorial logarithm. |
+| [RowCentre](RowCentre.lean) | Choose the coefficients at $h=D+1$ and $2h$. Prove both cancellations, the exact identity and the uniform bound $33h$ on the new weight. |
+| [RowCost](RowCost.lean) | Match the area with the two factorials to within $131h(1+\log n)$ and bound the initial interval of rows. |
+| [RowEven](RowEven.lean) | Sum the even prime powers. `row_pairs_bound` bounds the total saving of any disjoint adjacent pairs. |
+| [RowOdd](RowOdd.lean) | Remove the initial interval and all even rows together with an explicit error. |
+| [RowCriterion](RowCriterion.lean) | `row_reading_cost` pays for both endpoints and `row_odd_iff_RH` proves the new equivalence. |
+| [RowStrip](RowStrip.lean) | Compute changes in the last strip by summing Möbius values. Bound how much a group can save when the readings vary within a known range. |
+
+The lower bounds on the sum of magnitudes for [literal area strips](../ROW-OBSTRUCTION.md) and [corrected rows](../ROW-CORRECTED.md) are paper arguments. The formal group estimates provide finite inequalities used in those arguments. The export does not assert a lower bound on the signed sum.
 
 ## Analytic inputs and scope
 

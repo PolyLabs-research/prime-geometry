@@ -46,6 +46,18 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can neighbouring rows explain the cancellation?
+
+Take the remaining prime-power rows and put each beside its neighbour. In our largest single-endpoint example, the pairs save just **496 out of 5,984,557** in total magnitude. Why so little?
+
+[![Two corrections remove most of the area. Consecutive pairs save very little compared with keeping all the signs.](figures/row-cancellation.svg)](ROWS.md)
+
+Each pair contains an even index. Its weight vanishes unless that index is a power of two. Lean bounds the total saving for any choice of disjoint pairs. It also proves that we can account for the area and discard **every even row** and the first $1+\lfloor\log m\rfloor$ positions. The remaining signed estimate over odd prime powers is equivalent to RH and remains open.
+
+A separate paper proof rules out estimating the sum by taking magnitudes of consecutive groups even when their widths grow like $D^{1/2-\varepsilon}$, where $D$ is the divisor cutoff and $0<\varepsilon<1/2$ is fixed.
+
+[Two corrections and the signed estimate](ROWS.md) · [Odd rows in Lean](analytic/RowCriterion.lean) · [Wider groups on paper](ROW-CORRECTED.md) · [Check the examples](row_checks.py)
+
 ## How far can the geometry take us on its own?
 
 The [surviving comparison](#can-a-single-surviving-class-detect-rh) counts primes up to two endpoints. When they coincide, we have just one prime error to control. This happens on **about 77.15% of the levels** in the limit over complete blocks. The blue runs below show where the endpoints separate.

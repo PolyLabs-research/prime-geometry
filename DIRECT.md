@@ -219,3 +219,7 @@ neighbouring rows **before** taking absolute values? A successful
 estimate must account for the cumulative weights $C_D$ and the area
 together. The finite checks give examples of that cancellation.
 They supply no uniform estimate as the height grows.
+
+[The follow-up](ROWS.md) accounts for the area with two complete
+families of multiples. It identifies the limitation of short groups
+and gives a signed criterion over odd prime powers.

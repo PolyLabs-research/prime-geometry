@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp DirectCriterion -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre ClassTest ClassSufficient RepeatWitness NestTerminal NestSharp DirectCriterion RowStrip -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -515,7 +515,37 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.direct_bound \
   PrimeGeometry.Layers.direct_rows \
   PrimeGeometry.Layers.direct_tail_iff \
-  PrimeGeometry.Layers.direct_iff_RH > "$output"
+  PrimeGeometry.Layers.direct_iff_RH \
+  PrimeGeometry.Layers.row_slope_bound \
+  PrimeGeometry.Layers.row_harmonic \
+  PrimeGeometry.Layers.row_inverse \
+  PrimeGeometry.Layers.row_moment_bound \
+  PrimeGeometry.Layers.row_floor \
+  PrimeGeometry.Layers.row_prefix_linear \
+  PrimeGeometry.Layers.row_factorial \
+  PrimeGeometry.Layers.row_factorial_bound \
+  PrimeGeometry.Layers.row_coefficients \
+  PrimeGeometry.Layers.row_linear_cancel \
+  PrimeGeometry.Layers.row_log_cancel \
+  PrimeGeometry.Layers.row_centred_bound \
+  PrimeGeometry.Layers.row_exact \
+  PrimeGeometry.Layers.row_area \
+  PrimeGeometry.Layers.row_cost_bound \
+  PrimeGeometry.Layers.row_initial \
+  PrimeGeometry.Layers.row_even \
+  PrimeGeometry.Layers.row_even_weighted \
+  PrimeGeometry.Layers.row_pair_deficit \
+  PrimeGeometry.Layers.row_pairs_bound \
+  PrimeGeometry.Layers.row_discard \
+  PrimeGeometry.Layers.row_odd_cost \
+  PrimeGeometry.Layers.row_endpoint \
+  PrimeGeometry.Layers.row_reading_cost \
+  PrimeGeometry.Layers.row_odd_iff \
+  PrimeGeometry.Layers.row_odd_iff_RH \
+  PrimeGeometry.Layers.row_strip_coeff \
+  PrimeGeometry.Layers.row_strip_change \
+  PrimeGeometry.Layers.row_strip_variation \
+  PrimeGeometry.Layers.row_group_saving > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'
