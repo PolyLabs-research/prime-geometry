@@ -41,4 +41,5 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "MixDefs", "MixOld", "MixNew", "MixBalance", "MixRows", "MixCost", "MixMean", "MixSpread", "MixKernel", "MixTranslate", "MixBoundary",
   "ReversalJump", "ReversalSlope", "ReversalMass", "ReversalPack", "ReversalCount",
   "ReversalScale", "ReversalTail", "ReversalBound", "ReversalWide", "ReversalWindow",
-  "UpperTerms", "UpperPairs", "UpperEdge", "UpperFold", "UpperForm", "UpperControl", "UpperSaving", "UpperSpan", "UpperWeights"]
+  "UpperTerms", "UpperPairs", "UpperEdge", "UpperFold", "UpperForm", "UpperControl", "UpperSaving", "UpperSpan", "UpperWeights",
+  "CommonParity", "CommonBlocks", "CommonMean", "CommonRun", "CommonFull", "CommonEnergy", "CommonBound", "CommonHalf", "CommonCentre", "CommonRows"]

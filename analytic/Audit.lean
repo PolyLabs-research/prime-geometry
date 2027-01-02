@@ -17,6 +17,7 @@ import MixBoundary
 import ReversalWindow
 import UpperSaving
 import UpperWeights
+import CommonCentre
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -544,3 +545,49 @@ open PrimeGeometry PrimeGeometry.Layers
 #print axioms paired_common_offset
 #print mergedWidth
 #check paired_common_offset
+
+#print axioms two_order_le
+#print axioms cross_flip
+#print axioms groupCost_bounds
+#print axioms groupCost_energy
+#print axioms groupCost_le_of_refines
+#print axioms pairMean_antiperiod
+#print axioms pairMean_mono
+#print axioms pairMean_cross_zero
+#print axioms pairMean_classSquare
+#print axioms pairedRun_flip
+#print axioms pairedRun_folded
+#print axioms pairedRun_sum
+#print axioms fullRun_flip
+#print axioms fullRun_sum
+#print axioms width_classes_card
+#print axioms class_cost_sq
+#print axioms pairMean_class_cost
+#print axioms pairedRun_mean_cost
+#print axioms fullRun_mean_cost
+#print axioms grouped_paired_bounds
+#print axioms grouped_upper_bound
+#print axioms firstReversal_class_test
+#print axioms fullRun_complement
+#print axioms centredRun_flip
+#print axioms pairMean_constant
+#print axioms halfRun_identity
+#print axioms centredRun_sum
+#print axioms halfRun_class_test
+#print axioms halfRun_sign
+#print axioms halfRun_rows
+#print axioms common_length_identity
+#print axioms shiftedBand_half_classes
+#print groupCost
+#print classSquare
+#print pairedRun
+#print fullRun
+#print centredRun
+#check pairMean_classSquare
+#check pairedRun_mean_cost
+#check fullRun_mean_cost
+#check halfRun_identity
+#check halfRun_class_test
+#check halfRun_rows
+#check common_length_identity
+#check shiftedBand_half_classes

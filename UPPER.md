@@ -229,7 +229,9 @@ every possible leftover. The measured edge cost adds the absolute
 values of the actual unmatched hits over all steps. The first scan
 has three steps, so its last-step and whole-change figures differ.
 
-**The next target** is a uniform bound at the first reversal for
+**The next study** [compares the widths](COMMON.md) at 8,192 offsets
+and gives a direct half-period identity. The original target here
+is a uniform bound at the first reversal for
 the weighted sum of paired magnitudes in the box. One way to test
 it is to group widths by the length of the interval actually selected
 by $x$ and track the corresponding coefficient mass. The results above

@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-369 named results with their dependencies. It runs the bundled Nanoda,
+401 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -252,6 +252,21 @@ The [larger-row study](../UPPER.md) starts with the widest quotient bands and pa
 | [UpperWeights](UpperWeights.lean) | Merge equal widths and use only the interval selected by the common offset at each width. |
 
 The bound for the remaining paired sum is conditional. The estimates for the unmatched hits use no assumption on cancellation between primes.
+
+## Cancellation across widths
+
+The [common-shift study](../COMMON.md) separates pointwise bounds from identities under a finite average.
+
+| Files | Result |
+|---|---|
+| [CommonBlocks](CommonBlocks.lean), [CommonBound](CommonBound.lean) | Keep contributions signed within a group of widths. Bound the paired part at a given offset and the full change at a first reversal. |
+| [CommonRun](CommonRun.lean), [CommonFull](CommonFull.lean) | Changing the start by one width negates its contribution for any fixed length. The full contributions sum to the change of the original reading. |
+| [CommonParity](CommonParity.lean), [CommonMean](CommonMean.lean) | For different exponents of two, one common shift at most the product of the widths negates the cross term. A single finite average gives the sum of class squares. |
+| [CommonEnergy](CommonEnergy.lean) | Under that average the mean squared class cost is at most $1+\lfloor\log_2 U\rfloor$ times the mean signed square, for the pairs or for all rows. |
+| [CommonHalf](CommonHalf.lean), [CommonRows](CommonRows.lean) | The sum of changes over one half-period per width is $-2T(0)$. Each is a single signed parity sum over rows. |
+| [CommonCentre](CommonCentre.lean) | Average the class squares over common lengths. Bound the original first shifted group by the half-period class cost divided by two plus an arbitrarily small relocation error. |
+
+The half-period formula removes the waiting time. A uniform bound for its class totals remains open.
 
 ## Analytic inputs and scope
 

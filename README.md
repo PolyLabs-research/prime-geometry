@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Can the widths cancel each other?
+
+Taking a separate magnitude at every width eventually costs more than the target in both scans. Instead write each width as $2^k$ times an odd number and keep the signs until each class has been added. Only 18 classes occur in these examples.
+
+[![Charging individual widths exceeds the target in both scans. The cost after grouping by the power of two stays below it.](figures/common-shifts.svg)](COMMON.md)
+
+**We can recover the original reading without waiting for a sign reversal.** Take the change over one half-period at each width. The sum is exactly minus twice the starting value. Lean also proves that different classes are orthogonal under one finite average of common shifts. The remaining challenge is a uniform estimate at the starting point.
+
+[Read the proof](COMMON.md) · [Half-period identity](analytic/CommonHalf.lean) · [Mean squares](analytic/CommonMean.lean) · [Direct test for the first group](analytic/CommonCentre.lean) · [18 signed classes](common-half.csv)
+
 ## Where do the larger rows cancel?
 
 For the rows above $m$, we can pair hits of opposite sign at each width. Any unmatched hit lands in a band of at most five rows once $m$ is at least twice the largest width. Complete periods cancel, so the total cost of these leftovers stays small even over a long wait.

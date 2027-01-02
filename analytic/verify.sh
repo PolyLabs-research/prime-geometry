@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights CommonCentre -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -378,7 +378,39 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.paired_reading_window \
   PrimeGeometry.Layers.paired_span_bound \
   PrimeGeometry.Layers.widthForm_merged \
-  PrimeGeometry.Layers.paired_common_offset > "$output"
+  PrimeGeometry.Layers.paired_common_offset \
+  PrimeGeometry.Layers.two_order_le \
+  PrimeGeometry.Layers.cross_flip \
+  PrimeGeometry.Layers.groupCost_bounds \
+  PrimeGeometry.Layers.groupCost_energy \
+  PrimeGeometry.Layers.groupCost_le_of_refines \
+  PrimeGeometry.Layers.pairMean_antiperiod \
+  PrimeGeometry.Layers.pairMean_mono \
+  PrimeGeometry.Layers.pairMean_cross_zero \
+  PrimeGeometry.Layers.pairMean_classSquare \
+  PrimeGeometry.Layers.pairedRun_flip \
+  PrimeGeometry.Layers.pairedRun_folded \
+  PrimeGeometry.Layers.pairedRun_sum \
+  PrimeGeometry.Layers.fullRun_flip \
+  PrimeGeometry.Layers.fullRun_sum \
+  PrimeGeometry.Layers.width_classes_card \
+  PrimeGeometry.Layers.class_cost_sq \
+  PrimeGeometry.Layers.pairMean_class_cost \
+  PrimeGeometry.Layers.pairedRun_mean_cost \
+  PrimeGeometry.Layers.fullRun_mean_cost \
+  PrimeGeometry.Layers.grouped_paired_bounds \
+  PrimeGeometry.Layers.grouped_upper_bound \
+  PrimeGeometry.Layers.firstReversal_class_test \
+  PrimeGeometry.Layers.fullRun_complement \
+  PrimeGeometry.Layers.centredRun_flip \
+  PrimeGeometry.Layers.pairMean_constant \
+  PrimeGeometry.Layers.halfRun_identity \
+  PrimeGeometry.Layers.centredRun_sum \
+  PrimeGeometry.Layers.halfRun_class_test \
+  PrimeGeometry.Layers.halfRun_sign \
+  PrimeGeometry.Layers.halfRun_rows \
+  PrimeGeometry.Layers.common_length_identity \
+  PrimeGeometry.Layers.shiftedBand_half_classes > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'
