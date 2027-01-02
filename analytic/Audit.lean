@@ -15,6 +15,8 @@ import ShiftBarrier
 import FrontBound
 import MixBoundary
 import ReversalWindow
+import UpperSaving
+import UpperWeights
 
 open PrimeGeometry PrimeGeometry.Layers
 #print axioms staircase_psi_error
@@ -509,3 +511,36 @@ open PrimeGeometry PrimeGeometry.Layers
 #check quotientHits_wide
 #check stepRows_root_saving
 #check reversal_window
+
+#print axioms boundary_scalar
+#print axioms dilatedSign_shift
+#print axioms upperAtom_pair
+#print axioms sum_foldHits
+#print axioms upperAtom_fold
+#print axioms edgeAtom_bound
+#print axioms widthForm_sum
+#print axioms upperJump_widths
+#print axioms widthForm_error
+#print axioms upperAtom_run_error
+#print axioms pairedJump_error
+#print axioms pairedChange_error
+#print axioms paired_upper_saving
+#print axioms paired_reading_window
+#print axioms paired_span_bound
+#print upperAtom
+#print pairedAtom
+#print edgeAtom
+#print foldHits
+#print widthForm
+#print pairedJump
+#print pairedChange
+#check pairedJump_error
+#check pairedChange_error
+#check paired_upper_saving
+#check paired_reading_window
+#check paired_span_bound
+
+#print axioms widthForm_merged
+#print axioms paired_common_offset
+#print mergedWidth
+#check paired_common_offset

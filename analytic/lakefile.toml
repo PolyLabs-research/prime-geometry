@@ -40,4 +40,5 @@ roots = ["StairDiv", "StairBalanced", "Dyadic", "VonKoch", "StairError", "StairC
   "FrontSum", "FrontSieve", "FrontRange", "FrontPair", "FrontBand", "FrontWeight", "FrontParity", "FrontInterval", "FrontPrice", "FrontCopies", "FrontBound",
   "MixDefs", "MixOld", "MixNew", "MixBalance", "MixRows", "MixCost", "MixMean", "MixSpread", "MixKernel", "MixTranslate", "MixBoundary",
   "ReversalJump", "ReversalSlope", "ReversalMass", "ReversalPack", "ReversalCount",
-  "ReversalScale", "ReversalTail", "ReversalBound", "ReversalWide", "ReversalWindow"]
+  "ReversalScale", "ReversalTail", "ReversalBound", "ReversalWide", "ReversalWindow",
+  "UpperTerms", "UpperPairs", "UpperEdge", "UpperFold", "UpperForm", "UpperControl", "UpperSaving", "UpperSpan", "UpperWeights"]

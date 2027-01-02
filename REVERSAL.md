@@ -233,13 +233,12 @@ the two small observed reversal times supplies a general waiting
 time bound. The final-step estimate controls the error in measuring
 the overshoot, while an estimate for $T(0)$ itself is still needed.
 
-A concrete next test is to group the remaining bands by doubling
-the quotient $t$ and bound their **signed** contributions to the
-change. In the scans, consecutive ranges often have similar absolute
-costs but quite different signed totals. A proof needs a uniform
-estimate and a way to sum the ranges without losing the target scale.
-Even that would address just the first group of the [unpaired
-bound](COMBINED.md). The Riemann hypothesis remains open here.
+The [next study](UPPER.md) pairs consecutive hits at each width
+and tests doubling ranges of the quotient. In both scans, substantial
+cancellation survives across different ranges. The unmatched hits are
+uniformly affordable even over a long wait. Bounding the signed pairs
+remains open, as do the other groups of the [unpaired bound](COMBINED.md).
+The Riemann hypothesis remains open here.
 
 ## Reproduce
 

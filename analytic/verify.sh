@@ -9,7 +9,7 @@ lake build
 output=$(mktemp)
 config=$(mktemp)
 trap 'rm -f "$output" "$config"' EXIT
-lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow -- \
+lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIntervals FirstSeparation FirstDilation OverlapCore NeighbourTarget StretchCriterion CombinedBarrier ShiftWindow ShiftLimit ShiftBarrier FrontBound MixBoundary ReversalWindow UpperSaving UpperWeights -- \
   PrimeGeometry.Layers.staircase_psi_error \
   PrimeGeometry.Layers.staircase_iff_RH \
   PrimeGeometry.Layers.staircase_isBigO_iff_RH \
@@ -361,7 +361,24 @@ lake env leanexport StaircaseAnalysis StripSigns PairDensity PrimeSigned FirstIn
   PrimeGeometry.Layers.quotientHits_wide \
   PrimeGeometry.Layers.stepRows_prefix \
   PrimeGeometry.Layers.reversal_excess_error \
-  PrimeGeometry.Layers.reversal_window > "$output"
+  PrimeGeometry.Layers.reversal_window \
+  PrimeGeometry.Layers.boundary_scalar \
+  PrimeGeometry.Layers.dilatedSign_shift \
+  PrimeGeometry.Layers.upperAtom_pair \
+  PrimeGeometry.Layers.sum_foldHits \
+  PrimeGeometry.Layers.upperAtom_fold \
+  PrimeGeometry.Layers.edgeAtom_bound \
+  PrimeGeometry.Layers.widthForm_sum \
+  PrimeGeometry.Layers.upperJump_widths \
+  PrimeGeometry.Layers.widthForm_error \
+  PrimeGeometry.Layers.upperAtom_run_error \
+  PrimeGeometry.Layers.pairedJump_error \
+  PrimeGeometry.Layers.pairedChange_error \
+  PrimeGeometry.Layers.paired_upper_saving \
+  PrimeGeometry.Layers.paired_reading_window \
+  PrimeGeometry.Layers.paired_span_bound \
+  PrimeGeometry.Layers.widthForm_merged \
+  PrimeGeometry.Layers.paired_common_offset > "$output"
 # Run the bundled binaries directly on a data file. This script is for
 # trusted local source and is not an isolated build of an untrusted repo.
 python3 - "$output" > "$config" <<'PY'

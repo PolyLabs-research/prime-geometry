@@ -46,6 +46,16 @@ We can also increase the number of copies removed. Put $L=1+\lfloor\log m\rfloor
 
 [See how the overlaps work](INTERVAL-OVERLAP.md) · [Three heights in Lean](analytic/OverlapFilter.lean) · [Growing overlap in Lean](analytic/OverlapCore.lean) · [Reproduce the examples](interval_overlap.py)
 
+## Where do the larger rows cancel?
+
+For the rows above $m$, we can pair hits of opposite sign at each width. Any unmatched hit lands in a band of at most five rows once $m$ is at least twice the largest width. Complete periods cancel, so the total cost of these leftovers stays small even over a long wait.
+
+[![Taking one magnitude per pair costs about 75% of the target. Summing across all quotient ranges at each width brings it below 8% in both examples.](figures/upper-pairs.svg)](UPPER.md)
+
+**Where we take absolute values matters.** At the first reversal, keeping the same shift for every width gives bounds of 13.48% and 7.45% of $m(\log m)^2$ for the entire larger-row change in two scans. Lean proves the formula and controls the leftovers uniformly. A general bound for the complete pairs is open.
+
+[See the paired sums](UPPER.md) · [Uniform error](analytic/UpperSaving.lean) · [Bound at a common shift](analytic/UpperWeights.lean) · [Measured steps](upper-examples.csv) · [Interval tests](upper-spans.csv)
+
 ## Which rows matter when the sum crosses zero?
 
 A sliding set of weights on the prime rows must eventually reverse a nonzero sum for the relocated first group. **How much can one step change it?** At height $m^2$ we can now control every step on the first $m$ rows, even if we take absolute values row by row.

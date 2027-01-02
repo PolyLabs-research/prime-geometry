@@ -25,7 +25,7 @@ still needs only the Lean toolchain.
 
 On Linux with Bash, Python 3 and the pinned toolchain, run
 `./verify.sh` inside this directory. This builds the package and exports
-352 named results with their dependencies. It runs the bundled Nanoda,
+369 named results with their dependencies. It runs the bundled Nanoda,
 con-ron and Lean checkers on that data file. Nanoda is configured to reject
 axioms beyond `propext`, `Classical.choice` and `Quot.sound`.
 The script requires space for a temporary proof export and deletes it when
@@ -237,7 +237,21 @@ The [boundary study](../REVERSAL.md) measures how much the combined sum changes 
 | [ReversalBound](ReversalBound.lean), [ReversalWide](ReversalWide.lean) | Isolate the upper bands. Disjoint blocks of consecutive bands give a second residue count for rows above $m$. |
 | [ReversalWindow](ReversalWindow.lean) | Extend the cutoff to $\lfloor m^2/b\rfloor$ for $4QR\le b\le m$. The accumulated estimate pays for each step. The overshoot estimate needs just the last one. |
 
-The estimate leaves the larger rows and the general accumulated change open.
+## Pairing the larger rows
+
+The [larger-row study](../UPPER.md) starts with the widest quotient bands and pairs consecutive hits at each width.
+
+| Files | Result |
+|---|---|
+| [UpperTerms](UpperTerms.lean), [UpperPairs](UpperPairs.lean) | Express each alternating sum as complete differences and a possible unmatched hit at the narrow end. |
+| [UpperEdge](UpperEdge.lean) | If $2u\le m$, the remaining band has at most five rows. |
+| [UpperFold](UpperFold.lean) | Cancel full periods of shifts. Keep a single interval inside offsets $1,\ldots,u$ for any waiting time. |
+| [UpperForm](UpperForm.lean), [UpperControl](UpperControl.lean) | Combine widths and give explicit bounds for the unmatched hits in one jump or a whole change. |
+| [UpperSaving](UpperSaving.lean) | With $U=2QR$, the total error from the unmatched hits is $O(m(\log m)^2/(U^3\sqrt K))$ uniformly in the offset. Add the smaller-row estimate to recover the original reading. |
+| [UpperSpan](UpperSpan.lean) | An interval bound at each width suffices to control the pairs in all runs. The worst intervals are expensive in both scans. |
+| [UpperWeights](UpperWeights.lean) | Merge equal widths and use only the interval selected by the common offset at each width. |
+
+The bound for the remaining paired sum is conditional. The estimates for the unmatched hits use no assumption on cancellation between primes.
 
 ## Analytic inputs and scope
 

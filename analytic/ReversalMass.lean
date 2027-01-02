@@ -42,9 +42,10 @@ private theorem endpoint_bound (m a : ℕ) (ha : 1 ≤ a) (g : ℕ → ℝ) {D :
   push_cast
   ring
 
-private theorem boundary_scalar (m a r d e : ℕ) (ha : 1 ≤ a) (hl : 5*overlapLevel m ≤ a)
+/-- The endpoint estimate applies to arbitrary signed values indexed by width. -/
+theorem boundary_scalar (m a r d e : ℕ) (ha : 1 ≤ a) (hl : 5*overlapLevel m ≤ a)
     (hd : 1 ≤ d) (he : d < e) (hg : e ≤ 2*r) (f : ℕ → ℝ) {B : ℝ} (hb : 0 ≤ B)
-    (h : ∀ u : ℕ, 1 ≤ u → u ≤ 2*a*r → |f u| ≤ B / u) :
+    (h : ∀ u : ℕ, a ≤ u → u ≤ 2*a*r → |f u| ≤ B / u) :
     |-(∑ q ∈ Ico a (2*a), bandWeight m q * ∑ i ∈ Ioc 0 r,
         removalWeight i * (f (q*i) - f ((q+1)*i))) +
       removalWeight d * removalWeight (5 * overlapLevel m) * (f (a*e) - f (a*d))| ≤
@@ -63,7 +64,7 @@ private theorem boundary_scalar (m a r d e : ℕ) (ha : 1 ≤ a) (hl : 5*overlap
       refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i hi => ?_)
       obtain ⟨hi,hi'⟩ := mem_Ioc.mp hi
       rw [abs_mul]
-      have hq := h (q*i) (Nat.mul_pos (ha.trans h₁) hi) (Nat.mul_le_mul h₂ hi')
+      have hq := h (q*i) (h₁.trans (Nat.le_mul_of_pos_right _ hi)) (Nat.mul_le_mul h₂ hi')
       have hl' : (a:ℝ) * i ≤ ↑(q*i) := by exact_mod_cast Nat.mul_le_mul_right i h₁
       refine (mul_le_mul_of_nonneg_left (hq.trans
         (div_le_div_of_nonneg_left hb (by positivity) hl')) (abs_nonneg _)).trans_eq ?_
@@ -82,10 +83,11 @@ private theorem boundary_scalar (m a r d e : ℕ) (ha : 1 ≤ a) (hl : 5*overlap
       exact mul_le_mul (removalWeight_le_self d hd)
         ((removalWeight_le_self _ hl').trans (Nat.cast_le.mpr hl)) (abs_nonneg _) (by positivity)
     have hv : 0 < (↑(a*d):ℝ) := by exact_mod_cast hp
-    have he' := (h (a*e) (hp.trans_le hu) ht).trans
+    have had : a ≤ a*d := Nat.le_mul_of_pos_right _ hd
+    have he' := (h (a*e) (had.trans hu) ht).trans
       (div_le_div_of_nonneg_left hb hv (Nat.cast_le.mpr hu))
     rw [abs_mul]
-    refine (mul_le_mul hw ((abs_sub _ _).trans (add_le_add he' (h _ hp (hu.trans ht))))
+    refine (mul_le_mul hw ((abs_sub _ _).trans (add_le_add he' (h _ had (hu.trans ht))))
       (abs_nonneg _) (by positivity)).trans_eq ?_
     field_simp
     ring
@@ -113,7 +115,8 @@ theorem boundaryWeight_mass (m a r d e : ℕ) (ha : 1 ≤ a) (hl : 5*overlapLeve
     · exact abs_of_nonneg hj
     · rw [mul_neg, abs_of_neg (lt_of_not_ge hj)]
   rw [hs]
-  refine (le_abs_self _).trans (le_of_eq_of_le ?_ (boundary_scalar m a r d e ha hl hd he hg f hb hf))
+  refine (le_abs_self _).trans (le_of_eq_of_le ?_ (boundary_scalar m a r d e ha hl hd he hg f hb
+    (fun u h₁ => hf u (ha.trans h₁))))
   congr 1
   simp only [boundaryWeight, add_mul, neg_mul, sum_mul, mul_assoc, sub_mul, sum_add_distrib,
     sum_neg_distrib]
